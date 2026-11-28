@@ -10,8 +10,6 @@ import { join } from "node:path";
 //   - AGENTS.md (root)
 //   - .claude-plugin/marketplace.json (plugin description)
 //   - website/components/AuditDemo.tsx (the "same N rules" text)
-//   - docs/remotion-showcase.md
-//   - demos/remotion-hig-doctor/src/data/report-data.json ("totalRules")
 const EXPECTED_RULE_COUNT = 431;
 test(`rule count is exactly ${EXPECTED_RULE_COUNT}`, () => {
   expect(RULE_COUNT).toBe(EXPECTED_RULE_COUNT);
@@ -868,5 +866,31 @@ describe("regression — Swift @State matcher & severity downgrades", () => {
     expect(swift.find(m => m.pattern === "onTapGesture without traits")?.severity).toBe("moderate");
     const css = detectPatterns(`.a:hover { color: red; }`, "x.css");
     expect(css.find(m => m.pattern === "hover without focus")?.severity).toBe("moderate");
+  });
+});
+
+// GitHub #197: suppressions were ignored in CRLF files.
+describe("CRLF sources", () => {
+  test("hig-disable-next-line works with \\r\\n line endings", () => {
+    const code = "// hig-disable-next-line flutter/hardcoded-color -- test\r\nfinal a = Color(0xFF112233);\r\n";
+    const ids = detectPatterns(code, "a.dart").map(m => m.ruleId);
+    expect(ids).not.toContain("flutter/hardcoded-color");
+    expect(detectPatterns(code.replace("// hig-disable-next-line flutter/hardcoded-color -- test\r\n", ""), "a.dart")
+      .map(m => m.ruleId)).toContain("flutter/hardcoded-color");
+  });
+
+  test("hig-disable-file works with \\r\\n line endings", () => {
+    const code = "// hig-disable-file flutter/*\r\nfinal a = Color(0xFF112233);\r\n";
+    expect(detectPatterns(code, "a.dart").filter(m => m.ruleId.startsWith("flutter/") && m.type === "concern")).toEqual([]);
+  });
+});
+
+// GitHub #201: design-system tokens like AppColors.white are not Material colors.
+describe("flutter Colors rule", () => {
+  test("matches Colors.white but not AppColors.white", () => {
+    const hit = (code: string) => detectPatterns(code, "a.dart").some(m => m.pattern === "Colors.red/blue");
+    expect(hit("color: Colors.white,")).toBe(true);
+    expect(hit("color: AppColors.white,")).toBe(false);
+    expect(hit("color: BwColors.black,")).toBe(false);
   });
 });

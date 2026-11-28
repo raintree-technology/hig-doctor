@@ -1,22 +1,20 @@
 ---
 name: hig-patterns
-version: 1.0.0
 description: >-
-  Apple Human Interface Guidelines interaction and UX patterns. Use this skill when the user asks about
-  "onboarding flow", "user onboarding", "app launch", "loading state", "drag and drop", "search pattern",
-  "settings design", "notifications", "modality", "multitasking", "feedback pattern", "haptics",
-  "undo redo", "file management", data entry, sharing, collaboration, full screen, audio, video,
-  haptic feedback, ratings, printing, help, or account management in Apple apps.
-  Also use when the user says "how should onboarding work", "my app takes too long to load",
-  "should I use a modal here", "how do I handle errors", "when should I ask for permissions",
-  "how to show progress", or "what's the right way to confirm a delete".
-  Cross-references: hig-foundations for underlying principles, hig-platforms for platform specifics,
-  hig-components-layout for navigation, hig-components-content for data display.
+  When the user designs a flow rather than a single control in an Apple app: onboarding,
+  launch, loading, search, settings, modality, multitasking, drag and drop, undo, file
+  management, data entry, sharing and collaboration, notification permissions, feedback
+  and haptics, audio and video playback, ratings, accounts, help, printing, or workouts.
+  For individual components, see the hig-components-* skills.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Interaction Patterns
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -78,6 +76,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | Providing feedback | Haptics + visual indicator | Silent actions with no confirmation |
 | Organizing preferences | In-app settings for frequent items | Burying all settings in system Settings app |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Recommended pattern with rationale**, citing the relevant reference file.
@@ -98,7 +100,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-platforms** -- Platform-specific pattern implementations
 - **hig-components-layout** -- Structural components (tab bars, sidebars, split views) for navigation patterns
 - **hig-components-content** -- Content display within patterns (charts, collections, search results)
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

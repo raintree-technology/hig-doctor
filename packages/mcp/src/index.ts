@@ -1,22 +1,7 @@
-// hig-mcp — MCP server exposing Apple HIG skills and the audit engine.
-//
-// Transports:
-//   stdio (default)         — Claude Desktop, Cursor, Windsurf, Claude Code
-//   --http [port]           — streamable HTTP at POST /mcp (default port 3845)
-//
-// Tools:
-//   hig_list_skills     — discover available skills and topics
-//   hig_lookup          — fetch HIG reference markdown for a skill/topic
-//   hig_search          — BM25 full-text search across all 150+ topics
-//   hig_audit           — run the HIG compliance audit on a project directory
-//   hig_audit_file      — audit a single file (fast inner-loop for agents)
-//   hig_explain_finding — rule metadata + fix guidance + HIG reference excerpt
-//
-// Skills directory resolution order:
-//   1. $HIG_SKILLS_DIR (explicit override)
-//   2. <dist>/skills        (npm-installed package with bundled skills)
-//   3. monorepo dev layout  (../../../skills from the source file)
-//   4. $PWD/skills
+// hig-mcp: MCP server for the HIG skills corpus and the audit engine.
+// Transports: stdio (default), or `--http [port]` for streamable HTTP on
+// 127.0.0.1 (default 3845). Skills resolve from $HIG_SKILLS_DIR, the bundled
+// dist/skills, the monorepo skills/, then $PWD/skills.
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
@@ -45,7 +30,7 @@ import pkg from "../package.json";
 const HIG_SOURCE_URL = "https://developer.apple.com/design/human-interface-guidelines/";
 const MODULE_DIR = dirname(fileURLToPath(import.meta.url));
 
-async function resolveSkillsDir(): Promise<string> {
+async function findSkillsDir(): Promise<string> {
   if (process.env.HIG_SKILLS_DIR) {
     const p = resolve(process.env.HIG_SKILLS_DIR);
     await access(p);
@@ -66,6 +51,16 @@ async function resolveSkillsDir(): Promise<string> {
   throw new Error(
     "Could not locate skills directory. Set HIG_SKILLS_DIR to the path of the skills/ folder.",
   );
+}
+
+// Resolved once per process; a failed lookup is retried on the next call.
+let skillsDirPromise: Promise<string> | null = null;
+function resolveSkillsDir(): Promise<string> {
+  skillsDirPromise ??= findSkillsDir().catch(err => {
+    skillsDirPromise = null;
+    throw err;
+  });
+  return skillsDirPromise;
 }
 
 const SLUG = /^[a-z0-9-]+$/;
@@ -189,7 +184,7 @@ const TOOLS = [
   {
     name: "hig_search",
     description:
-      "Full-text search (BM25) across all Apple HIG reference topics. Ask in natural language — e.g. 'minimum touch target size', 'when to use a sheet vs a popover' — and get ranked topics with snippets. Follow up with hig_lookup using the returned skill/topic.",
+      "Full-text search (BM25) across all Apple HIG reference topics. Ask in natural language, e.g. 'minimum touch target size', 'when to use a sheet vs a popover'. Returns ranked topics with snippets. Follow up with hig_lookup using the returned skill/topic.",
     inputSchema: {
       type: "object",
       properties: {
@@ -202,7 +197,7 @@ const TOOLS = [
   {
     name: "hig_audit",
     description:
-      "Run a HIG compliance audit on a project directory. Scans source files across SwiftUI, UIKit, React, Vue, Svelte, Angular, Compose, Android XML, React Native, Flutter, CSS, and HTML. Returns severity counts (critical/serious/moderate), per-category breakdown, and a markdown report with code excerpts and HIG reference material. Honors hig-doctor.config.json, .hig-baseline.json, and inline hig-disable suppressions in the audited project.",
+      "Audit a project directory for HIG and accessibility concerns. Scans source files across SwiftUI, UIKit, React, Vue, Svelte, Angular, Compose, Android XML, React Native, Flutter, CSS, and HTML. Returns severity counts (critical/serious/moderate), per-category breakdown, and a markdown report with code excerpts and HIG reference material. Honors hig-doctor.config.json, .hig-baseline.json, and inline hig-disable suppressions in the audited project.",
     inputSchema: {
       type: "object",
       properties: {
@@ -222,7 +217,7 @@ const TOOLS = [
   {
     name: "hig_audit_file",
     description:
-      "Audit a single source file for HIG compliance — the fast inner loop after writing or editing a file. Returns every finding with its rule ID, severity, line, fix guidance, and HIG citation. Use hig_explain_finding for deeper guidance on a specific rule.",
+      "Audit a single source file: the fast inner loop after writing or editing a file. Returns every finding with its rule ID, severity, line, fix guidance, and HIG citation. Use hig_explain_finding for deeper guidance on a specific rule.",
     inputSchema: {
       type: "object",
       properties: {
@@ -385,7 +380,7 @@ async function handleTool(
         .slice(0, 5)
         .map(r => r.id);
       throw new Error(
-        `Unknown rule ID: ${ruleId}${near.length > 0 ? ` — did you mean ${near.join(", ")}?` : ""}`,
+        `Unknown rule ID: ${ruleId}${near.length > 0 ? `. Did you mean ${near.join(", ")}?` : ""}`,
       );
     }
     // Pull the reference excerpt for the cited HIG topic, if the corpus has it.
@@ -440,10 +435,17 @@ const httpFlagIndex = process.argv.indexOf("--http");
 if (httpFlagIndex !== -1) {
   const portArg = Number(process.argv[httpFlagIndex + 1]);
   const port = Number.isInteger(portArg) && portArg > 0 ? portArg : 3845;
-  // Stateless streamable HTTP: a fresh Server + transport per request, so no
-  // session bookkeeping and safe concurrent clients.
+  // Stateless streamable HTTP: a fresh Server + transport per request.
+  // The audit tools read arbitrary local paths, so listen on loopback only and
+  // reject non-local Host headers (DNS rebinding).
+  const allowedHosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`, `[::1]:${port}`]);
   const httpServer = createHttpServer(async (req, res) => {
-    if (!req.url || !req.url.startsWith("/mcp")) {
+    if (!allowedHosts.has(req.headers.host ?? "")) {
+      res.writeHead(403, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: "Host not allowed" }));
+      return;
+    }
+    if (new URL(req.url ?? "/", "http://localhost").pathname !== "/mcp") {
       res.writeHead(404, { "content-type": "application/json" });
       res.end(JSON.stringify({ error: "POST /mcp" }));
       return;
@@ -464,8 +466,8 @@ if (httpFlagIndex !== -1) {
       }
     }
   });
-  httpServer.listen(port, () => {
-    process.stderr.write(`hig-mcp streamable HTTP listening on http://localhost:${port}/mcp\n`);
+  httpServer.listen(port, "127.0.0.1", () => {
+    process.stderr.write(`hig-mcp streamable HTTP listening on http://127.0.0.1:${port}/mcp\n`);
   });
 } else {
   const transport = new StdioServerTransport();

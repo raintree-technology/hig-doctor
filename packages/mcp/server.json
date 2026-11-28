@@ -9,20 +9,20 @@
     "id": "1154000512",
     "subfolder": "packages/mcp"
   },
-  "version": "0.2.3",
-  "websiteUrl": "https://apple.raintree.technology/mcp",
+  "version": "0.2.4",
+  "websiteUrl": "https://github.com/raintree-technology/hig-doctor/tree/main/packages/mcp#readme",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "hig-mcp",
-      "version": "0.2.3",
+      "version": "0.2.4",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
           "name": "HIG_SKILLS_DIR",
-          "description": "Optional override for the skills directory. The published package bundles the HIG skills corpus, so this is only needed to point the server at a different or newer local copy.",
+          "description": "Optional path to a different skills directory. The package bundles the HIG skills corpus.",
           "format": "filepath",
           "isRequired": false
         }

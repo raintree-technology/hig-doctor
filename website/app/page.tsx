@@ -1,17 +1,11 @@
-import AgentSkills from "@/components/AgentSkills";
-import Audience from "@/components/Audience";
 import AuditDemo from "@/components/AuditDemo";
-import BeforeAfter from "@/components/BeforeAfter";
-import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import HowItWorks from "@/components/HowItWorks";
 import Install from "@/components/Install";
-
 import Skills from "@/components/Skills";
-import UseCases from "@/components/UseCases";
 import { Separator } from "@/components/ui/separator";
+import { getSkillSummaries } from "@/lib/topics";
 
 function SectionDivider() {
   return (
@@ -39,29 +33,23 @@ async function getStars(): Promise<number | null> {
 
 export default async function Home() {
   const stars = await getStars();
+  const skills = getSkillSummaries();
+  const topicCount = skills.reduce((n, s) => n + s.references.length, 0);
   return (
     <div className="photo-bg min-h-screen">
       <Header />
       <main id="main-content" className="relative z-10">
-        <Hero stars={stars} />
+        <Hero
+          stars={stars}
+          skillCount={skills.length}
+          topicCount={topicCount}
+        />
         <SectionDivider />
         <AuditDemo />
         <SectionDivider />
-        <UseCases />
-        <SectionDivider />
-        <BeforeAfter />
-        <SectionDivider />
-        <HowItWorks />
-        <SectionDivider />
-        <Audience />
-        <SectionDivider />
-        <Skills />
-        <SectionDivider />
-        <AgentSkills />
+        <Skills skills={skills} />
         <SectionDivider />
         <Install />
-        <SectionDivider />
-        <FAQ />
       </main>
       <Footer />
     </div>

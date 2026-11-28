@@ -1,4 +1,4 @@
-// audit-generator.ts
+// Renders the Markdown audit report.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { ScanResult } from "./scanner";
@@ -96,7 +96,7 @@ export async function loadSkillContent(skillsDir: string, skillName: string): Pr
     const skillPath = join(skillsDir, skillName, "SKILL.md");
     const content = await readFile(skillPath, "utf-8");
     const stripped = content.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
-    const principlesMatch = stripped.match(/## Key Principles\n([\s\S]*?)(?=\n## |$)/);
+    const principlesMatch = stripped.match(/## Key Principles\r?\n([\s\S]*?)(?=\r?\n## |$)/);
     return principlesMatch ? principlesMatch[1].trim() : stripped.slice(0, 2000);
   } catch {
     return null;
@@ -133,32 +133,16 @@ export function generateAuditMarkdown(
   lines.push(`**Quick stats**: ${totalConcerns} potential concerns, ${totalPositives} positive patterns, ${totalPatterns} component usages detected across ${categories.length} HIG categories`);
   lines.push("");
 
-  // Instructions
-  lines.push("## Instructions for AI Evaluator");
+  lines.push("## How to use this report");
   lines.push("");
-  lines.push("You are reviewing a project for Apple Human Interface Guidelines compliance.");
-  lines.push("The HIG principles (accessibility, color systems, typography, responsive layout, motion) apply to all surfaces — native, web, and cross-platform.");
-  lines.push("For each category below, evaluate the code excerpts against the HIG reference material.");
-  lines.push("");
-  lines.push("**Scoring**: Rate each category 1-10:");
-  lines.push("- **9-10**: Excellent HIG compliance, follows best practices");
-  lines.push("- **7-8**: Good compliance with minor improvements possible");
-  lines.push("- **5-6**: Partial compliance, several areas need attention");
-  lines.push("- **3-4**: Significant HIG violations");
-  lines.push("- **1-2**: Major violations or missing fundamental practices");
-  lines.push("");
-  lines.push("**Output**: For each category, provide:");
-  lines.push("1. Score (1-10)");
-  lines.push("2. What's done well (cite specific code)");
-  lines.push("3. What needs improvement (cite specific file:line)");
-  lines.push("4. Specific fix recommendations");
+  lines.push("Concerns are probable problems found by static rules; positives and patterns only record what the code uses. Check each concern against the HIG reference under its category, then fix it or document why it does not apply. Automated findings do not establish HIG or accessibility conformance.");
   lines.push("");
 
   // Categories
   for (const category of categories) {
     lines.push(`## Category: ${category.label}`);
     lines.push("");
-    lines.push(`*${category.matches.length} detections across ${category.fileCount} file(s) — ${category.concerns} concern(s), ${category.positives} positive(s)*`);
+    lines.push(`*${category.matches.length} detections across ${category.fileCount} file(s): ${category.concerns} concern(s), ${category.positives} positive(s)*`);
     lines.push("");
 
     lines.push("### Code Excerpts");
@@ -179,116 +163,7 @@ export function generateAuditMarkdown(
       lines.push(`*Load reference from skill: ${category.skillName}*`);
     }
     lines.push("");
-
-    lines.push("### Evaluate");
-    lines.push("");
-    const checks = getEvaluationChecklist(category.skillName);
-    for (const check of checks) {
-      lines.push(`- ${check}`);
-    }
-    lines.push("");
   }
-
-  // Scoring table
-  lines.push("## Scoring Summary");
-  lines.push("");
-  lines.push("| Category | Score (1-10) | Key Findings |");
-  lines.push("|----------|-------------|-------------|");
-  for (const category of categories) {
-    lines.push(`| ${category.label} | | |`);
-  }
-  lines.push("| **Overall** | **/10** | |");
-  lines.push("");
 
   return lines.join("\n");
-}
-
-function getEvaluationChecklist(skillName: string): string[] {
-  const checklists: Record<string, string[]> = {
-    "hig-foundations": [
-      "Color usage: system semantic colors vs hardcoded values",
-      "Typography: Dynamic Type text styles vs fixed font sizes",
-      "Accessibility: labels, hints, traits on interactive elements",
-      "Dark mode: proper color adaptation, no hardcoded light/dark values",
-      "Motion: Reduce Motion support for animations",
-    ],
-    "hig-components-layout": [
-      "Navigation pattern matches app structure (tabs for flat, sidebar for deep)",
-      "Adaptive layout: responds to size classes, multitasking",
-      "Standard navigation components (NavigationSplitView, not deprecated NavigationView)",
-      "Consistent back navigation and spatial hierarchy",
-    ],
-    "hig-components-controls": [
-      "Standard control usage (Button, Toggle, Picker, etc.)",
-      "Proper button styles and roles",
-      "Clear action labels and consistent interaction patterns",
-    ],
-    "hig-components-selection": [
-      "Appropriate picker and selection controls",
-      "Clear selection state feedback",
-    ],
-    "hig-components-actions": [
-      "Button hierarchy and prominence",
-      "Destructive actions clearly marked",
-      "Swipe actions follow HIG conventions",
-    ],
-    "hig-components-presentation": [
-      "Sheets for focused tasks, popovers for contextual info",
-      "Alerts used sparingly for important decisions",
-      "Confirmation dialogs for destructive actions",
-    ],
-    "hig-components-textinput": [
-      "Text fields use appropriate keyboard types",
-      "Search functionality uses .searchable where appropriate",
-    ],
-    "hig-components-media": [
-      "Image handling with proper async loading",
-      "Media playback uses system controls",
-    ],
-    "hig-components-menus": [
-      "Context menus provide relevant actions",
-      "Menu organization follows HIG grouping conventions",
-    ],
-    "hig-components-dialogs": [
-      "Alerts used sparingly for important decisions",
-      "Sheets for focused tasks, popovers for contextual info",
-      "Confirmation dialogs for destructive actions",
-    ],
-    "hig-components-search": [
-      "Searchable modifier used for filterable content",
-      "Search suggestions and scopes where appropriate",
-    ],
-    "hig-components-status": [
-      "Progress indicators for long operations",
-      "Appropriate use of determinate vs indeterminate progress",
-    ],
-    "hig-components-content": [
-      "Content display uses appropriate containers",
-      "Image handling with proper async loading",
-    ],
-    "hig-components-system": [
-      "System integration uses standard APIs (ShareLink, PhotosPicker)",
-      "Deep link handling, widget support where relevant",
-    ],
-    "hig-patterns": [
-      "Drag and drop support where appropriate",
-      "Pull-to-refresh for refreshable content",
-      "Swipe actions follow HIG conventions",
-      "Undo support for destructive actions",
-    ],
-    "hig-inputs": [
-      "Text input uses appropriate field types",
-      "Keyboard shortcuts for power users (macOS/iPad)",
-      "Gesture usage follows platform conventions",
-    ],
-    "hig-technologies": [
-      "Apple framework integration follows HIG for that technology",
-      "Proper permission handling and progressive disclosure",
-    ],
-    "hig-platforms": [
-      "UI adapts appropriately across target platforms",
-      "Platform idioms respected (iPhone vs iPad vs Mac)",
-    ],
-  };
-  return checklists[skillName] ?? ["Evaluate against Apple HIG best practices for this category"];
 }

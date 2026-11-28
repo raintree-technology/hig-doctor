@@ -1,4 +1,4 @@
-// cache.ts — content-hash cache for local scans.
+// Content-hash cache for local scans.
 //
 // Analysis is a pure function of (path, content, ruleset), so re-scanning a
 // project only needs to re-analyze files whose content changed. The cache keys
@@ -33,6 +33,7 @@ function keyFor(path: string, content: string): string {
 
 export class ScanCache {
   private entries: Map<string, PatternMatch[]>;
+  private touched = new Set<string>();
   private hits = 0;
   private misses = 0;
 
@@ -44,7 +45,7 @@ export class ScanCache {
     try {
       const raw = await readFile(path, "utf-8");
       const parsed = JSON.parse(raw) as CacheFile;
-      // A namespace mismatch means the ruleset or cache format changed — drop it.
+      // A namespace mismatch means the ruleset or cache format changed: drop it.
       if (parsed.namespace === namespace() && parsed.entries) {
         return new ScanCache(new Map(Object.entries(parsed.entries)));
       }
@@ -56,7 +57,9 @@ export class ScanCache {
 
   /** Return cached findings for this file, or null on a miss. */
   get(path: string, content: string): PatternMatch[] | null {
-    const hit = this.entries.get(keyFor(path, content));
+    const key = keyFor(path, content);
+    this.touched.add(key);
+    const hit = this.entries.get(key);
     if (hit) {
       this.hits++;
       return hit;
@@ -66,24 +69,22 @@ export class ScanCache {
   }
 
   set(path: string, content: string, matches: PatternMatch[]): void {
-    this.entries.set(keyFor(path, content), matches);
+    const key = keyFor(path, content);
+    this.touched.add(key);
+    this.entries.set(key, matches);
   }
 
   get stats(): { hits: number; misses: number } {
     return { hits: this.hits, misses: this.misses };
   }
 
-  /** Persist only the keys touched this run, so deleted files don't accumulate. */
-  async save(path: string, touched: Set<string>): Promise<void> {
+  /** Persist only entries read or written this run, so deleted files drop out. */
+  async save(path: string): Promise<void> {
     const entries: Record<string, PatternMatch[]> = {};
     for (const [k, v] of this.entries) {
-      if (touched.has(k)) entries[k] = v;
+      if (this.touched.has(k)) entries[k] = v;
     }
     const file: CacheFile = { namespace: namespace(), entries };
     await writeFile(path, JSON.stringify(file));
-  }
-
-  keyOf(path: string, content: string): string {
-    return keyFor(path, content);
   }
 }

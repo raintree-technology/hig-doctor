@@ -4,7 +4,7 @@ import { Github, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import BrandMark from "@/components/BrandMark";
-import { cn } from "@/lib/utils";
+import { cn, REPO_URL } from "@/lib/utils";
 
 interface NavItem {
   label: string;
@@ -16,18 +16,14 @@ interface NavItem {
 }
 
 const homeNavItems: NavItem[] = [
-  { label: "Use Cases", href: "#use-cases", id: "use-cases" },
-  { label: "How It Works", href: "#how-it-works", id: "how-it-works" },
+  { label: "Demo", href: "#try-it", id: "try-it" },
   { label: "What's Included", href: "#skills", id: "skills" },
   { label: "Topics", href: "/topics", route: "/topics" },
-  { label: "MCP", href: "/mcp", route: "/mcp" },
   { label: "Install", href: "#install", id: "install" },
-  { label: "FAQ", href: "#faq", id: "faq" },
 ];
 
 const topicNavItems: NavItem[] = [
   { label: "Topics", href: "/topics", route: "/topics" },
-  { label: "MCP", href: "/mcp", route: "/mcp" },
   { label: "Install", href: "/#install" },
 ];
 
@@ -39,7 +35,6 @@ export default function Header({
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
-  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -142,7 +137,6 @@ export default function Header({
 
   return (
     <header
-      ref={headerRef}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500 pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]",
         scrolled
@@ -160,7 +154,7 @@ export default function Header({
           aria-label="HIG Doctor home"
           tabIndex={menuOpen ? -1 : undefined}
         >
-          <BrandMark className="h-5 w-5 text-foreground" aria-hidden="true" />
+          <BrandMark className="h-5 w-5 text-foreground" />
           HIG Doctor
         </a>
 
@@ -193,7 +187,7 @@ export default function Header({
 
         <div className="flex items-center gap-1">
           <a
-            href="https://github.com/raintree-technology/hig-doctor"
+            href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="w-10 h-10 flex items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-all"

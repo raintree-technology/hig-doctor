@@ -1,21 +1,22 @@
 ---
 name: hig-project-context
-version: 1.0.0
 description: >-
-  Create or update a shared Apple design context document that other HIG skills
-  use to tailor guidance. Use when the user says "set up my project context,"
-  "what platforms am I targeting," "configure HIG settings," or when starting a
-  new Apple platform project. Also activates when other HIG skills need project
-  context but none exists yet. This skill creates .claude/apple-design-context.md
-  so that hig-foundations, hig-platforms, hig-components-*, hig-inputs, and
-  hig-technologies can provide targeted advice without repetitive questions.
+  When the user starts HIG work on a project, asks to set up or update their design
+  context, or another hig-* skill needs project details that are not recorded yet. Reads
+  the codebase, confirms with the user, and writes .agents/apple-design-context.md
+  (platforms, stack, design system, accessibility targets) so the other HIG skills stop
+  re-asking.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Project Context
 
-Create and maintain `.claude/apple-design-context.md` so other HIG skills can skip redundant questions.
+Create and maintain `.agents/apple-design-context.md` so other HIG skills can skip redundant questions.
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+If `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) exists, read it first and update it instead of starting over.
 
 ## Gathering Context
 
@@ -67,7 +68,7 @@ Present findings and ask the user to confirm or correct. Then gather anything st
 
 ## Context Document Template
 
-Generate `.claude/apple-design-context.md` using this structure:
+Generate `.agents/apple-design-context.md` using this structure:
 
 ```markdown
 # Apple Design Context
@@ -114,7 +115,7 @@ Generate `.claude/apple-design-context.md` using this structure:
 
 When updating an existing context document:
 
-1. Read the current `.claude/apple-design-context.md`
+1. Read the current `.agents/apple-design-context.md` (move an older `.claude/` copy there)
 2. Ask what has changed
 3. Update only the changed sections
 4. Preserve all unchanged information
@@ -127,7 +128,3 @@ When updating an existing context document:
 - **hig-components-*** -- Component recommendations
 - **hig-inputs** -- Input method coverage
 - **hig-technologies** -- Apple technology relevance
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

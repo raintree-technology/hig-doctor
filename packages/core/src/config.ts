@@ -8,7 +8,7 @@
 //       { "files": ["marketing/**"], "rules": { "css/outline-none": "off" } }
 //     ]
 //   }
-// Rule keys are stable rule IDs (see docs/rules.md) or prefix globs ending in
+// Rule keys are stable rule IDs (see the README rule table) or prefix globs ending in
 // "*". Values: "off" drops the rule, a severity remaps concern severity, "on"
 // keeps the default. Overrides apply per file glob; the last matching override
 // wins over the global rules map.
@@ -56,11 +56,11 @@ function validateRules(
   for (const [id, setting] of Object.entries(rules)) {
     if (typeof setting !== "string" || !VALID_SETTINGS.has(setting)) {
       throw new Error(
-        `${where}: invalid setting ${JSON.stringify(setting)} for rule "${id}" — expected "off", "on", "critical", "serious", or "moderate"`,
+        `${where}: invalid setting ${JSON.stringify(setting)} for rule "${id}": expected "off", "on", "critical", "serious", or "moderate"`,
       );
     }
     if (!id.includes("*") && !getRuleById(id)) {
-      warnings.push(`${where}: unknown rule ID "${id}" (see docs/rules.md)`);
+      warnings.push(`${where}: unknown rule ID "${id}"`);
     }
     out[id] = setting as RuleSetting;
   }

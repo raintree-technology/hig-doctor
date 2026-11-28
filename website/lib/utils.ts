@@ -12,3 +12,7 @@ export function anchorFor(name: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 }
+
+export const REPO_URL = "https://github.com/raintree-technology/hig-doctor";
+export const INSTALL_COMMAND = "npx skills add raintree-technology/hig-doctor";
+export const SITE_URL = "https://apple.raintree.technology";

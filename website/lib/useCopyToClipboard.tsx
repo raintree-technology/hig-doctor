@@ -12,8 +12,12 @@ export function useCopyToClipboard(resetMs = 2000) {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const copy = useCallback(
-    (text: string, id = "default") => {
-      navigator.clipboard?.writeText(text);
+    async (text: string, id = "default") => {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        return; // insecure context or permission denied: never claim success
+      }
       setCopied(id);
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(null), resetMs);
@@ -25,10 +29,8 @@ export function useCopyToClipboard(resetMs = 2000) {
 }
 
 /**
- * Visually-hidden polite live region. Screen readers announce copy success
- * here — putting aria-live on the button itself does NOT reliably announce a
- * change to that button's own aria-label, so the success was previously silent
- * to assistive tech.
+ * Visually hidden live region that announces copy success. aria-live on the
+ * button itself does not reliably announce a change to its own label.
  */
 export function CopyStatus({ active }: { active: boolean }) {
   return (

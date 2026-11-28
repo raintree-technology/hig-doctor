@@ -68,7 +68,7 @@ export default function TopicActions({ slug }: { slug: string }) {
       </span>
       {state === "error" && (
         <span className="text-sm text-red-400">
-          Couldn’t copy — open the Markdown view instead.
+          Couldn’t copy. Open the Markdown view instead.
         </span>
       )}
     </div>

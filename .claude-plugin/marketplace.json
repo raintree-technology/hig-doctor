@@ -5,13 +5,13 @@
     "email": "hq@zacharyr0th.com"
   },
   "metadata": {
-    "description": "HIG Doctor — Apple Human Interface Guidelines for AI coding agents, with 14 skills, an MCP server, and a universal HIG compliance auditor. Snapshot Feb 2025.",
+    "description": "Apple Human Interface Guidelines skills, an MCP server, and a source audit CLI for coding agents.",
     "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "apple-hig-skills",
-      "description": "HIG Doctor bundles 14 Apple HIG skills (foundations, platforms, patterns, inputs, technologies, and 8 component categories), an MCP server (hig_list_skills / hig_lookup / hig_search / hig_audit / hig_audit_file / hig_explain_finding), and a Bun-based CLI auditor that detects 431 HIG rules across SwiftUI, UIKit, AppKit, watchOS, visionOS, React, Vue, Svelte, Angular, Compose, Android XML, React Native, Flutter, CSS, and HTML.",
+      "description": "14 Apple HIG skills, the hig-mcp server, and the hig-doctor audit CLI (75 concern checks across 14 frameworks).",
       "source": "./",
       "strict": false,
       "skills": [

@@ -1,0 +1,67 @@
+name: Publish npm package
+description: Verify, test, build, and publish one workspace package with npm trusted publishing.
+
+inputs:
+  directory:
+    description: Package directory, e.g. packages/cli
+    required: true
+  tag-prefix:
+    description: Release tag prefix, e.g. hig-doctor-v
+    required: true
+  allow-existing:
+    description: On workflow_dispatch, skip npm publish (instead of failing) when the version exists
+    default: "false"
+
+outputs:
+  published:
+    description: "true when this run published to npm"
+    value: ${{ steps.version.outputs.publish }}
+
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@5228313ee0372e111a38da051671ca30fc5a96db
+      with:
+        version: 2026.7.1
+        install: true
+        cache: true
+
+    - id: version
+      name: Check tag and npm version
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      env:
+        TAG_PREFIX: ${{ inputs.tag-prefix }}
+        ALLOW_EXISTING: ${{ inputs.allow-existing }}
+      run: |
+        NAME="$(node -p "require('./package.json').name")"
+        VERSION="$(node -p "require('./package.json').version")"
+        if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "${GITHUB_REF_NAME#"$TAG_PREFIX"}" != "$VERSION" ]; then
+          echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+          exit 1
+        fi
+        if npm view "$NAME@$VERSION" version > /dev/null 2>&1; then
+          if [ "$ALLOW_EXISTING" = "true" ] && [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "::error::$NAME@$VERSION is already on npm"
+          exit 1
+        fi
+        echo "publish=true" >> "$GITHUB_OUTPUT"
+
+    - name: Install, test, build
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: |
+        mise run setup
+        npm run typecheck
+        bun test
+        npm run build
+        mise x -- npm pack --dry-run
+
+    - name: Publish with trusted publishing
+      if: steps.version.outputs.publish == 'true'
+      shell: bash
+      working-directory: ${{ inputs.directory }}
+      run: mise x -- npm publish --provenance --access public

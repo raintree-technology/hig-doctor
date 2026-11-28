@@ -1,11 +1,9 @@
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { TocEntry } from "@/lib/markdown";
 import type { TopicMeta } from "@/lib/topics";
-import { anchorFor } from "@/lib/utils";
-import TopicCopyButton from "./TopicCopyButton";
+import { anchorFor, INSTALL_COMMAND } from "@/lib/utils";
+import CopyButton from "./CopyButton";
 import TopicToc from "./TopicToc";
-
-const INSTALL_COMMAND = "npx skills add raintree-technology/hig-doctor";
 
 interface TopicSidebarProps {
   skillDisplayName: string;
@@ -127,7 +125,11 @@ export default function TopicSidebar({
           <code className="flex-1 text-[13px] text-muted-foreground truncate font-mono">
             {INSTALL_COMMAND}
           </code>
-          <TopicCopyButton text={INSTALL_COMMAND} />
+          <CopyButton
+            text={INSTALL_COMMAND}
+            label="Copy install command"
+            className="h-8 w-8"
+          />
         </div>
       </div>
     </aside>

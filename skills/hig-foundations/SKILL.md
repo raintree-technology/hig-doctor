@@ -1,21 +1,20 @@
 ---
 name: hig-foundations
-version: 1.0.0
 description: >-
-  Apple Human Interface Guidelines design foundations. Use this skill when the user asks about
-  "HIG color", "Apple typography", "SF Symbols", "dark mode guidelines", "accessible design",
-  "Apple design foundations", "app icon", "layout guidelines", "materials", "motion", "privacy",
-  "right to left", "RTL", "inclusive design", branding, images, spatial layout, or writing style.
-  Also use when the user says "my colors look wrong in dark mode", "what font should I use",
-  "is my app accessible enough", "how do I support Dynamic Type", "what contrast ratio do I need",
-  "how do I pick system colors", or "my icons don't match the system style".
-  Cross-references: hig-platforms for platform-specific guidance, hig-patterns for interaction
-  patterns, hig-components-layout for structural components, hig-components-content for display.
+  When the user asks about color, dark mode, typography, Dynamic Type, SF Symbols,
+  icons, app icons, layout and safe areas, materials, motion, accessibility, privacy
+  prompts, right-to-left support, inclusion, branding, images, or UI writing in an Apple
+  app. Covers the shared HIG foundations every platform builds on. For per-platform
+  rules, see hig-platforms. For specific components, see the hig-components-* skills.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Design Foundations
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -72,6 +71,10 @@ Consider how principles interact:
 
 5. **Privacy + Writing + Onboarding** -- Permission requests need clear, specific usage descriptions. Time them to when the user will understand the benefit.
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Cite the specific HIG foundation** with file and section.
@@ -92,7 +95,3 @@ Consider how principles interact:
 - **hig-patterns** -- Interaction patterns where foundations like writing and accessibility are critical
 - **hig-components-layout** -- Structural components implementing layout principles
 - **hig-components-content** -- Content display using color, typography, and images
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

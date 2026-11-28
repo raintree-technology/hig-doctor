@@ -1,4 +1,4 @@
-// analyze.ts — the tiered analysis entry point.
+// Tiered analysis entry point.
 //
 // Base tier: detectPatterns (regex, always available, dependency-free).
 // Refinement tiers run on top and are strictly precision-improving:

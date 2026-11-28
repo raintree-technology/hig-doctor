@@ -5,7 +5,7 @@ import {
   detectPatterns,
   getRuleById,
   type PatternMatch,
-  RULE_COUNT,
+  ruleCatalog,
 } from "@hig-core/patterns";
 import {
   AlertTriangle,
@@ -24,8 +24,12 @@ import {
   categoryLabel,
   compareReviewRuns,
   concernFindings,
+  findingKey,
   groupBySeverity,
+  type ReviewProgress,
 } from "./audit-review";
+
+const CONCERN_CHECKS = ruleCatalog().filter((r) => r.type === "concern").length;
 
 export default function AuditDemo() {
   const [sampleKey, setSampleKey] = useState<SampleKey>("react-bad");
@@ -37,7 +41,7 @@ export default function AuditDemo() {
   const [previousResults, setPreviousResults] = useState<PatternMatch[] | null>(
     null,
   );
-  const [hasRun, setHasRun] = useState(false);
+  const hasRun = results !== null;
 
   const sample = SAMPLES[sampleKey];
 
@@ -47,21 +51,13 @@ export default function AuditDemo() {
     setFilename(SAMPLES[key].filename);
     setResults(null);
     setPreviousResults(null);
-    setHasRun(false);
   };
 
-  const handleSourceChange = (nextCode: string) => {
+  // An edit invalidates the current run but keeps it as the baseline for the
+  // next one, so the re-run can report resolved and new findings.
+  const handleEdit = () => {
     if (results !== null) setPreviousResults(results);
-    setCode(nextCode);
     setResults(null);
-    setHasRun(false);
-  };
-
-  const handleFilenameChange = (nextFilename: string) => {
-    if (results !== null) setPreviousResults(results);
-    setFilename(nextFilename);
-    setResults(null);
-    setHasRun(false);
   };
 
   const handleRun = () => {
@@ -72,7 +68,6 @@ export default function AuditDemo() {
     const matches = /\.swift$/.test(filename) ? refineSwift(base, code) : base;
     if (results !== null) setPreviousResults(results);
     setResults(matches);
-    setHasRun(true);
   };
 
   const grouped = useMemo(
@@ -103,9 +98,9 @@ export default function AuditDemo() {
             Review interface code in your browser
           </h2>
           <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-xl">
-            Paste a component or choose a sample. Run {RULE_COUNT} local checks,
-            review the prioritized findings, and re-run the audit after each
-            change.
+            Paste a component or choose a sample. Run {CONCERN_CHECKS} concern
+            checks locally, review the prioritized findings, and re-run the
+            audit after each change.
           </p>
         </div>
 
@@ -158,9 +153,10 @@ export default function AuditDemo() {
                   <input
                     aria-label="Filename"
                     value={filename}
-                    onChange={(event) =>
-                      handleFilenameChange(event.target.value)
-                    }
+                    onChange={(event) => {
+                      handleEdit();
+                      setFilename(event.target.value);
+                    }}
                     className="bg-transparent text-xs text-white/70 font-mono outline-none focus:text-white"
                   />
                   <span className="text-xs text-white/40">·</span>
@@ -180,7 +176,10 @@ export default function AuditDemo() {
               <textarea
                 aria-label="Code to audit"
                 value={code}
-                onChange={(event) => handleSourceChange(event.target.value)}
+                onChange={(event) => {
+                  handleEdit();
+                  setCode(event.target.value);
+                }}
                 spellCheck={false}
                 className="min-h-[300px] w-full resize-none bg-transparent p-4 font-mono text-sm text-white/90 outline-none sm:min-h-[360px]"
               />
@@ -282,9 +281,7 @@ export default function AuditDemo() {
             </div>
             <p className="mt-3 text-xs text-muted-foreground">
               Uses the shared browser-compatible rules from the{" "}
-              <code className="px-1 py-0.5 rounded bg-muted">
-                bun run audit
-              </code>{" "}
+              <code className="px-1 py-0.5 rounded bg-muted">hig-doctor</code>{" "}
               CLI and the{" "}
               <code className="px-1 py-0.5 rounded bg-muted">hig_audit</code>{" "}
               MCP tool. TypeScript AST checks remain available in the CLI and
@@ -297,11 +294,7 @@ export default function AuditDemo() {
   );
 }
 
-function ReviewProgressSummary({
-  progress,
-}: {
-  progress: { resolved: number; introduced: number; unchanged: number };
-}) {
+function ReviewProgressSummary({ progress }: { progress: ReviewProgress }) {
   return (
     <div className="mb-4 flex flex-wrap gap-2 text-xs">
       <span className="rounded-full border border-green-500/30 bg-green-500/10 px-2.5 py-1 text-green-300">
@@ -411,12 +404,15 @@ function FindingBucket({
       <button
         type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full flex items-center justify-between px-3 py-2 text-sm font-medium"
       >
         <span className="flex items-center gap-2">
-          {tone === "red" && <AlertTriangle className="h-3.5 w-3.5" />}
-          {tone === "amber" && <AlertTriangle className="h-3.5 w-3.5" />}
-          {tone === "green" && <Check className="h-3.5 w-3.5" />}
+          {tone === "green" ? (
+            <Check className="h-3.5 w-3.5" aria-hidden="true" />
+          ) : (
+            <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
           {label}
           <span className="text-xs text-muted-foreground">
             ({items.length})
@@ -435,7 +431,7 @@ function FindingBucket({
             const rule = getRuleById(match.ruleId);
             return (
               <li
-                key={`${match.ruleId}:${match.line}:${match.lineContent}`}
+                key={findingKey(match)}
                 className="rounded-md bg-background/40 px-2.5 py-2 text-xs"
               >
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1">

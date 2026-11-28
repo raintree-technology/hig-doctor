@@ -1,4 +1,4 @@
-// audit.ts — Full pipeline: scan → detect → categorize → generate markdown
+// Full pipeline: scan, detect, apply config and baseline, categorize, render Markdown.
 import { scanProject, type ScanResult } from "./scanner";
 import { type PatternMatch } from "./patterns";
 import { analyzeFile } from "./analyze";
@@ -43,7 +43,7 @@ export interface AuditResult {
   baselinePath: string | null;
   /** Concerns absorbed by the baseline (hidden from results and gating). */
   baselined: number;
-  /** Baseline occurrences that no longer match anything — time to re-snapshot. */
+  /** Baseline occurrences that no longer match anything (time to re-snapshot). */
   baselineStale: number;
   /** Cache hit/miss counts when the cache is enabled, else null. */
   cacheStats: { hits: number; misses: number } | null;
@@ -68,17 +68,15 @@ export async function audit(directory: string, skillsDir?: string, options: Audi
   const allFiles = [...scanResult.codeFiles, ...scanResult.styleFiles, ...scanResult.markupFiles];
   const cachePath = join(resolvedDir, CACHE_FILENAME);
   const cache = options.cache ? await ScanCache.load(cachePath) : null;
-  const touched = new Set<string>();
   for (const file of allFiles) {
     let matches = cache?.get(file.relativePath, file.content) ?? null;
     if (matches === null) {
       matches = analyzeFile(file.content, file.relativePath);
       cache?.set(file.relativePath, file.content, matches);
     }
-    if (cache) touched.add(cache.keyOf(file.relativePath, file.content));
     detected.push(...matches);
   }
-  if (cache) await cache.save(cachePath, touched);
+  if (cache) await cache.save(cachePath);
   const configured = applyConfig(detected, loaded.config);
 
   // 4. Apply baseline: previously-snapshotted concerns are absorbed so only
@@ -108,14 +106,10 @@ export async function audit(directory: string, skillsDir?: string, options: Audi
   if (skillsDir) {
     resolvedSkillsDir = resolve(skillsDir);
   } else {
-    // Try to find skills directory relative to common locations
-    const candidates = [
-      join(resolvedDir, "skills"),
-      join(resolvedDir, "..", "skills"),
-      join(resolvedDir, "..", "..", "skills"),
-      // Relative to this package (for development: packages/core/src → repo root)
-      join(moduleDir, "..", "..", "..", "skills"),
-    ];
+    // The audited project's own skills/, then this repo's (running from source).
+    // Parent directories are not searched: an unrelated ../skills folder would
+    // otherwise leak into the report.
+    const candidates = [join(resolvedDir, "skills"), join(moduleDir, "..", "..", "..", "skills")];
     for (const candidate of candidates) {
       try {
         await access(candidate);

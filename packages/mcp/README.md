@@ -1,100 +1,49 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/raintree-technology/hig-doctor/main/brand/hig-doctor-mark.svg" alt="HIG Doctor" width="72" height="72" />
+  <img src="https://apple.raintree.technology/logo.svg" alt="HIG Doctor" width="72" height="72" />
 </p>
 
-# HIG Doctor MCP server
+# hig-mcp
 
-**Active MCP server for developers connecting HIG Doctor to coding agents.**
-It exposes the HIG skills corpus and source audit as structured tools.
-
-Runs under Node 20+ (after build) or Bun (directly from source). Works with Claude Desktop, Cursor, Windsurf, and Claude Code. Transports: stdio (default) and streamable HTTP (`--http`).
-
-## Install and start
+MCP server for the HIG Doctor skills corpus and audit engine. Node 22+ or Bun.
 
 ```bash
-npx hig-mcp
+npx hig-mcp              # stdio
+npx hig-mcp --http 3845  # streamable HTTP at http://127.0.0.1:3845/mcp
 ```
 
-Expected result: the process starts an MCP stdio server and advertises the six
-tools below. The published package includes the skills corpus.
+## Client config
+
+Claude Desktop (`~/Library/Application Support/Claude/claude_desktop_config.json`), Cursor, Windsurf and Claude Code all take the same `mcpServers` entry:
+
+```json
+{
+  "mcpServers": {
+    "hig-doctor": { "command": "npx", "args": ["-y", "hig-mcp"] }
+  }
+}
+```
+
+From a checkout, use `bun /abs/path/packages/mcp/src/index.ts` or, after `bun run build`, `node /abs/path/packages/mcp/dist/index.js`.
 
 ## Tools
 
 | Tool | Purpose |
 |------|---------|
-| `hig_list_skills` | Enumerate available skills with descriptions and reference topics. Call first to discover the corpus. |
-| `hig_lookup` | Fetch HIG reference markdown. Provide a skill name (e.g. `hig-foundations`) or skill + topic (e.g. `skill=hig-foundations, topic=color`). |
-| `hig_search` | BM25 full-text search across every reference topic. Ask in natural language (e.g. "minimum touch target size") and get ranked topics with snippets. |
-| `hig_audit` | Run the HIG compliance audit on a project directory. Returns severity counts, per-category breakdown, a markdown report, config/baseline status, and an optional `fail_on` gate. |
-| `hig_audit_file` | Audit a single file — the fast inner loop after writing or editing code. Returns each finding with rule ID, severity, line, fix guidance, and HIG citation. |
-| `hig_explain_finding` | Explain a finding: full rule metadata plus an excerpt of the cited Apple HIG reference. Pass a `ruleId` from an audit result. |
+| `hig_list_skills` | List skills with descriptions and reference topics. |
+| `hig_lookup` | Return a skill overview, or one topic (`skill=hig-foundations, topic=color`). |
+| `hig_search` | BM25 search across all topics, e.g. "minimum touch target size". |
+| `hig_audit` | Audit a project directory: severity counts, categories, markdown report, optional `fail_on` gate. Honors `hig-doctor.config.json`, `.hig-baseline.json` and `hig-disable` comments. |
+| `hig_audit_file` | Audit one file: findings with rule ID, severity, line, fix and HIG link. |
+| `hig_explain_finding` | Rule metadata plus an excerpt of the HIG topic it cites. |
 
-Every tool returns `structuredContent` (parsed JSON) alongside the text mirror, so agents can consume structure directly. Content is from Apple's HIG, snapshot dated 2025-02-02; Apple's [live Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) remain canonical.
+Every tool returns `structuredContent` plus a JSON text mirror. `skill` and `topic` must be kebab-case; audit paths must be absolute. Content is an attributed snapshot of Apple's HIG (2025-02-02); the [live HIG](https://developer.apple.com/design/human-interface-guidelines/) is canonical.
 
-## Run from a checkout
+## Skills directory
 
-```bash
-git clone https://github.com/raintree-technology/hig-doctor.git
-cd hig-doctor/packages/mcp
-bun install            # or: npm install
-bun src/index.ts       # run directly (no build), or:
-npm run build && node dist/index.js
-```
+The npm package bundles the corpus at `dist/skills`. Set `HIG_SKILLS_DIR` to use a different copy. Otherwise the server tries the bundled copy, the monorepo `skills/`, then `$PWD/skills`.
 
-## Claude Desktop config
+## Limits
 
-Edit `~/Library/Application Support/Claude/claude_desktop_config.json`:
+Audits are static evidence, not proof of HIG conformance or accessibility. HTTP mode binds to 127.0.0.1, rejects non-loopback `Host` headers and has no authentication, so any local process can call it, including the audit tools that read files. Prefer stdio.
 
-```json
-{
-  "mcpServers": {
-    "hig-doctor": {
-      "command": "npx",
-      "args": ["-y", "hig-mcp"]
-    }
-  }
-}
-```
-
-For a local checkout, point `command`/`args` at the Bun source (`bun /abs/path/packages/mcp/src/index.ts`) or the built Node artifact (`node /abs/path/packages/mcp/dist/index.js`).
-
-## Streamable HTTP transport
-
-For remote or multi-client setups, start the server over HTTP instead of stdio:
-
-```bash
-hig-mcp --http 3845      # POST /mcp on the given port (default 3845)
-```
-
-Each request is handled statelessly, so concurrent clients are safe.
-
-## Cursor / Windsurf / Claude Code
-
-All honor the MCP stdio protocol via each editor's `mcpServers` config. Point `command`/`args` at `npx hig-mcp`, or at the Bun/Node entry point of a local checkout.
-
-## Skills directory resolution
-
-The server resolves the skills corpus in this order:
-
-1. `$HIG_SKILLS_DIR` — explicit override (point at a newer local copy)
-2. `<module-dir>/skills` — bundled alongside the built artifact (the npm distribution)
-3. Monorepo dev layout — `../../../skills` from the source file
-4. `$PWD/skills` — current working directory
-
-The published npm package bundles the corpus at `dist/skills`, so `$HIG_SKILLS_DIR` is only needed to override it.
-
-## Input validation
-
-Slug arguments (`skill`, `topic`) are validated against a kebab-case allowlist (`/^[a-z0-9-]+$/`) before being used to construct filesystem paths. `hig_audit.directory` and `hig_audit_file.file` must be absolute paths. Invalid inputs throw before any filesystem access.
-
-## Limits and support boundary
-
-The audit tools provide static review evidence; they do not prove HIG
-conformance, accessibility, or design quality. HTTP mode does not add
-authentication or TLS, so place it behind an appropriate local or trusted
-transport boundary. See the [project guide](../../README.md),
-[benchmark](../../docs/benchmark.md), and [security policy](../../SECURITY.md).
-
-## License
-
-MIT for this package. Apple HIG reference content read by `hig_lookup`/`hig_search` is © Apple Inc. — see the repository root [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) for the full attribution.
+See the [project README](https://github.com/raintree-technology/hig-doctor#readme), [rule catalog](https://github.com/raintree-technology/hig-doctor#framework-coverage), [security policy](https://github.com/raintree-technology/hig-doctor/blob/main/SECURITY.md) and [changelog](https://github.com/raintree-technology/hig-doctor/blob/main/CHANGELOG.md). MIT licensed. Apple HIG content is © Apple Inc.; see [THIRD_PARTY_NOTICES.md](https://github.com/raintree-technology/hig-doctor/blob/main/THIRD_PARTY_NOTICES.md).

@@ -1,22 +1,19 @@
 ---
 name: hig-components-controls
-version: 1.0.0
 description: >-
-  Apple HIG guidance for selection and input controls including pickers, toggles,
-  sliders, steppers, segmented controls, combo boxes, text fields, text views,
-  labels, token fields, virtual keyboards, rating indicators, and gauges. Use
-  this skill when the user says "picker or segmented control," "how should my
-  form look," "what keyboard type should I use," "toggle vs checkbox," or asks
-  about picker design, toggle, switch, slider, stepper, text field, text input,
-  segmented control, combo box, label, token field, virtual keyboard, rating
-  indicator, gauge, form design, input validation, or control state management.
-  Cross-references: hig-components-menus, hig-components-dialogs,
-  hig-components-search.
+  When the user builds forms or input controls in an Apple app: pickers, toggles,
+  sliders, steppers, segmented controls, combo boxes, text fields, text views, labels,
+  token fields, gauges, rating indicators, or keyboard types. For buttons and menus, see
+  hig-components-menus. For search fields, see hig-components-search.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Selection and Input Controls
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -61,6 +58,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [rating-indicators.md](references/rating-indicators.md) | Rating indicators | Star ratings, display-only |
 | [gauges.md](references/gauges.md) | Gauges | Level indicators, range display |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Control recommendation with rationale** and why alternatives are less suitable.
@@ -82,7 +83,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-search** -- Search fields sharing text input patterns
 - **hig-inputs** -- Keyboard, pointer, gesture interactions with controls
 - **hig-foundations** -- Typography, color, layout for control styling
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

@@ -1,7 +1,5 @@
-import TopicCopyButton from "./TopicCopyButton";
-import UpdateNotify from "./UpdateNotify";
-
-const INSTALL_COMMAND = "npx skills add raintree-technology/hig-doctor";
+import { INSTALL_COMMAND } from "@/lib/utils";
+import CopyButton from "./CopyButton";
 
 export default function TopicCTA() {
   return (
@@ -18,10 +16,11 @@ export default function TopicCTA() {
           <code className="text-sm text-muted-foreground font-mono">
             {INSTALL_COMMAND}
           </code>
-          <TopicCopyButton text={INSTALL_COMMAND} />
-        </div>
-        <div className="mt-10 max-w-sm mx-auto">
-          <UpdateNotify />
+          <CopyButton
+            text={INSTALL_COMMAND}
+            label="Copy install command"
+            className="h-8 w-8"
+          />
         </div>
       </div>
     </section>

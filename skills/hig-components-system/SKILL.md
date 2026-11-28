@@ -1,22 +1,19 @@
 ---
 name: hig-components-system
-version: 1.0.0
 description: >-
-  Apple HIG guidance for system experience components: widgets, live activities,
-  notifications, complications, home screen quick actions, top shelf, watch faces,
-  app clips, and app shortcuts. Use when asked about: "widget design", "live activity",
-  "notification design", "complication", "home screen quick action",
-  "top shelf", "watch face", "app clip", "app shortcut", "system experience".
-  Also use when the user says "how do I design a widget," "what should my notification
-  look like," "how do Live Activities work," "should I make an App Clip," or asks about
-  surfaces outside the main app.
-  Cross-references: hig-components-status for progress in widgets, hig-inputs for
-  interaction patterns, hig-technologies for Siri and system integration.
+  When the user builds an experience outside the main app: widgets, Live Activities,
+  notifications, watch complications and faces, Home Screen quick actions, App Clips,
+  App Shortcuts, or the Apple TV top shelf. For Siri and other services, see
+  hig-technologies. For notification permission flows, see hig-patterns.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: System Experiences
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -62,6 +59,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [watch-faces.md](references/watch-faces.md) | Watch faces | Custom complications, face sharing |
 | [app-shortcuts.md](references/app-shortcuts.md) | App Shortcuts | Siri, Spotlight, voice triggers |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **System experience recommendation** -- which surface best fits the use case.
@@ -82,7 +83,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-status** -- Progress indicators in widgets or Live Activities
 - **hig-inputs** -- Interaction patterns for system experiences (Digital Crown for complications)
 - **hig-technologies** -- Siri for App Shortcuts, HealthKit for complications, NFC for App Clips
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

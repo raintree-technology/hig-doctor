@@ -1,20 +1,20 @@
 ---
 name: hig-platforms
-version: 1.0.0
 description: >-
-  Apple Human Interface Guidelines for platform-specific design. Use this skill when the user asks about
-  "designing for iOS", "iPad app design", "macOS design", "tvOS", "visionOS", "watchOS", "Apple platform",
-  "which platform", platform differences, platform-specific conventions, or multi-platform app design.
-  Also use when the user says "should I design differently for iPad vs iPhone", "how does my app work
-  on visionOS", "what's different about macOS apps", "porting my app to another platform",
-  "universal app design", or "what input methods does this platform use".
-  Cross-references: hig-foundations for shared design foundations, hig-patterns for interaction patterns,
-  hig-components-layout for navigation structures, hig-components-content for content display.
+  When the user designs for or ports between iPhone, iPad, Mac, Apple TV, Apple Watch,
+  Apple Vision Pro, or games, or asks how conventions differ across Apple platforms.
+  Covers each platform's layout, navigation, and input expectations. For shared
+  foundations like color and type, see hig-foundations. For input devices in depth, see
+  hig-inputs.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Platform Design
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -58,6 +58,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 
 5. **Maintain brand consistency** while respecting each platform's visual language and interaction patterns.
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Platform-specific recommendations** citing relevant HIG sections.
@@ -78,7 +82,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-patterns** -- Interaction patterns that manifest differently per platform
 - **hig-components-layout** -- Navigation structures (tab bars, sidebars, split views) that vary by platform
 - **hig-components-content** -- Content display that adapts across platforms
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

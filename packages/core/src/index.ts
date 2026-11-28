@@ -1,6 +1,4 @@
-// @raintree-technology/hig-doctor-core — public API surface.
-// The CLI, MCP server, and website audit demo all consume the engine through
-// this module; keep additions here deliberate since they become npm API.
+// Public API of @raintree-technology/hig-doctor-core. Everything exported here is npm API.
 export {
   audit,
   type AuditOptions,
@@ -72,10 +70,3 @@ export {
   type SuggestedFix,
   type FixApplication,
 } from "./fixes";
-export {
-  runBenchmark,
-  BENCHMARK_CASES,
-  type BenchmarkCase,
-  type BenchmarkReport,
-  type RuleScore,
-} from "./benchmark";

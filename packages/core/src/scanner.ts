@@ -127,10 +127,7 @@ async function loadIgnorePatterns(directory: string): Promise<string[]> {
 function buildIgnoreMatcher(patterns: string[]): (relPath: string) => boolean {
   const regexps = patterns.map(globToRegExp);
   if (regexps.length === 0) return () => false;
-  return (relPath: string) => {
-    const posix = relPath.split(sep).join("/");
-    return regexps.some(re => re.test(posix));
-  };
+  return (relPath: string) => regexps.some(re => re.test(relPath));
 }
 
 // Read a UTF-8 file, skipping anything too large to be worth scanning. Returns
@@ -173,7 +170,8 @@ async function walkDir(dir: string, rootDir: string, result: ScanResult, isIgnor
   }
   for (const entry of entries) {
     const fullPath = join(dir, entry.name);
-    const relPath = relative(rootDir, fullPath);
+    // POSIX separators everywhere downstream: globs, baselines, SARIF, reports.
+    const relPath = relative(rootDir, fullPath).split(sep).join("/");
     // Never follow symlinks: avoids escaping the scanned tree (e.g. a link to /)
     // and breaks any directory cycles.
     if (entry.isSymbolicLink()) continue;

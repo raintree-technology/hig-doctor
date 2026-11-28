@@ -4,7 +4,7 @@
 // should produce. "bad" fixtures assert true positives (a missing one is a
 // false negative); "good" fixtures assert the absence of concerns (any concern
 // is a false positive). The harness scores per-rule and overall so regressions
-// in either direction are visible. docs/benchmark.md is generated from this.
+// in either direction are visible.
 import { analyzeFile } from "./analyze";
 
 export interface BenchmarkCase {

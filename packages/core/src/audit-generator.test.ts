@@ -58,10 +58,10 @@ describe("generateAuditMarkdown", () => {
 
     const md = generateAuditMarkdown(scanResult, categories, null);
     expect(md).toContain("# HIG Audit: MyApp");
-    expect(md).toContain("## Instructions for AI Evaluator");
+    expect(md).toContain("## How to use this report");
+    expect(md).not.toContain("Score");
     expect(md).toContain("## Category: Foundations");
     expect(md).toContain(".foregroundColor(.red)");
-    expect(md).toContain("Scoring Summary");
     expect(md).toContain("swiftui");
   });
 

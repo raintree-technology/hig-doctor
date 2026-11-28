@@ -1,21 +1,19 @@
 ---
 name: hig-components-menus
-version: 1.0.0
 description: >-
-  Apple HIG guidance for menu and button components including menus, context menus,
-  dock menus, edit menus, the menu bar, toolbars, action buttons, pop-up buttons,
-  pull-down buttons, disclosure controls, and standard buttons. Use this skill
-  when the user says "how should my buttons look," "what goes in the menu bar,"
-  "should I use a context menu or action sheet," "how do I design a toolbar," or
-  asks about button design, menu design, context menu, toolbar, menu bar, action
-  button, pop-up button, pull-down button, disclosure control, dock menu, edit
-  menu, or any menu/button component layout and behavior. Cross-references:
-  hig-components-search, hig-components-controls, hig-components-dialogs.
+  When the user designs buttons, menus, or toolbars in an Apple app: standard buttons,
+  the Action button, pop-up and pull-down buttons, disclosure controls, context menus,
+  edit menus, Dock menus, the Mac menu bar, or toolbars. For form controls, see
+  hig-components-controls. For alerts and action sheets, see hig-components-dialogs.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Menus and Buttons
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -55,6 +53,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [pull-down-buttons.md](references/pull-down-buttons.md) | Pull-down buttons | Action lists, no current selection |
 | [disclosure-controls.md](references/disclosure-controls.md) | Disclosure controls | Progressive disclosure, show/hide |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Component recommendation** -- which menu or button type and why.
@@ -75,7 +77,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-controls** -- Toggles, pickers, segmented controls complementing buttons
 - **hig-components-dialogs** -- Alerts, sheets, popovers triggered by menu items or buttons
 - **hig-inputs** -- Keyboard shortcuts and pointer interactions with menus and toolbars
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*
