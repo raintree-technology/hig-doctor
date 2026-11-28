@@ -1,8 +1,21 @@
 import BrandMark from "@/components/BrandMark";
 import { Separator } from "@/components/ui/separator";
+import { REPO_URL as REPO } from "@/lib/utils";
 
-// Inline X (Twitter) glyph — avoids pulling the entire FontAwesome runtime
-// (3 packages + a JS-injected stylesheet that causes an icon FOUC) for one icon.
+const links = [
+  { label: "Topics", href: "/topics" },
+  {
+    label: "MCP",
+    href: `${REPO}/tree/main/packages/mcp#readme`,
+  },
+  { label: "Agent Skills", href: "https://agentskills.io" },
+  { label: "llms.txt", href: "/llms.txt" },
+  { label: "GitHub", href: REPO },
+  { label: "Contributing", href: `${REPO}/blob/main/CONTRIBUTING.md` },
+  { label: "MIT License", href: `${REPO}/blob/main/LICENSE` },
+  { label: "Raintree Technology", href: "https://raintree.technology" },
+];
+
 function XIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -16,181 +29,52 @@ function XIcon({ className }: { className?: string }) {
   );
 }
 
+const linkClass =
+  "hover:text-foreground hover:underline underline-offset-4 transition-colors";
+
 export default function Footer() {
   return (
     <footer className="relative z-10">
       <Separator />
-      <div className="mx-auto max-w-6xl px-6 py-6">
-        {/* Mobile */}
-        <div className="flex flex-col items-center gap-4 text-[13px] text-muted-foreground sm:hidden">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 px-6 py-6 text-[13px] text-muted-foreground sm:flex-row sm:justify-between">
+        <a
+          href="/"
+          className="inline-flex items-center gap-2 font-semibold text-foreground transition-opacity hover:opacity-70"
+          aria-label="HIG Doctor home"
+        >
+          <BrandMark className="h-4 w-4 text-foreground" />
+          HIG Doctor
+        </a>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2"
+        >
+          {links.map(({ label, href }) => {
+            const external = href.startsWith("http");
+            return (
+              <a
+                key={label}
+                href={href}
+                className={linkClass}
+                {...(external && {
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                })}
+              >
+                {label}
+              </a>
+            );
+          })}
           <a
-            href="/"
-            className="inline-flex items-center gap-2 font-semibold text-foreground hover:opacity-70 transition-opacity"
-            aria-label="HIG Doctor home"
+            href="https://x.com/raintree_tech"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="p-1 transition-colors hover:text-foreground"
+            aria-label="X (opens in new tab)"
           >
-            <BrandMark className="h-5 w-5 text-foreground" aria-hidden="true" />
-            HIG Doctor
+            <XIcon className="h-3.5 w-3.5" />
           </a>
-          <nav aria-label="Footer links" className="flex items-center gap-6">
-            <a
-              href="/topics"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Topics
-            </a>
-            <a
-              href="/mcp"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              MCP
-            </a>
-            <a
-              href="https://agentskills.io"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Agent Skills
-            </a>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor/blob/main/CONTRIBUTING.md"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Contributing
-            </a>
-            <a
-              href="https://x.com/raintree_tech"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors p-1"
-              aria-label="X (opens in new tab)"
-            >
-              <XIcon className="h-4 w-4" />
-            </a>
-          </nav>
-          <p>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor/blob/main/LICENSE"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              MIT License
-            </a>
-            {" · "}
-            <a
-              href="https://raintree.technology"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Raintree Technology
-            </a>
-          </p>
-        </div>
-
-        {/* Desktop */}
-        <div className="hidden sm:flex sm:items-center sm:justify-between text-[13px] text-muted-foreground">
-          <nav aria-label="Footer" className="flex items-center gap-6">
-            <a
-              href="/"
-              className="inline-flex items-center gap-2 font-semibold text-foreground hover:opacity-70 transition-opacity"
-              aria-label="HIG Doctor home"
-            >
-              <BrandMark
-                className="h-4 w-4 text-foreground"
-                aria-hidden="true"
-              />
-              HIG Doctor
-            </a>
-            <a
-              href="/topics"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Topics
-            </a>
-            <a
-              href="/mcp"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              MCP
-            </a>
-            <a
-              href="https://agentskills.io"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Agent Skills
-            </a>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              GitHub
-            </a>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor/blob/main/LICENSE"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              MIT License
-            </a>
-            <a
-              href="https://github.com/raintree-technology/hig-doctor/blob/main/CONTRIBUTING.md"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Contributing
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4">
-            <a
-              href="https://raintree.technology"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
-            >
-              Raintree Technology
-            </a>
-            <a
-              href="https://x.com/raintree_tech"
-              target="_blank"
-              hrefLang="en"
-              rel="noopener noreferrer"
-              className="hover:text-foreground transition-colors p-1"
-              aria-label="X (opens in new tab)"
-            >
-              <XIcon className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
+        </nav>
       </div>
     </footer>
   );

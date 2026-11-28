@@ -1,7 +1,5 @@
 # Contributing
 
-Guide for adding skills, updating reference content, proposing new audit rules, and extending the MCP server.
-
 ## Requesting a change
 
 Open an issue at https://github.com/raintree-technology/hig-doctor/issues/new for new skills, audit rules, MCP tools, or content corrections.
@@ -13,15 +11,15 @@ Open an issue at https://github.com/raintree-technology/hig-doctor/issues/new fo
 1. Read `SKILL.md` and its `references/` files end to end.
 2. Check reference content against Apple's live HIG for drift. Update only what has changed.
 3. Preserve the attribution block and canonical `source:` URL in the frontmatter.
-4. Bump the skill's row in `VERSIONS.md` (minor for content updates, major for structural changes).
+4. Bump `version` in the skill's frontmatter (minor for content, major for structure).
 
 ### Adding a new skill
 
 Create the directory, write a `SKILL.md` under 500 lines with required sections, and add reference files under `references/`. Every skill must include:
 
-- **Frontmatter** — `name` (must match directory name exactly, kebab-case, `hig-` prefix), `version` (semver), `description` (1-1024 chars, include trigger phrases and cross-references).
-- **Body sections** — Key Principles, Reference Index, Output Format, Questions to Ask, Related Skills.
-- **Context-check hint** — `Check for .claude/apple-design-context.md before asking questions.`
+- **Frontmatter** ([Agent Skills spec](https://agentskills.io/specification) fields only): `name` (matches the directory, kebab-case, `hig-` prefix), `description` (under 1024 chars; say when to use it, then name the neighboring skills with "For X, see hig-y"), `license`, and `metadata.version` (semver).
+- **Body sections**: Key Principles, Reference Index, Check existing code, Output Format, Questions to Ask, Related Skills.
+- **Context-check hint**: `Read .agents/apple-design-context.md (or the older .claude/apple-design-context.md) before asking questions.`
 
 ```
 skills/hig-your-topic/
@@ -34,8 +32,7 @@ skills/hig-your-topic/
 After editing, run the validator:
 
 ```bash
-npm --prefix packages/skill-validator install
-node packages/skill-validator/src/cli.js . --verbose --strict
+node scripts/validate-skills/cli.mjs . --verbose --strict
 ```
 
 ### Running the legal-hardening pass
@@ -47,38 +44,6 @@ bun scripts/legal-hardening.ts
 ```
 
 The script is idempotent and rewrites the attribution block in place.
-
-For a deeper transform that drops Apple's expository prose — keeping only headings, bold "principle" sentences, and list items — use the separate deep pass. It is destructive, so it dry-runs by default; review the diff before applying:
-
-```bash
-bun scripts/legal-hardening-deep.ts          # dry-run: prints a diff summary
-bun scripts/legal-hardening-deep.ts --apply   # writes the transform
-```
-
-## Working on the audit CLI
-
-Source: [packages/cli/](packages/cli/)
-
-### Adding a detection rule
-
-1. Add a `PatternRule` to the relevant framework array in [patterns.ts](packages/core/src/patterns.ts). Use a clear, unique `pattern` name — the severity classifier keys on it.
-2. For concern rules that are accessibility-breaking, add the pattern name to `CRITICAL_CONCERNS`. For rules that cause significant UX degradation, add to `SERIOUS_CONCERNS`. Otherwise the rule defaults to `moderate`.
-3. Use `skipInBlock` for context-aware CSS rules (e.g., `outline: none` inside `:focus:not(:focus-visible)`).
-4. Add a matching test case to [patterns.test.ts](packages/core/src/patterns.test.ts).
-5. Run `bun test` in `packages/cli/`.
-
-### Mapping a rule to a category
-
-Rules use `category` + `subcategory` fields. If a rule belongs to a new category, update `CATEGORY_TO_SKILL` and `CATEGORY_LABELS` in [categorizer.ts](packages/core/src/categorizer.ts).
-
-### Smoke-test on real projects
-
-```bash
-cd packages/cli
-bun run audit ../../../website
-bun run audit ../../../website --fail-on critical
-bun run audit ../../../website --json | jq '.severities'
-```
 
 ## Working on the MCP server
 
@@ -99,42 +64,29 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 ## Before opening a PR
 
 ```bash
-# Skills
-node packages/skill-validator/src/cli.js . --verbose --strict
-
-# Audit
-cd packages/cli && bun test
-
-# MCP handshake smoke
-cd packages/mcp && bun install
-
-# Security checks
-npm test
+bun run validate
 ```
 
 ## Releasing
 
-There are **six independent version surfaces**; do not assume one bump implies another:
+Each surface versions independently:
 
 | Surface | Version lives in | Tracks |
 |---------|------------------|--------|
 | Audit engine (`@raintree-technology/hig-doctor-core` on npm) | `packages/core/package.json` | Embeddable audit engine |
 | Audit CLI (`hig-doctor` on npm) | `packages/cli/package.json` | CLI + audit engine |
 | MCP server (`hig-mcp` on npm) | `packages/mcp/package.json` | MCP server |
-| Skill validator | `packages/skill-validator/package.json` (`private`, unpublished) | internal tooling |
-| Skill content | `VERSIONS.md` + each `SKILL.md` `version` | HIG reference corpus only |
+| Skill content | each `SKILL.md` `version` | HIG reference corpus only |
 | Plugin marketplace | `.claude-plugin/marketplace.json` | Claude Code plugin |
-
-**`VERSIONS.md` tracks skill *content* only** — it is unrelated to the npm package versions, which release on their own cadence.
 
 ### Publishing an npm package
 
-The npm packages publish via GitHub Actions using npm **trusted publishing** (OIDC + provenance — no long-lived token). To cut a release:
+Packages publish from GitHub Actions with npm trusted publishing (OIDC and provenance, no long-lived token).
 
 1. Bump `version` in that package's `package.json`.
-2. Add a dated entry to that package's `CHANGELOG.md`.
+2. Add a dated entry under that package in the root `CHANGELOG.md`.
 3. Open a PR; merge once CI is green.
-4. Tag the merge commit and push the tag. **The tag prefix selects the package and its version must match the manifest:**
+4. Tag the merge commit and push the tag. The prefix selects the package; the version must match the manifest:
    - Audit engine → `hig-core-v<version>` (e.g. `hig-core-v0.1.1`) → runs `publish-hig-core.yml`
    - Audit CLI → `hig-doctor-v<version>` (e.g. `hig-doctor-v1.2.0`) → runs `publish-hig-doctor.yml`
    - MCP server → `hig-mcp-v<version>` (e.g. `hig-mcp-v0.2.0`) → runs `publish-hig-mcp.yml`
@@ -143,10 +95,7 @@ The npm packages publish via GitHub Actions using npm **trusted publishing** (OI
 git tag hig-doctor-v1.2.0 && git push origin hig-doctor-v1.2.0
 ```
 
-A bare `vX.Y.Z` tag triggers **nothing** — only the prefixed patterns above are wired to a publish workflow. Either workflow can also be run manually via **workflow_dispatch** for a re-run.
-
-The publish workflows verify that each tag matches its package manifest and that
-the target version is not already present on npm before publishing.
+A bare `vX.Y.Z` tag publishes nothing. Each workflow also runs from `workflow_dispatch`, and refuses a tag that mismatches the manifest or a version already on npm.
 
 ## PR checklist
 
@@ -157,6 +106,6 @@ the target version is not already present on npm before publishing.
 - [ ] Audit rules have tests and a clear `pattern` name
 - [ ] Concern severity is classified (critical/serious in the allow-set, moderate otherwise)
 - [ ] MCP tool descriptions include when to use the tool
-- [ ] `VERSIONS.md` updated for skill content changes
+- [ ] Skill `version` bumped for content changes
 - [ ] No new Apple-hosted image URLs (run `bun scripts/legal-hardening.ts`)
-- [ ] Tests pass: `npm test` and `bun test` in the audit package
+- [ ] `bun run validate` passes

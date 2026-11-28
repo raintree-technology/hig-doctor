@@ -1,13 +1,7 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
   "files": {
-    "ignoreUnknown": false,
-    "includes": ["**", "!lib/audit"]
+    "includes": ["**", "!.next", "!next-env.d.ts", "!public"]
   },
   "formatter": {
     "enabled": true,
@@ -18,18 +12,7 @@
     "enabled": true,
     "rules": {
       "preset": "recommended",
-      "security": {
-        "noDangerouslySetInnerHtml": "off"
-      },
-      "performance": {
-        "noImgElement": "off"
-      },
-      "a11y": {
-        "noSvgWithoutTitle": "off",
-        "useAriaPropsSupportedByRole": "off"
-      },
       "suspicious": {
-        "noArrayIndexKey": "off",
         "noUnknownAtRules": "off"
       },
       "complexity": {

@@ -1,4 +1,4 @@
-// categorizer.ts
+// Groups matches by HIG skill: rule category N maps to skill hig-N.
 import type { PatternMatch } from "./patterns";
 
 export interface CategorySummary {
@@ -16,35 +16,9 @@ export interface CategorySummary {
   files: string[];
 }
 
-const CATEGORY_TO_SKILL: Record<string, string> = {
-  "foundations": "hig-foundations",
-  "components-layout": "hig-components-layout",
-  "components-selection": "hig-components-selection",
-  "components-actions": "hig-components-actions",
-  "components-presentation": "hig-components-presentation",
-  "components-textinput": "hig-components-textinput",
-  "components-media": "hig-components-media",
-  "components-controls": "hig-components-controls",
-  "components-menus": "hig-components-menus",
-  "components-dialogs": "hig-components-dialogs",
-  "components-search": "hig-components-search",
-  "components-status": "hig-components-status",
-  "components-content": "hig-components-content",
-  "components-system": "hig-components-system",
-  "patterns": "hig-patterns",
-  "platforms": "hig-platforms",
-  "technologies": "hig-technologies",
-  "inputs": "hig-inputs",
-};
-
 const CATEGORY_LABELS: Record<string, string> = {
   "hig-foundations": "Foundations",
   "hig-components-layout": "Layout & Navigation",
-  "hig-components-selection": "Selection Controls",
-  "hig-components-actions": "Actions",
-  "hig-components-presentation": "Presentation",
-  "hig-components-textinput": "Text Input",
-  "hig-components-media": "Media",
   "hig-components-controls": "Controls",
   "hig-components-menus": "Menus & Actions",
   "hig-components-dialogs": "Dialogs & Presentations",
@@ -64,7 +38,7 @@ export function categorizeMatches(matches: PatternMatch[]): CategorySummary[] {
   const grouped = new Map<string, PatternMatch[]>();
 
   for (const match of matches) {
-    const skillName = CATEGORY_TO_SKILL[match.category] || `hig-${match.category}`;
+    const skillName = `hig-${match.category}`;
     if (!grouped.has(skillName)) {
       grouped.set(skillName, []);
     }

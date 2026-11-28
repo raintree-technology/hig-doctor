@@ -1,21 +1,19 @@
 ---
 name: hig-components-dialogs
-version: 1.0.0
 description: >-
-  Apple HIG guidance for presentation components including alerts, action sheets,
-  popovers, sheets, and digit entry views. Use this skill when the user says
-  "should I use an alert or a sheet," "how do I show a confirmation dialog,"
-  "when should I use a popover," "my modals are annoying users," or asks about
-  alert design, action sheet, popover, sheet, modal, dialog, digit entry,
-  confirmation dialog, warning dialog, modal presentation, non-modal content,
-  destructive action confirmation, or overlay UI patterns. Cross-references:
-  hig-components-menus, hig-components-controls, hig-components-search,
-  hig-patterns.
+  When the user decides how to present something modally in an Apple app: alerts, action
+  sheets, sheets, popovers, or digit entry views, including confirmations for
+  destructive actions. For whether to use modality at all, see hig-patterns. For menus,
+  see hig-components-menus.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Presentation Components
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -49,6 +47,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [sheets.md](references/sheets.md) | Sheets | Modal task, context preservation |
 | [digit-entry-views.md](references/digit-entry-views.md) | Digit entry | PIN input, autofill, auto-advance |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Recommended presentation type with rationale** and why alternatives are less suitable.
@@ -70,7 +72,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-search** -- Search and navigation within presented views
 - **hig-patterns** -- Modality, interruptions, user flow management
 - **hig-foundations** -- Color, typography, layout for presentation components
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

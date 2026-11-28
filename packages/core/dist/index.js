@@ -116,10 +116,7 @@ async function loadIgnorePatterns(directory) {
 function buildIgnoreMatcher(patterns) {
   const regexps = patterns.map(globToRegExp);
   if (regexps.length === 0) return () => false;
-  return (relPath) => {
-    const posix = relPath.split(sep).join("/");
-    return regexps.some((re) => re.test(posix));
-  };
+  return (relPath) => regexps.some((re) => re.test(relPath));
 }
 async function readText(path) {
   try {
@@ -159,7 +156,7 @@ async function walkDir(dir, rootDir, result, isIgnored, skipPlatformHosts, depth
   }
   for (const entry of entries) {
     const fullPath = join(dir, entry.name);
-    const relPath = relative(rootDir, fullPath);
+    const relPath = relative(rootDir, fullPath).split(sep).join("/");
     if (entry.isSymbolicLink()) continue;
     if (entry.isDirectory()) {
       if (IGNORED_DIRS.has(entry.name)) continue;
@@ -788,7 +785,7 @@ var flutterRules = [
   // Color
   { category: "foundations", subcategory: "color", type: "positive", pattern: "Theme color", regex: /Theme\.of\(context\)\.colorScheme/, fileFilter: DART },
   { category: "foundations", subcategory: "color", type: "concern", pattern: "hardcoded Color", regex: /Color\(0x[0-9a-fA-F]+\)/, fileFilter: DART },
-  { category: "foundations", subcategory: "color", type: "concern", pattern: "Colors.red/blue", regex: /Colors\.(red|blue|green|yellow|orange|purple|pink|white|black|grey)\b/, fileFilter: DART },
+  { category: "foundations", subcategory: "color", type: "concern", pattern: "Colors.red/blue", regex: /\bColors\.(red|blue|green|yellow|orange|purple|pink|white|black|grey)\b/, fileFilter: DART },
   // Typography
   { category: "foundations", subcategory: "typography", type: "positive", pattern: "Theme text style", regex: /Theme\.of\(context\)\.textTheme/, fileFilter: DART },
   { category: "foundations", subcategory: "typography", type: "concern", pattern: "hardcoded fontSize", regex: /fontSize:\s*\d+/, fileFilter: DART },
@@ -1104,8 +1101,9 @@ function toMeta(rule) {
 function ruleCatalog() {
   return allRules.map(toMeta);
 }
+var rulesById = new Map(allRules.map((r) => [r.id, r]));
 function getRuleById(id) {
-  const rule = allRules.find((r) => r.id === id);
+  const rule = rulesById.get(id);
   return rule ? toMeta(rule) : void 0;
 }
 function stripComments(line, state, lineComments) {
@@ -1185,7 +1183,7 @@ function suppressionCovers(ids, ruleId) {
   );
 }
 function buildSuppressionFilter(code) {
-  const rawLines = code.split("\n");
+  const rawLines = code.split(/\r?\n/);
   let fileSuppression = null;
   const lineSuppressions = /* @__PURE__ */ new Map();
   for (let i = 0; i < rawLines.length; i++) {
@@ -1210,7 +1208,7 @@ function buildSuppressionFilter(code) {
 }
 function detectPatterns(code, file) {
   const matches = [];
-  const rawLines = code.split("\n");
+  const rawLines = code.split(/\r?\n/);
   const isSuppressed = buildSuppressionFilter(code);
   const isStyleFile = /\.(css|scss|sass|less)$/.test(file);
   const allowLineComments = !/\.(css|html?|xml|storyboard|xib)$/i.test(file);
@@ -1634,34 +1632,9 @@ function analyzeFile(code, file) {
 }
 
 // src/categorizer.ts
-var CATEGORY_TO_SKILL = {
-  "foundations": "hig-foundations",
-  "components-layout": "hig-components-layout",
-  "components-selection": "hig-components-selection",
-  "components-actions": "hig-components-actions",
-  "components-presentation": "hig-components-presentation",
-  "components-textinput": "hig-components-textinput",
-  "components-media": "hig-components-media",
-  "components-controls": "hig-components-controls",
-  "components-menus": "hig-components-menus",
-  "components-dialogs": "hig-components-dialogs",
-  "components-search": "hig-components-search",
-  "components-status": "hig-components-status",
-  "components-content": "hig-components-content",
-  "components-system": "hig-components-system",
-  "patterns": "hig-patterns",
-  "platforms": "hig-platforms",
-  "technologies": "hig-technologies",
-  "inputs": "hig-inputs"
-};
 var CATEGORY_LABELS = {
   "hig-foundations": "Foundations",
   "hig-components-layout": "Layout & Navigation",
-  "hig-components-selection": "Selection Controls",
-  "hig-components-actions": "Actions",
-  "hig-components-presentation": "Presentation",
-  "hig-components-textinput": "Text Input",
-  "hig-components-media": "Media",
   "hig-components-controls": "Controls",
   "hig-components-menus": "Menus & Actions",
   "hig-components-dialogs": "Dialogs & Presentations",
@@ -1678,7 +1651,7 @@ function categorizeMatches(matches) {
   if (matches.length === 0) return [];
   const grouped = /* @__PURE__ */ new Map();
   for (const match of matches) {
-    const skillName = CATEGORY_TO_SKILL[match.category] || `hig-${match.category}`;
+    const skillName = `hig-${match.category}`;
     if (!grouped.has(skillName)) {
       grouped.set(skillName, []);
     }
@@ -1788,7 +1761,7 @@ async function loadSkillContent(skillsDir, skillName) {
     const skillPath = join2(skillsDir, skillName, "SKILL.md");
     const content = await readFile2(skillPath, "utf-8");
     const stripped = content.replace(/^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)/, "");
-    const principlesMatch = stripped.match(/## Key Principles\n([\s\S]*?)(?=\n## |$)/);
+    const principlesMatch = stripped.match(/## Key Principles\r?\n([\s\S]*?)(?=\r?\n## |$)/);
     return principlesMatch ? principlesMatch[1].trim() : stripped.slice(0, 2e3);
   } catch {
     return null;
@@ -1814,29 +1787,14 @@ function generateAuditMarkdown(scanResult, categories, skillsDir, skillContents)
   const totalPatterns = categories.reduce((s, c) => s + c.patterns, 0);
   lines.push(`**Quick stats**: ${totalConcerns} potential concerns, ${totalPositives} positive patterns, ${totalPatterns} component usages detected across ${categories.length} HIG categories`);
   lines.push("");
-  lines.push("## Instructions for AI Evaluator");
+  lines.push("## How to use this report");
   lines.push("");
-  lines.push("You are reviewing a project for Apple Human Interface Guidelines compliance.");
-  lines.push("The HIG principles (accessibility, color systems, typography, responsive layout, motion) apply to all surfaces \u2014 native, web, and cross-platform.");
-  lines.push("For each category below, evaluate the code excerpts against the HIG reference material.");
-  lines.push("");
-  lines.push("**Scoring**: Rate each category 1-10:");
-  lines.push("- **9-10**: Excellent HIG compliance, follows best practices");
-  lines.push("- **7-8**: Good compliance with minor improvements possible");
-  lines.push("- **5-6**: Partial compliance, several areas need attention");
-  lines.push("- **3-4**: Significant HIG violations");
-  lines.push("- **1-2**: Major violations or missing fundamental practices");
-  lines.push("");
-  lines.push("**Output**: For each category, provide:");
-  lines.push("1. Score (1-10)");
-  lines.push("2. What's done well (cite specific code)");
-  lines.push("3. What needs improvement (cite specific file:line)");
-  lines.push("4. Specific fix recommendations");
+  lines.push("Concerns are probable problems found by static rules; positives and patterns only record what the code uses. Check each concern against the HIG reference under its category, then fix it or document why it does not apply. Automated findings do not establish HIG or accessibility conformance.");
   lines.push("");
   for (const category of categories) {
     lines.push(`## Category: ${category.label}`);
     lines.push("");
-    lines.push(`*${category.matches.length} detections across ${category.fileCount} file(s) \u2014 ${category.concerns} concern(s), ${category.positives} positive(s)*`);
+    lines.push(`*${category.matches.length} detections across ${category.fileCount} file(s): ${category.concerns} concern(s), ${category.positives} positive(s)*`);
     lines.push("");
     lines.push("### Code Excerpts");
     lines.push("");
@@ -1855,113 +1813,8 @@ function generateAuditMarkdown(scanResult, categories, skillsDir, skillContents)
       lines.push(`*Load reference from skill: ${category.skillName}*`);
     }
     lines.push("");
-    lines.push("### Evaluate");
-    lines.push("");
-    const checks = getEvaluationChecklist(category.skillName);
-    for (const check of checks) {
-      lines.push(`- ${check}`);
-    }
-    lines.push("");
   }
-  lines.push("## Scoring Summary");
-  lines.push("");
-  lines.push("| Category | Score (1-10) | Key Findings |");
-  lines.push("|----------|-------------|-------------|");
-  for (const category of categories) {
-    lines.push(`| ${category.label} | | |`);
-  }
-  lines.push("| **Overall** | **/10** | |");
-  lines.push("");
   return lines.join("\n");
-}
-function getEvaluationChecklist(skillName) {
-  const checklists = {
-    "hig-foundations": [
-      "Color usage: system semantic colors vs hardcoded values",
-      "Typography: Dynamic Type text styles vs fixed font sizes",
-      "Accessibility: labels, hints, traits on interactive elements",
-      "Dark mode: proper color adaptation, no hardcoded light/dark values",
-      "Motion: Reduce Motion support for animations"
-    ],
-    "hig-components-layout": [
-      "Navigation pattern matches app structure (tabs for flat, sidebar for deep)",
-      "Adaptive layout: responds to size classes, multitasking",
-      "Standard navigation components (NavigationSplitView, not deprecated NavigationView)",
-      "Consistent back navigation and spatial hierarchy"
-    ],
-    "hig-components-controls": [
-      "Standard control usage (Button, Toggle, Picker, etc.)",
-      "Proper button styles and roles",
-      "Clear action labels and consistent interaction patterns"
-    ],
-    "hig-components-selection": [
-      "Appropriate picker and selection controls",
-      "Clear selection state feedback"
-    ],
-    "hig-components-actions": [
-      "Button hierarchy and prominence",
-      "Destructive actions clearly marked",
-      "Swipe actions follow HIG conventions"
-    ],
-    "hig-components-presentation": [
-      "Sheets for focused tasks, popovers for contextual info",
-      "Alerts used sparingly for important decisions",
-      "Confirmation dialogs for destructive actions"
-    ],
-    "hig-components-textinput": [
-      "Text fields use appropriate keyboard types",
-      "Search functionality uses .searchable where appropriate"
-    ],
-    "hig-components-media": [
-      "Image handling with proper async loading",
-      "Media playback uses system controls"
-    ],
-    "hig-components-menus": [
-      "Context menus provide relevant actions",
-      "Menu organization follows HIG grouping conventions"
-    ],
-    "hig-components-dialogs": [
-      "Alerts used sparingly for important decisions",
-      "Sheets for focused tasks, popovers for contextual info",
-      "Confirmation dialogs for destructive actions"
-    ],
-    "hig-components-search": [
-      "Searchable modifier used for filterable content",
-      "Search suggestions and scopes where appropriate"
-    ],
-    "hig-components-status": [
-      "Progress indicators for long operations",
-      "Appropriate use of determinate vs indeterminate progress"
-    ],
-    "hig-components-content": [
-      "Content display uses appropriate containers",
-      "Image handling with proper async loading"
-    ],
-    "hig-components-system": [
-      "System integration uses standard APIs (ShareLink, PhotosPicker)",
-      "Deep link handling, widget support where relevant"
-    ],
-    "hig-patterns": [
-      "Drag and drop support where appropriate",
-      "Pull-to-refresh for refreshable content",
-      "Swipe actions follow HIG conventions",
-      "Undo support for destructive actions"
-    ],
-    "hig-inputs": [
-      "Text input uses appropriate field types",
-      "Keyboard shortcuts for power users (macOS/iPad)",
-      "Gesture usage follows platform conventions"
-    ],
-    "hig-technologies": [
-      "Apple framework integration follows HIG for that technology",
-      "Proper permission handling and progressive disclosure"
-    ],
-    "hig-platforms": [
-      "UI adapts appropriately across target platforms",
-      "Platform idioms respected (iPhone vs iPad vs Mac)"
-    ]
-  };
-  return checklists[skillName] ?? ["Evaluate against Apple HIG best practices for this category"];
 }
 
 // src/config.ts
@@ -1978,11 +1831,11 @@ function validateRules(rules, where, warnings) {
   for (const [id, setting] of Object.entries(rules)) {
     if (typeof setting !== "string" || !VALID_SETTINGS.has(setting)) {
       throw new Error(
-        `${where}: invalid setting ${JSON.stringify(setting)} for rule "${id}" \u2014 expected "off", "on", "critical", "serious", or "moderate"`
+        `${where}: invalid setting ${JSON.stringify(setting)} for rule "${id}": expected "off", "on", "critical", "serious", or "moderate"`
       );
     }
     if (!id.includes("*") && !getRuleById(id)) {
-      warnings.push(`${where}: unknown rule ID "${id}" (see docs/rules.md)`);
+      warnings.push(`${where}: unknown rule ID "${id}"`);
     }
     out[id] = setting;
   }
@@ -2084,7 +1937,7 @@ import { isAbsolute as isAbsolute2, join as join4, resolve as resolve2 } from "n
 var BASELINE_FILENAME = ".hig-baseline.json";
 function baselineKey(match) {
   const content = match.lineContent.replace(/\s+/g, " ").trim();
-  return `${match.ruleId}\0${match.file}\0${content}`;
+  return `${match.ruleId}\0${match.file.replace(/\\/g, "/")}\0${content}`;
 }
 function createBaseline(matches, generated) {
   const findings = {};
@@ -2161,6 +2014,7 @@ function keyFor(path, content) {
 }
 var ScanCache = class _ScanCache {
   entries;
+  touched = /* @__PURE__ */ new Set();
   hits = 0;
   misses = 0;
   constructor(entries) {
@@ -2179,7 +2033,9 @@ var ScanCache = class _ScanCache {
   }
   /** Return cached findings for this file, or null on a miss. */
   get(path, content) {
-    const hit = this.entries.get(keyFor(path, content));
+    const key = keyFor(path, content);
+    this.touched.add(key);
+    const hit = this.entries.get(key);
     if (hit) {
       this.hits++;
       return hit;
@@ -2188,22 +2044,21 @@ var ScanCache = class _ScanCache {
     return null;
   }
   set(path, content, matches) {
-    this.entries.set(keyFor(path, content), matches);
+    const key = keyFor(path, content);
+    this.touched.add(key);
+    this.entries.set(key, matches);
   }
   get stats() {
     return { hits: this.hits, misses: this.misses };
   }
-  /** Persist only the keys touched this run, so deleted files don't accumulate. */
-  async save(path, touched) {
+  /** Persist only entries read or written this run, so deleted files drop out. */
+  async save(path) {
     const entries = {};
     for (const [k, v] of this.entries) {
-      if (touched.has(k)) entries[k] = v;
+      if (this.touched.has(k)) entries[k] = v;
     }
     const file = { namespace: namespace(), entries };
     await writeFile2(path, JSON.stringify(file));
-  }
-  keyOf(path, content) {
-    return keyFor(path, content);
   }
 };
 
@@ -2221,17 +2076,15 @@ async function audit(directory, skillsDir, options = {}) {
   const allFiles = [...scanResult.codeFiles, ...scanResult.styleFiles, ...scanResult.markupFiles];
   const cachePath = join5(resolvedDir, CACHE_FILENAME);
   const cache = options.cache ? await ScanCache.load(cachePath) : null;
-  const touched = /* @__PURE__ */ new Set();
   for (const file of allFiles) {
     let matches = cache?.get(file.relativePath, file.content) ?? null;
     if (matches === null) {
       matches = analyzeFile(file.content, file.relativePath);
       cache?.set(file.relativePath, file.content, matches);
     }
-    if (cache) touched.add(cache.keyOf(file.relativePath, file.content));
     detected.push(...matches);
   }
-  if (cache) await cache.save(cachePath, touched);
+  if (cache) await cache.save(cachePath);
   const configured = applyConfig(detected, loaded.config);
   let allMatches = configured;
   let baselinePath = null;
@@ -2253,13 +2106,7 @@ async function audit(directory, skillsDir, options = {}) {
   if (skillsDir) {
     resolvedSkillsDir = resolve3(skillsDir);
   } else {
-    const candidates = [
-      join5(resolvedDir, "skills"),
-      join5(resolvedDir, "..", "skills"),
-      join5(resolvedDir, "..", "..", "skills"),
-      // Relative to this package (for development: packages/core/src → repo root)
-      join5(moduleDir, "..", "..", "..", "skills")
-    ];
+    const candidates = [join5(resolvedDir, "skills"), join5(moduleDir, "..", "..", "..", "skills")];
     for (const candidate of candidates) {
       try {
         await access(candidate);
@@ -2584,322 +2431,9 @@ function applyFixes(content, matches) {
   }
   return { content: lines.join("\n"), applied, suggestions };
 }
-
-// src/benchmark.ts
-var BENCHMARK_CASES = [
-  // ── Swift / SwiftUI ────────────────────────────────────────────
-  {
-    id: "swift-color-bad",
-    framework: "swift",
-    file: "BadColors.swift",
-    kind: "bad",
-    code: `struct V: View {
-  var body: some View {
-    Text("Hi").foregroundColor(.red)
-    Rectangle().foregroundColor(.blue)
-  }
-}`,
-    expect: ["swift/hardcoded-color", "swift/hardcoded-color"]
-  },
-  {
-    id: "swift-color-good",
-    framework: "swift",
-    file: "GoodColors.swift",
-    kind: "good",
-    code: `struct V: View {
-  var body: some View {
-    Text("Hi").foregroundStyle(.primary)
-    Rectangle().foregroundColor(Color("BrandAccent"))
-  }
-}`,
-    expect: []
-  },
-  {
-    id: "swift-nav-bad",
-    framework: "swift",
-    file: "BadNav.swift",
-    kind: "bad",
-    code: `struct Root: View {
-  var body: some View {
-    NavigationView {
-      Text("Legacy")
-    }
-  }
-}`,
-    expect: ["swift/navigation-view-deprecated"]
-  },
-  {
-    id: "swift-nav-good",
-    framework: "swift",
-    file: "GoodNav.swift",
-    kind: "good",
-    code: `struct Root: View {
-  var body: some View {
-    NavigationStack {
-      Text("Modern")
-    }
-  }
-}`,
-    expect: []
-  },
-  {
-    id: "swift-typography-bad",
-    framework: "swift",
-    file: "BadType.swift",
-    kind: "bad",
-    code: `Text("Title").font(.system(size: 24))`,
-    expect: ["swift/hardcoded-font-size"]
-  },
-  {
-    id: "swift-typography-good",
-    framework: "swift",
-    file: "GoodType.swift",
-    kind: "good",
-    code: `Text("Title").font(.title)`,
-    expect: []
-  },
-  // ── Web / React ────────────────────────────────────────────────
-  {
-    id: "web-img-bad",
-    framework: "web",
-    file: "BadImg.tsx",
-    kind: "bad",
-    code: `export const Hero = () => <img src="/hero.png" />;`,
-    expect: ["web/missing-alt"]
-  },
-  {
-    id: "web-img-good",
-    framework: "web",
-    file: "GoodImg.tsx",
-    kind: "good",
-    code: `export const Hero = () => <img src="/hero.png" alt="Product hero shot" />;`,
-    expect: []
-  },
-  {
-    id: "web-clickable-bad",
-    framework: "web",
-    file: "BadClick.tsx",
-    kind: "bad",
-    code: `export const Row = () => <div onClick={() => open()}>Open</div>;`,
-    expect: ["web/div-with-on-click-no-role"]
-  },
-  {
-    id: "web-clickable-good",
-    framework: "web",
-    file: "GoodClick.tsx",
-    kind: "good",
-    code: `export const Row = () => <button onClick={() => open()}>Open</button>;`,
-    expect: []
-  },
-  {
-    id: "web-tabindex-bad",
-    framework: "web",
-    file: "BadTab.tsx",
-    kind: "bad",
-    code: `export const F = () => <input tabIndex={3} />;`,
-    expect: ["web/positive-tabindex"]
-  },
-  {
-    id: "web-link-good",
-    framework: "web",
-    file: "GoodLink.tsx",
-    kind: "good",
-    code: `export const L = () => <a href="/pricing">See pricing plans</a>;`,
-    expect: []
-  },
-  // ── CSS ────────────────────────────────────────────────────────
-  {
-    id: "css-outline-bad",
-    framework: "css",
-    file: "bad.css",
-    kind: "bad",
-    code: `button:focus { outline: none; }`,
-    expect: ["css/outline-none"]
-  },
-  {
-    id: "css-outline-good",
-    framework: "css",
-    file: "good.css",
-    kind: "good",
-    code: `button:focus-visible { outline: 2px solid Highlight; }`,
-    expect: []
-  },
-  {
-    id: "css-important-bad",
-    framework: "css",
-    file: "important.css",
-    kind: "bad",
-    code: `.a { color: var(--fg) !important; }`,
-    expect: ["css/important-usage"]
-  },
-  {
-    id: "css-logical-good",
-    framework: "css",
-    file: "logical.css",
-    kind: "good",
-    code: `.a { text-align: start; margin-inline-start: 8px; }`,
-    expect: []
-  },
-  // ── HTML ───────────────────────────────────────────────────────
-  {
-    id: "html-viewport-bad",
-    framework: "web",
-    file: "bad.html",
-    kind: "bad",
-    code: `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, user-scalable=no"></head><body><h1>Hi</h1></body></html>`,
-    expect: ["web/user-scalable-no"]
-  },
-  {
-    id: "html-good",
-    framework: "web",
-    file: "good.html",
-    kind: "good",
-    code: `<!doctype html><html lang="en"><head><meta name="viewport" content="width=device-width, initial-scale=1"></head><body><h1>Hi</h1></body></html>`,
-    expect: []
-  },
-  // ── AST-tier precision cases (regex would misjudge these) ──────
-  {
-    id: "web-img-spread-good",
-    framework: "web",
-    file: "SpreadImg.tsx",
-    kind: "good",
-    code: `export const Avatar = (props) => <img {...props} />;`,
-    expect: []
-    // spread props may carry alt — the AST tier abstains
-  },
-  {
-    id: "web-img-multiline-bad",
-    framework: "web",
-    file: "MultilineImg.tsx",
-    kind: "bad",
-    code: `export const Hero = () => (
-  <img
-    src="/hero.png"
-    width={640}
-  />
-);`,
-    expect: ["web/missing-alt"]
-  },
-  {
-    id: "web-div-nested-gt-bad",
-    framework: "web",
-    file: "NestedGt.tsx",
-    kind: "bad",
-    code: `export const Row = () => (
-  <div onClick={() => select(a > b ? a : b)}>
-    Pick
-  </div>
-);`,
-    expect: ["web/div-with-on-click-no-role"]
-  },
-  {
-    id: "web-span-keyboard-good",
-    framework: "web",
-    file: "AccessibleSpan.tsx",
-    kind: "good",
-    code: `export const Row = () => (
-  <span role="button" tabIndex={0} onKeyDown={onKey} onClick={onClick}>
-    Pick
-  </span>
-);`,
-    expect: []
-    // AST tier abstains: role + tabIndex + keydown make it operable
-  },
-  {
-    id: "swift-image-labeled-good",
-    framework: "swift",
-    file: "LabeledImage.swift",
-    kind: "good",
-    code: `Image(systemName: "star")
-  .resizable()
-  .accessibilityLabel("Favorite")`,
-    expect: []
-    // structural analysis sees the chained label
-  },
-  {
-    id: "swift-image-bare-bad",
-    framework: "swift",
-    file: "BareImage.swift",
-    kind: "bad",
-    code: `Image(systemName: "star").frame(width: 20, height: 20)`,
-    expect: ["swift/image-without-a11y"]
-  },
-  // ── Cross-platform ─────────────────────────────────────────────
-  {
-    id: "compose-clickable-bad",
-    framework: "compose",
-    file: "Bad.kt",
-    kind: "bad",
-    code: `Box(Modifier.clickable { open() }) { Text("Open") }`,
-    expect: ["compose/clickable-without-role"]
-  },
-  {
-    id: "android-image-bad",
-    framework: "android-xml",
-    file: "bad.xml",
-    kind: "bad",
-    code: `<ImageView android:src="@drawable/logo" android:layout_width="48dp" android:layout_height="48dp" />`,
-    expect: ["android-xml/image-view-without-content-description"]
-  },
-  {
-    id: "flutter-color-bad",
-    framework: "flutter",
-    file: "bad.dart",
-    kind: "bad",
-    code: `Container(color: Color(0xFFFF0000));`,
-    expect: ["flutter/hardcoded-color"]
-  }
-];
-function ratio(n, d) {
-  return d === 0 ? 1 : Math.round(n / d * 1e3) / 1e3;
-}
-function runBenchmark(cases = BENCHMARK_CASES) {
-  const tp = /* @__PURE__ */ new Map();
-  const fp = /* @__PURE__ */ new Map();
-  const fn = /* @__PURE__ */ new Map();
-  const bump = (m, k) => m.set(k, (m.get(k) ?? 0) + 1);
-  const falsePositives = [];
-  const falseNegatives = [];
-  for (const c of cases) {
-    const concerns = analyzeFile(c.code, c.file).filter((m) => m.type === "concern");
-    const expected = [...c.expect];
-    for (const match of concerns) {
-      const idx = expected.indexOf(match.ruleId);
-      if (idx !== -1) {
-        expected.splice(idx, 1);
-        bump(tp, match.ruleId);
-      } else {
-        bump(fp, match.ruleId);
-        falsePositives.push({ case: c.id, ruleId: match.ruleId, line: match.line });
-      }
-    }
-    for (const missed of expected) {
-      bump(fn, missed);
-      falseNegatives.push({ case: c.id, ruleId: missed });
-    }
-  }
-  const ruleIds = /* @__PURE__ */ new Set([...tp.keys(), ...fp.keys(), ...fn.keys()]);
-  const perRule = [...ruleIds].sort().map((ruleId) => {
-    const t = tp.get(ruleId) ?? 0;
-    const f = fp.get(ruleId) ?? 0;
-    const n = fn.get(ruleId) ?? 0;
-    return { ruleId, tp: t, fp: f, fn: n, precision: ratio(t, t + f), recall: ratio(t, t + n) };
-  });
-  const sum = (m) => [...m.values()].reduce((a, b) => a + b, 0);
-  const T = sum(tp);
-  const F = sum(fp);
-  const N = sum(fn);
-  return {
-    perRule,
-    overall: { tp: T, fp: F, fn: N, precision: ratio(T, T + F), recall: ratio(T, T + N) },
-    falsePositives,
-    falseNegatives
-  };
-}
 export {
   AST_TSX_RULES,
   BASELINE_FILENAME,
-  BENCHMARK_CASES,
   CACHE_FILENAME,
   CONFIG_FILENAME,
   HIG_SNAPSHOT_DATE,
@@ -2928,7 +2462,6 @@ export {
   parseConfig,
   refineSwift,
   ruleCatalog,
-  runBenchmark,
   scanProject,
   severityFor,
   suggestFix,

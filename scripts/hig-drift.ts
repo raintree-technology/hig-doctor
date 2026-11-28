@@ -8,9 +8,9 @@
 //
 //   bun scripts/hig-drift.ts --seed          # write hig-snapshot.json
 //   bun scripts/hig-drift.ts --check         # exit 1 + report on drift (CI)
-//   bun scripts/hig-drift.ts --check --json  # machine-readable drift report
+//   bun scripts/hig-drift.ts --check --markdown  # issue body on stdout
 //
-// Nightly CI runs --check and opens a per-topic issue for each drifted page.
+// Nightly CI runs --check --markdown and keeps one "HIG drift report" issue current.
 import { createHash } from "node:crypto";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -130,9 +130,9 @@ async function currentSnapshotDate(): Promise<string> {
 async function main() {
   const args = new Set(process.argv.slice(2));
   const seed = args.has("--seed");
-  const asJson = args.has("--json");
+  const asMarkdown = args.has("--markdown");
   if (!seed && !args.has("--check")) {
-    process.stderr.write("Usage: bun scripts/hig-drift.ts (--seed | --check) [--json]\n");
+    process.stderr.write("Usage: bun scripts/hig-drift.ts (--seed | --check) [--markdown]\n");
     process.exit(2);
   }
 
@@ -188,18 +188,10 @@ async function main() {
   const removed = Object.keys(manifest.topics).filter(t => !known.has(t));
 
   const drift = changed.length + added.length + removed.length;
-  const report = {
-    snapshotDate: manifest.snapshotDate,
-    checked: topics.length,
-    changed,
-    added,
-    removed,
-    errors,
-    driftCount: drift,
-  };
+  const report = { snapshotDate: manifest.snapshotDate, changed, added, removed };
 
-  if (asJson) {
-    process.stdout.write(JSON.stringify(report, null, 2) + "\n");
+  if (asMarkdown) {
+    process.stdout.write(driftMarkdown(report));
   } else {
     process.stderr.write(`Checked ${topics.length} topics against snapshot ${manifest.snapshotDate}\n`);
     if (changed.length) process.stderr.write(`Changed (${changed.length}): ${changed.join(", ")}\n`);
@@ -211,6 +203,24 @@ async function main() {
 
   // Fetch errors alone don't fail the check (Apple may rate-limit); real drift does.
   process.exit(drift > 0 ? 1 : 0);
+}
+
+const HIG_URL = "https://developer.apple.com/design/human-interface-guidelines/";
+
+export function driftMarkdown(r: { snapshotDate: string; changed: string[]; added: string[]; removed: string[] }): string {
+  const link = (t: string) => `- [\`${t}\`](${HIG_URL}${t})`;
+  return [
+    `Apple's live HIG diverged from snapshot \`${r.snapshotDate}\`: ${r.changed.length} changed, ${r.added.length} added, ${r.removed.length} removed.`,
+    "",
+    "### Changed", ...r.changed.map(link), "",
+    "### Added", ...r.added.map(link), "",
+    "### Removed", ...r.removed.map(t => `- \`${t}\``), "",
+    "### Next steps",
+    "- [ ] Review the changed pages and refresh `skills/*/references/*.md`.",
+    "- [ ] Re-seed with `bun scripts/hig-drift.ts --seed` and commit `hig-snapshot.json`.",
+    "- [ ] Bump affected skill versions if guidance changed materially.",
+    "",
+  ].join("\n");
 }
 
 // Run only when invoked directly (not when a test imports the pure helpers).

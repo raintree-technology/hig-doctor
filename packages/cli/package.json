@@ -1,19 +1,17 @@
 {
   "name": "hig-doctor",
-  "version": "2.0.3",
-  "description": "HIG Doctor universal Apple HIG compliance auditor for SwiftUI, UIKit, React, and 11 other frameworks.",
+  "version": "2.1.0",
+  "description": "Static audit of app source against Apple HIG and accessibility rules: SwiftUI, UIKit, React, and 11 more frameworks.",
   "type": "module",
   "bin": {
     "hig-doctor": "dist/index.js"
   },
-  "main": "dist/index.js",
   "files": [
     "dist",
-    "README.md",
-    "CHANGELOG.md"
+    "README.md"
   ],
   "engines": {
-    "node": "24.x"
+    "node": ">=22"
   },
   "license": "MIT",
   "repository": {
@@ -36,12 +34,9 @@
     "design-lint"
   ],
   "scripts": {
-    "test": "bun test",
-    "audit": "bun src/cli.ts",
-    "audit:export": "bun src/cli.ts . --export",
-    "audit:stdout": "bun src/cli.ts . --stdout",
-    "build": "esbuild src/cli.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/index.js --alias:@raintree-technology/hig-doctor-core=../core/src/index.ts --external:typescript --banner:js=\"#!/usr/bin/env node\"",
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node22 --format=esm --outfile=dist/index.js --alias:@raintree-technology/hig-doctor-core=../core/src/index.ts --external:typescript --banner:js=\"#!/usr/bin/env node\"",
     "prepublishOnly": "bun run build",
+    "test": "bun test",
     "typecheck": "tsc --noEmit"
   },
   "optionalDependencies": {
@@ -52,6 +47,5 @@
     "@types/node": "^20",
     "esbuild": "^0.25.0",
     "typescript": "^5.9.3"
-  },
-  "packageManager": "bun@1.4.4"
+  }
 }

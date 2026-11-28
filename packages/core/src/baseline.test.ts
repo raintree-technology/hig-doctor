@@ -81,3 +81,17 @@ describe("baseline", () => {
     }
   });
 });
+
+// GitHub #201: a baseline written on Windows must match on macOS/Linux.
+describe("baseline path portability", () => {
+  test("keys normalize path separators", () => {
+    const match = (file: string): PatternMatch => ({
+      ruleId: "swift/hardcoded-color", engine: "regex", category: "foundations", subcategory: "color",
+      type: "concern", pattern: "hardcodedColor", line: 1, lineContent: ".foregroundColor(.red)", file, severity: "moderate",
+    });
+    const windows = createBaseline([match("Sources\\App\\View.swift")], "2026-01-01");
+    const applied = applyBaseline([match("Sources/App/View.swift")], windows);
+    expect(applied.baselined).toBe(1);
+    expect(applied.kept).toEqual([]);
+  });
+});

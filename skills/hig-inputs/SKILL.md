@@ -1,23 +1,20 @@
 ---
 name: hig-inputs
-version: 1.0.0
 description: >-
-  Apple HIG guidance for input methods and interaction patterns: gestures, Apple Pencil,
-  keyboards, game controllers, pointers, Digital Crown, eye tracking, focus system,
-  remotes, spatial interactions, gyroscope, accelerometer, and nearby interactions.
-  Use when asked about: "gesture design", "Apple Pencil", "keyboard shortcuts",
-  "game controller", "pointer support", "mouse support", "trackpad", "Digital Crown",
-  "eye tracking", "visionOS input", "focus system", "remote control", "gyroscope",
-  "spatial interaction". Also use when the user says "what gestures should I support,"
-  "how do I add keyboard shortcuts," "how does input work on Apple TV," "should I
-  support Apple Pencil," or asks about input device handling.
-  Cross-references: hig-components-status, hig-components-system,
-  hig-technologies for VoiceOver and Siri.
+  When the user handles input on Apple devices: gestures, keyboards and shortcuts,
+  pointers and trackpads, Apple Pencil and Scribble, game controllers, the Siri Remote,
+  Digital Crown, Camera Control, focus and selection, eyes and spatial interactions on
+  visionOS, motion sensors, or nearby interactions. For on-screen controls, see
+  hig-components-controls. For per-platform context, see hig-platforms.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Inputs
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -69,6 +66,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [nearby-interactions.md](references/nearby-interactions.md) | Nearby interactions | U1 chip, directional finding, proximity triggers |
 | [camera-control.md](references/camera-control.md) | Camera Control | iPhone camera hardware button, quick launch |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Input method recommendations by platform** and how they interact.
@@ -88,7 +89,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-status** -- Progress indicators responding to input (pull-to-refresh)
 - **hig-components-system** -- System experiences with unique input constraints
 - **hig-technologies** -- VoiceOver, Siri voice input, ARKit spatial gesture context
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

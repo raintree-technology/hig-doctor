@@ -28,7 +28,7 @@ export interface AuditResult {
     baselinePath: string | null;
     /** Concerns absorbed by the baseline (hidden from results and gating). */
     baselined: number;
-    /** Baseline occurrences that no longer match anything — time to re-snapshot. */
+    /** Baseline occurrences that no longer match anything (time to re-snapshot). */
     baselineStale: number;
     /** Cache hit/miss counts when the cache is enabled, else null. */
     cacheStats: {

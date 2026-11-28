@@ -1,23 +1,20 @@
 ---
 name: hig-technologies
-version: 1.0.0
 description: >-
-  Apple HIG guidance for Apple technology integrations: Siri, Apple Pay, HealthKit,
-  HomeKit, ARKit, machine learning, generative AI, iCloud, Sign in with Apple,
-  SharePlay, CarPlay, Game Center, in-app purchase, NFC, Wallet, VoiceOver, Maps,
-  Mac Catalyst, and more. Use when asked about: "Siri integration", "Apple Pay",
-  "HealthKit", "HomeKit", "ARKit", "augmented reality", "machine learning",
-  "generative AI", "iCloud sync", "Sign in with Apple", "SharePlay", "CarPlay",
-  "in-app purchase", "NFC", "VoiceOver", "Maps", "Mac Catalyst". Also use when
-  the user says "how do I integrate Siri," "what are the Apple Pay guidelines,"
-  "how should my AR experience work," "how do I use Sign in with Apple," or asks
-  about any Apple framework or service integration.
-  Cross-references: hig-inputs for input methods, hig-components-system for widgets.
+  When the user integrates an Apple technology or service: Siri, Apple Pay, Tap to Pay,
+  Wallet, in-app purchase, Sign in with Apple, iCloud, HealthKit, CareKit, ResearchKit,
+  HomeKit, AR, machine learning, generative AI, SharePlay, CarPlay, AirPlay, Game
+  Center, Maps, NFC, VoiceOver, iMessage apps, Live Photos, ShazamKit, Mac Catalyst, or
+  Always On. For widgets and Live Activities, see hig-components-system.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Technologies
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -80,6 +77,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [always-on.md](references/always-on.md) | Always-on display | Dimmed state, power efficiency, reduced updates |
 | [photo-editing.md](references/photo-editing.md) | Photo editing | System photo editor, filters, adjustments |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Implementation checklist** -- step-by-step requirements per Apple's guidelines.
@@ -101,7 +102,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-inputs** -- Input methods interacting with technologies (voice for Siri, Pencil for AR, gestures for Maps)
 - **hig-components-system** -- Widgets, complications, Live Activities surfacing technology data
 - **hig-components-status** -- Progress indicators for technology operations (sync, payment, AR loading)
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

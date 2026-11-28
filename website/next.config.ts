@@ -9,11 +9,17 @@ const nextConfig: NextConfig = {
     root: resolve(import.meta.dirname, ".."),
   },
   experimental: {
-    optimizePackageImports: [
-      "lucide-react",
-      "@fortawesome/react-fontawesome",
-      "@fortawesome/free-brands-svg-icons",
-    ],
+    optimizePackageImports: ["lucide-react"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/mcp",
+        destination:
+          "https://github.com/raintree-technology/hig-doctor/tree/main/packages/mcp#readme",
+        permanent: true,
+      },
+    ];
   },
 };
 

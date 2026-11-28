@@ -1,4 +1,3 @@
-_raw/
 .claude/
 .DS_Store
 node_modules/
@@ -6,11 +5,11 @@ packages/mcp/dist/
 packages/cli/dist/
 packages/core/dist/
 .vercel/
-.agents/*
-!.agents/product-marketing.md
+.next/
+*.tsbuildinfo
+next-env.d.ts
+.agents/
 skills-lock.json
-
-.vercel
 
 # Local environment/secrets.
 .env

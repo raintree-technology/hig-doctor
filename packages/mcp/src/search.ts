@@ -1,4 +1,4 @@
-// search.ts — BM25 full-text search over the skills corpus.
+// BM25 full-text search over the skills corpus.
 // Indexes every SKILL.md and references/*.md once per process; queries are
 // tokenized the same way as documents. No dependencies, ~O(terms) per query.
 import { readFile, readdir } from "node:fs/promises";
@@ -17,6 +17,7 @@ interface Doc {
   skill: string;
   topic: string | null;
   title: string;
+  titleTerms: Set<string>;
   text: string;
   tokens: number;
   counts: Map<string, number>;
@@ -79,7 +80,7 @@ export class SearchIndex {
     for (const term of counts.keys()) {
       this.docFreq.set(term, (this.docFreq.get(term) ?? 0) + 1);
     }
-    this.docs.push({ skill, topic, title, text, tokens: tokens.length, counts });
+    this.docs.push({ skill, topic, title, titleTerms: new Set(tokenize(title)), text, tokens: tokens.length, counts });
   }
 
   private finalize(): void {
@@ -106,7 +107,7 @@ export class SearchIndex {
         const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
         score += idf * ((tf * (k1 + 1)) / (tf + k1 * (1 - b + b * (doc.tokens / this.avgLen))));
         // Title hits are strong relevance signals in reference corpora.
-        if (tokenize(doc.title).includes(term)) score += idf * 0.5;
+        if (doc.titleTerms.has(term)) score += idf * 0.5;
       }
       if (score > 0) scored.push({ doc, score });
     }

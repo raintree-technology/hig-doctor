@@ -1,7 +1,5 @@
-// patterns.ts — Universal HIG pattern detection across all frameworks
-// Rules cover Swift, React, Vue, Svelte, Angular, Flutter, Kotlin, Android XML, CSS, HTML.
-// The authoritative rule count is the exported RULE_COUNT (end of file); never
-// hardcode a count in prose — import RULE_COUNT instead.
+// Rule catalog and the regex detection tier for every supported framework.
+// Use the exported RULE_COUNT rather than hardcoding a count.
 export type Severity = "critical" | "serious" | "moderate";
 
 // The Apple HIG snapshot this ruleset and the skills corpus were authored
@@ -630,7 +628,7 @@ const flutterRules: PatternRule[] = [
   // Color
   { category: "foundations", subcategory: "color", type: "positive", pattern: "Theme color", regex: /Theme\.of\(context\)\.colorScheme/, fileFilter: DART },
   { category: "foundations", subcategory: "color", type: "concern", pattern: "hardcoded Color", regex: /Color\(0x[0-9a-fA-F]+\)/, fileFilter: DART },
-  { category: "foundations", subcategory: "color", type: "concern", pattern: "Colors.red/blue", regex: /Colors\.(red|blue|green|yellow|orange|purple|pink|white|black|grey)\b/, fileFilter: DART },
+  { category: "foundations", subcategory: "color", type: "concern", pattern: "Colors.red/blue", regex: /\bColors\.(red|blue|green|yellow|orange|purple|pink|white|black|grey)\b/, fileFilter: DART },
   // Typography
   { category: "foundations", subcategory: "typography", type: "positive", pattern: "Theme text style", regex: /Theme\.of\(context\)\.textTheme/, fileFilter: DART },
   { category: "foundations", subcategory: "typography", type: "concern", pattern: "hardcoded fontSize", regex: /fontSize:\s*\d+/, fileFilter: DART },
@@ -1044,8 +1042,10 @@ export function ruleCatalog(): RuleMeta[] {
   return allRules.map(toMeta);
 }
 
+const rulesById = new Map(allRules.map(r => [r.id, r]));
+
 export function getRuleById(id: string): RuleMeta | undefined {
-  const rule = allRules.find(r => r.id === id);
+  const rule = rulesById.get(id);
   return rule ? toMeta(rule) : undefined;
 }
 
@@ -1131,7 +1131,7 @@ function suppressionCovers(ids: string[] | "all", ruleId: string): boolean {
  * `hig-disable-*` comments the regex tier does.
  */
 export function buildSuppressionFilter(code: string): (ruleId: string, line: number) => boolean {
-  const rawLines = code.split("\n");
+  const rawLines = code.split(/\r?\n/);
 
   // Collect suppressions before any stripping. next-line targets are 1-based.
   let fileSuppression: string[] | "all" | null = null;
@@ -1165,7 +1165,7 @@ export function buildSuppressionFilter(code: string): (ruleId: string, line: num
 // tiers on top. Callers wanting the strongest available analysis use analyzeFile.
 export function detectPatterns(code: string, file: string): PatternMatch[] {
   const matches: PatternMatch[] = [];
-  const rawLines = code.split("\n");
+  const rawLines = code.split(/\r?\n/);
 
   const isSuppressed = buildSuppressionFilter(code);
   const isStyleFile = /\.(css|scss|sass|less)$/.test(file);
@@ -1303,5 +1303,4 @@ export function detectPatterns(code: string, file: string): PatternMatch[] {
   return matches;
 }
 
-// Export rule count for documentation
 export const RULE_COUNT = allRules.length;

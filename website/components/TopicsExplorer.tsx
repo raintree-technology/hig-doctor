@@ -96,7 +96,7 @@ export default function TopicsExplorer({
           />
           <input
             type="search"
-            placeholder="Search topics — try “tab bars”, “dark mode”, “Apple Pay”…"
+            placeholder="Search topics, e.g. tab bars, dark mode, Apple Pay"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="w-full rounded-lg border bg-card/50 pl-9 pr-9 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring/50"

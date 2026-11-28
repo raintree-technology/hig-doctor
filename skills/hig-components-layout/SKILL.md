@@ -1,21 +1,19 @@
 ---
 name: hig-components-layout
-version: 1.0.0
 description: >-
-  Apple Human Interface Guidelines for layout and navigation components. Use this skill when the user
-  asks about "sidebar", "split view", "tab bar", "tab view", "scroll view", "window design", "panel",
-  "list view", "table view", "column view", "outline view", "navigation structure", "app layout",
-  "boxes", "ornaments", or organizing content hierarchically in Apple apps.
-  Also use when the user says "how should I organize my app", "what navigation pattern should I use",
-  "my layout breaks on iPad", "how do I build a sidebar", "should I use tabs or a sidebar",
-  or "my app doesn't adapt to different screen sizes".
-  Cross-references: hig-foundations for layout/spacing principles, hig-platforms for platform-specific
-  navigation, hig-patterns for multitasking and full-screen, hig-components-content for content display.
+  When the user structures an Apple app's navigation or containers: tab bars, sidebars,
+  split views, windows, panels, lists and tables, scroll views, column and outline
+  views, boxes, or visionOS ornaments, or a layout breaks on iPad or Mac. For spacing
+  and safe areas, see hig-foundations. For per-platform navigation, see hig-platforms.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Layout and Navigation Components
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -72,6 +70,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - [ ] **Orientation:** Content reflows between portrait and landscape?
 - [ ] **visionOS:** Windows positioned ergonomically? Ornaments accessible? Depth meaningful?
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Recommended navigation pattern** with rationale for the app's information architecture.
@@ -93,7 +95,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-platforms** -- Platform-specific navigation conventions
 - **hig-patterns** -- Multitasking, full-screen, and launching patterns
 - **hig-components-content** -- Content displayed within layout containers
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

@@ -12,12 +12,7 @@ import { getTopicSlugSet } from "./topics";
 const HIG_BASE =
   "https://developer.apple.com/design/human-interface-guidelines/";
 
-/**
- * Strips the leading `<h1>` from rendered topic markdown. Every reference file
- * opens with `# <title>`, but the topic page template already renders that title
- * as the page's single `<h1>`. Removing the duplicate keeps a valid heading
- * outline (one h1 → h2 → h3), which the Website Spec requires.
- */
+/** Drops the file's `# title`; the page template already renders the h1. */
 function rehypeStripLeadingH1() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element, index, parent) => {
@@ -29,29 +24,19 @@ function rehypeStripLeadingH1() {
   };
 }
 
-/** Rewrites Apple HIG cross-reference URLs to internal /topics/ links when we have the topic */
+/** Points Apple HIG links at the local /topics page when we have that topic. */
 function rehypeRewriteHigLinks() {
   return (tree: Root) => {
     const slugs = getTopicSlugSet();
-
     visit(tree, "element", (node: Element) => {
-      if (node.tagName !== "a") return;
-      const href = node.properties?.href;
-      if (typeof href !== "string") return;
-
-      // Match Apple HIG URLs like https://developer.apple.com/design/human-interface-guidelines/tab-bars
-      if (href.startsWith(HIG_BASE)) {
-        const rest = href.slice(HIG_BASE.length);
-        // Extract slug (before any #anchor)
-        const slug = rest.split("#")[0].replace(/\/$/, "");
-        if (slug && slugs.has(slug)) {
-          const anchor = rest.includes("#") ? `#${rest.split("#")[1]}` : "";
-          node.properties.href = `/topics/${slug}${anchor}`;
-          // Remove external link attributes
-          delete node.properties.target;
-          delete node.properties.rel;
-        }
-      }
+      const href = node.tagName === "a" ? node.properties?.href : undefined;
+      if (typeof href !== "string" || !href.startsWith(HIG_BASE)) return;
+      const [path, anchor] = href.slice(HIG_BASE.length).split("#", 2);
+      const slug = path.replace(/\/$/, "");
+      if (!slugs.has(slug)) return;
+      node.properties.href = `/topics/${slug}${anchor ? `#${anchor}` : ""}`;
+      delete node.properties.target;
+      delete node.properties.rel;
     });
   };
 }
@@ -61,11 +46,7 @@ export interface TocEntry {
   text: string;
 }
 
-/**
- * Pulls the h2 outline out of rendered topic HTML for the "On this page"
- * navigation. Headings carry ids from rehype-slug and wrap their text in an
- * anchor (rehype-autolink-headings behavior: "wrap").
- */
+/** h2 outline of rendered topic HTML, for the "On this page" nav. */
 export function extractH2Outline(html: string): TocEntry[] {
   const entries: TocEntry[] = [];
   const re = /<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g;

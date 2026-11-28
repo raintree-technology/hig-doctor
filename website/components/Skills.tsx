@@ -10,49 +10,34 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { categories, totalReferences, totalSkills } from "@/lib/skills-data";
+import type { SkillSummary } from "@/lib/topics";
 
-function refToSlug(ref: string) {
-  return ref
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
-export default function Skills() {
+export default function Skills({ skills }: { skills: SkillSummary[] }) {
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState("");
 
   const toggle = (name: string) => {
     setExpanded((prev) => {
       const next = new Set(prev);
-      if (next.has(name)) {
-        next.delete(name);
-      } else {
-        next.add(name);
-      }
+      if (!next.delete(name)) next.add(name);
       return next;
     });
   };
 
-  const allSkills = categories.flatMap((category) =>
-    category.skills.map((skill) => ({
-      ...skill,
-      category: category.name,
-    })),
-  );
+  const totalSkills = skills.length;
+  const totalReferences = skills.reduce((n, s) => n + s.references.length, 0);
 
   const filteredSkills = useMemo(() => {
-    if (!filter.trim()) return allSkills;
-    const q = filter.toLowerCase();
-    return allSkills.filter(
+    const q = filter.trim().toLowerCase();
+    if (!q) return skills;
+    return skills.filter(
       (skill) =>
         skill.displayName.toLowerCase().includes(q) ||
         skill.category.toLowerCase().includes(q) ||
         skill.description.toLowerCase().includes(q) ||
-        skill.references.some((ref) => ref.toLowerCase().includes(q)),
+        skill.references.some((ref) => ref.title.toLowerCase().includes(q)),
     );
-  }, [filter, allSkills]);
+  }, [filter, skills]);
 
   return (
     <section
@@ -124,8 +109,7 @@ export default function Skills() {
             <Table className="text-base">
               <TableHeader>
                 <TableRow className="border-border/50 hover:bg-transparent">
-                  <TableHead className="text-sm uppercase tracking-wider pl-5 pr-2 py-4 w-8" />
-                  <TableHead className="text-sm uppercase tracking-wider px-4 py-4">
+                  <TableHead className="text-sm uppercase tracking-wider pl-5 pr-4 py-4">
                     Skill
                   </TableHead>
                   <TableHead className="text-sm uppercase tracking-wider px-4 py-4 hidden sm:table-cell">
@@ -143,7 +127,7 @@ export default function Skills() {
                 {filteredSkills.length === 0 && (
                   <TableRow className="hover:bg-transparent">
                     <TableCell
-                      colSpan={5}
+                      colSpan={4}
                       className="py-8 text-center text-sm text-muted-foreground"
                     >
                       No skills match &ldquo;{filter}&rdquo;. Try a different
@@ -157,39 +141,28 @@ export default function Skills() {
                   return (
                     <React.Fragment key={skill.name}>
                       <TableRow
-                        className={`border-border/30 ${hasRefs ? "cursor-pointer" : ""} ${isOpen ? "bg-accent/20" : "hover:bg-accent/30"}`}
-                        onClick={() => hasRefs && toggle(skill.name)}
-                        onKeyDown={(e) => {
-                          if (hasRefs && (e.key === "Enter" || e.key === " ")) {
-                            e.preventDefault();
-                            toggle(skill.name);
-                          }
-                        }}
-                        {...(hasRefs
-                          ? {
-                              role: "button",
-                              tabIndex: 0,
-                              "aria-expanded": isOpen,
-                              "aria-label": `${skill.displayName} — ${skill.refCount} references. ${isOpen ? "Collapse" : "Expand"} to see reference files.`,
-                            }
-                          : {})}
+                        className={
+                          isOpen ? "bg-accent/20" : "hover:bg-accent/30"
+                        }
                       >
-                        <TableCell className="pl-5 pr-2 py-3.5 w-8">
-                          {hasRefs && (
-                            <ChevronRight
-                              className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`}
-                            />
+                        <TableCell className="pl-5 pr-4 py-3.5 font-medium whitespace-nowrap">
+                          {hasRefs ? (
+                            <button
+                              type="button"
+                              onClick={() => toggle(skill.name)}
+                              aria-expanded={isOpen}
+                              aria-controls={`refs-${skill.name}`}
+                              className="flex items-center gap-2 text-left hover:opacity-80"
+                            >
+                              <ChevronRight
+                                className={`h-4 w-4 text-muted-foreground transition-transform duration-200 ${isOpen ? "rotate-90" : ""}`}
+                                aria-hidden="true"
+                              />
+                              {skill.displayName}
+                            </button>
+                          ) : (
+                            <span className="pl-6">{skill.displayName}</span>
                           )}
-                        </TableCell>
-                        <TableCell className="px-4 py-3.5 font-medium whitespace-nowrap">
-                          <span className="flex items-center gap-2">
-                            {skill.displayName}
-                            {hasRefs && (
-                              <span className="text-xs text-muted-foreground/60 font-normal hidden sm:inline md:hidden">
-                                {skill.refCount} refs
-                              </span>
-                            )}
-                          </span>
                         </TableCell>
                         <TableCell className="px-4 py-3.5 text-sm text-muted-foreground whitespace-nowrap hidden sm:table-cell">
                           {skill.category}
@@ -198,24 +171,24 @@ export default function Skills() {
                           {skill.description}
                         </TableCell>
                         <TableCell className="px-5 py-3.5 text-right">
-                          {skill.refCount ? (
+                          {skill.references.length ? (
                             <span className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
-                              {skill.refCount} refs
+                              {skill.references.length} refs
                             </span>
                           ) : (
-                            <span className="text-muted-foreground/40">
-                              &mdash;
+                            <span className="text-xs text-muted-foreground/60">
+                              None
                             </span>
                           )}
                         </TableCell>
                       </TableRow>
                       {isOpen && (
                         <TableRow
-                          key={`${skill.name}-refs`}
+                          id={`refs-${skill.name}`}
                           className="hover:bg-transparent"
                         >
                           <TableCell
-                            colSpan={5}
+                            colSpan={4}
                             className="border-b border-border/30 bg-accent/10 p-0"
                           >
                             <div className="px-4 sm:px-5 py-4 sm:pl-11">
@@ -225,13 +198,12 @@ export default function Skills() {
                               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-1.5">
                                 {skill.references.map((ref) => (
                                   <a
-                                    key={ref}
-                                    href={`/topics/${refToSlug(ref)}`}
-                                    onClick={(e) => e.stopPropagation()}
+                                    key={ref.slug}
+                                    href={`/topics/${ref.slug}`}
                                     className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                                   >
                                     <FileText className="h-3.5 w-3.5 shrink-0 opacity-50" />
-                                    {ref}
+                                    {ref.title}
                                   </a>
                                 ))}
                               </div>

@@ -3,12 +3,6 @@ name: HIG drift detection
 env:
   MISE_LOCKED: "1"
 
-# Nightly: fetch each HIG reference topic as DocC JSON, hash its text, and diff
-# against hig-snapshot.json. When Apple's live content diverges, create or update
-# one consolidated tracking issue. Detection is automated; the human writes the
-# content rewrite. Re-seed the manifest with `bun scripts/hig-drift.ts --seed`
-# after refreshing skills content.
-
 on:
   schedule:
     - cron: "17 6 * * *"
@@ -20,11 +14,9 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}
-  cancel-in-progress: false
 
 jobs:
   detect-drift:
-    name: Detect HIG content drift
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -38,69 +30,23 @@ jobs:
           install: true
           cache: true
 
-      - name: Check for drift
-        id: drift
-        run: |
-          set -o pipefail
-          # --check exits 1 on drift; capture the JSON report without failing the step.
-          if bun scripts/hig-drift.ts --check --json > drift.json; then
-            echo "drift=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "drift=true" >> "$GITHUB_OUTPUT"
-          fi
-          cat drift.json
-
-      - name: Synchronize consolidated drift issue
+      # Keeps one open "HIG drift report" issue in sync: created or updated on
+      # drift, closed when the live HIG matches the snapshot again.
+      - name: Sync drift issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          HAS_DRIFT: ${{ steps.drift.outputs.drift }}
         run: |
-          set -euo pipefail
+          set -uo pipefail
           TITLE="HIG drift report"
-
-          # Ensure the label exists (gh issue create fails on an unknown label).
-          gh label create hig-drift --color FBCA04 --description "Apple HIG content drifted from our snapshot" 2>/dev/null || true
-
-          EXISTING=$(gh issue list --state open --label hig-drift --json number,title \
-            --jq '.[] | select(.title == "HIG drift report") | .number' | head -1)
-
-          if [ "$HAS_DRIFT" != "true" ]; then
-            if [ -n "$EXISTING" ]; then
-              gh issue close "$EXISTING" --comment "Apple's live HIG matches the tracked snapshot; closing the drift report."
-            fi
-            exit 0
-          fi
-
-          SNAPSHOT=$(jq -r '.snapshotDate' drift.json)
-          CHANGED=$(jq '.changed | length' drift.json)
-          ADDED=$(jq '.added | length' drift.json)
-          REMOVED=$(jq '.removed | length' drift.json)
-          BODY=$(mktemp)
-
-          cat > "$BODY" <<EOF
-          Automated drift detection found that Apple's live HIG diverged from snapshot \`${SNAPSHOT}\`.
-
-          **Summary:** ${CHANGED} changed, ${ADDED} added, ${REMOVED} removed.
-
-          ### Changed topics
-          EOF
-          jq -r '.changed[] | "- [`\(.)`](https://developer.apple.com/design/human-interface-guidelines/\(.))"' drift.json >> "$BODY"
-          printf '\n### Added topics\n' >> "$BODY"
-          jq -r '.added[] | "- [`\(.)`](https://developer.apple.com/design/human-interface-guidelines/\(.))"' drift.json >> "$BODY"
-          printf '\n### Removed topics\n' >> "$BODY"
-          jq -r '.removed[] | "- `\(.)`"' drift.json >> "$BODY"
-          cat >> "$BODY" <<'EOF'
-
-          ### Next steps
-          - [ ] Review the live pages for changed guidance.
-          - [ ] Refresh the corresponding `skills/*/references/*.md` files.
-          - [ ] Re-seed the manifest with `bun scripts/hig-drift.ts --seed`.
-          - [ ] Commit `hig-snapshot.json` and bump affected skill versions when guidance changed materially.
-          EOF
-
-          if [ -n "$EXISTING" ]; then
-            gh issue edit "$EXISTING" --body-file "$BODY"
-            gh issue comment "$EXISTING" --body "Updated by the latest scheduled drift scan."
+          bun scripts/hig-drift.ts --check --markdown > body.md
+          STATUS=$?
+          [ "$STATUS" -le 1 ] || exit "$STATUS"
+          EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
+            --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)
+          if [ "$STATUS" -eq 0 ]; then
+            [ -z "$EXISTING" ] || gh issue close "$EXISTING" --comment "The live HIG matches the snapshot again."
+          elif [ -n "$EXISTING" ]; then
+            gh issue edit "$EXISTING" --body-file body.md
           else
-            gh issue create --title "$TITLE" --label hig-drift --body-file "$BODY"
+            gh issue create --title "$TITLE" --body-file body.md
           fi

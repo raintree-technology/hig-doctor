@@ -2,8 +2,7 @@
 //
 // These strings intentionally contain HIG violations (and their fixes) so the
 // browser-side auditor has something to detect. They are data, not rendered
-// markup — excluded from the CLI scan via website/.higauditignore so the site
-// doesn't flag its own teaching samples.
+// markup.
 
 export type SampleKey =
   | "swiftui-bad"

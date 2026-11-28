@@ -1,22 +1,19 @@
 ---
 name: hig-components-content
-version: 1.0.0
 description: >-
-  Apple Human Interface Guidelines for content display components. Use this skill when the user asks about
-  "charts component", "collection view", "image view", "web view", "color well", "image well",
-  "activity view", "lockup", "data visualization", "content display", displaying images, rendering
-  web content, color pickers, or presenting collections of items in Apple apps.
-  Also use when the user says "how should I display charts", "what's the best way to show images",
-  "should I use a web view", "how do I build a grid of items", "what component shows media",
-  or "how do I present a share sheet".
-  Cross-references: hig-foundations for color/typography/accessibility, hig-patterns for data
-  visualization patterns, hig-components-layout for structural containers, hig-platforms for
-  platform-specific component behavior.
+  When the user displays content in an Apple app: charts, collections and grids, image
+  views, image wells, web views, color wells, lockups, or the share sheet (activity
+  views). For charting as a data pattern, see hig-patterns. For lists, tables, and
+  scroll views, see hig-components-layout.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
 # Apple HIG: Content Components
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -60,6 +57,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | Sharing content to other apps | Activity View | System share sheet with configurable activity types |
 | Content card (image + text) | Lockup | Primarily tvOS; adaptable to other platforms |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Component recommendation with rationale**, referencing the relevant HIG reference file.
@@ -80,7 +81,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-patterns** -- Data visualization, sharing, and loading patterns
 - **hig-components-layout** -- Structural containers (scroll views, lists, split views) hosting content
 - **hig-platforms** -- Platform-specific component behavior (lockups on tvOS, web views on macOS)
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

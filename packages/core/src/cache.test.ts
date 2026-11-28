@@ -28,11 +28,15 @@ describe("ScanCache", () => {
       const cache = await ScanCache.load(path);
       cache.set("a.css", "x", detectPatterns("x", "a.css"));
       cache.set("stale.css", "y", []);
-      await cache.save(path, new Set([cache.keyOf("a.css", "x")]));
+      await cache.save(path);
+
+      // Second run reads only a.css; stale.css (a deleted file) is dropped on save.
+      const second = await ScanCache.load(path);
+      expect(second.get("a.css", "x")).not.toBeNull();
+      await second.save(path);
 
       const reloaded = await ScanCache.load(path);
       expect(reloaded.get("a.css", "x")).not.toBeNull();
-      // stale.css was not in the touched set, so it wasn't persisted.
       expect(reloaded.get("stale.css", "y")).toBeNull();
 
       // A namespace change (simulated) drops all entries.
@@ -55,7 +59,7 @@ describe("ScanCache", () => {
     try {
       const cache = await ScanCache.load(path);
       cache.set("a.tsx", "x", []);
-      await cache.save(path, new Set([cache.keyOf("a.tsx", "x")]));
+      await cache.save(path);
 
       const raw = JSON.parse(await readFile(path, "utf-8"));
       expect(raw.namespace).toMatch(/\.ast[01]$/);

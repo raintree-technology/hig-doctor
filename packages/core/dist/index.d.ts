@@ -11,4 +11,3 @@ export { createBaseline, applyBaseline, loadBaseline, parseBaseline, writeBaseli
 export { ScanCache, CACHE_FILENAME } from "./cache";
 export { toSarif, type SarifOptions, } from "./sarif";
 export { suggestFix, suggestFixInContent, applyFixes, isFixable, type SuggestedFix, type FixApplication, } from "./fixes";
-export { runBenchmark, BENCHMARK_CASES, type BenchmarkCase, type BenchmarkReport, type RuleScore, } from "./benchmark";

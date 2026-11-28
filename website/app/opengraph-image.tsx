@@ -1,12 +1,15 @@
 import { ImageResponse } from "next/og";
 import BrandMark from "@/components/BrandMark";
+import { getSkillSummaries } from "@/lib/topics";
 
 export const runtime = "nodejs";
-export const alt = "HIG Doctor — Apple HIG skills, MCP tools, and audit CLI";
+export const alt = "HIG Doctor: Apple HIG skills, MCP tools, and audit CLI";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function OGImage() {
+  const skills = getSkillSummaries();
+  const topics = skills.reduce((n, s) => n + s.references.length, 0);
   return new ImageResponse(
     <div
       style={{
@@ -50,7 +53,7 @@ export default function OGImage() {
           lineHeight: 1.4,
         }}
       >
-        Apple HIG skills, MCP tools, and a universal interface audit CLI
+        Apple HIG skills, an MCP server, and an interface audit CLI
       </div>
       <div
         style={{
@@ -62,9 +65,9 @@ export default function OGImage() {
           color: "rgba(245,242,234,0.38)",
         }}
       >
-        <span>14 skills</span>
+        <span>{skills.length} skills</span>
         <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
-        <span>156 reference topics</span>
+        <span>{topics} reference topics</span>
         <span style={{ color: "rgba(255,255,255,0.2)" }}>|</span>
         <span>Agent Skills spec</span>
       </div>

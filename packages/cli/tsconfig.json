@@ -4,15 +4,20 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
-    "types": ["node", "bun"],
+    "types": [
+      "node",
+      "bun"
+    ],
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
-      "@raintree-technology/hig-doctor-core": ["../core/src/index.ts"]
+      "@raintree-technology/hig-doctor-core": [
+        "../core/src/index.ts"
+      ]
     }
   },
-  "include": ["src", "../core/src"]
+  "include": [
+    "src"
+  ]
 }

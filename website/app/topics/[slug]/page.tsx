@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
 import TopicActions from "@/components/TopicActions";
 import TopicContent from "@/components/TopicContent";
 import TopicCTA from "@/components/TopicCTA";
@@ -15,9 +16,7 @@ import {
   getTopicBySlug,
   splitAttribution,
 } from "@/lib/topics";
-import { anchorFor } from "@/lib/utils";
-
-const BASE_URL = "https://apple.raintree.technology";
+import { anchorFor, SITE_URL as BASE_URL } from "@/lib/utils";
 
 export function generateStaticParams() {
   return getAllTopicSlugs().map((slug) => ({ slug }));
@@ -32,7 +31,7 @@ export async function generateMetadata({
   const topic = getTopicBySlug(slug);
   if (!topic) return {};
 
-  const title = `${topic.title} — Apple HIG Design Guidelines | HIG Doctor`;
+  const title = `${topic.title}: Apple HIG Design Guidelines | HIG Doctor`;
   const description = topic.excerpt
     ? topic.excerpt
     : `Apple Human Interface Guidelines for ${topic.title}. Design guidance for iOS, macOS, iPadOS, tvOS, visionOS, and watchOS.`;
@@ -42,6 +41,7 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: `/topics/${slug}`,
+      types: { "text/markdown": `/raw/${slug}` },
     },
     openGraph: {
       title,
@@ -49,10 +49,6 @@ export async function generateMetadata({
       url: `/topics/${slug}`,
       type: "article",
       siteName: "HIG Doctor",
-    },
-    twitter: {
-      card: "summary_large_image",
-      site: "@raintree_tech",
     },
   };
 }
@@ -121,10 +117,7 @@ export default async function TopicPage({
     <div className="photo-bg min-h-screen">
       <Header variant="topic" />
       <main id="main-content" className="relative z-10 pt-20">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={jsonLd} />
 
         <div className="mx-auto max-w-6xl px-6">
           {/* Breadcrumbs */}
@@ -182,7 +175,7 @@ export default async function TopicPage({
                 Apple HIG text and imagery are © Apple Inc. This page is a
                 structured index of Apple’s canonical documentation
                 {snapshotDate ? ` (snapshot ${snapshotDate})` : ""}, provided
-                for quick reference and AI-agent consumption — it isn’t
+                for quick reference and AI-agent consumption. It isn’t
                 affiliated with or endorsed by Apple.
                 {topic.source ? (
                   <>

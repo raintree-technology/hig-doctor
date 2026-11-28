@@ -27,13 +27,34 @@ afterAll(async () => {
   await rm(dir, { recursive: true });
 });
 
-describe("hig-doctor CLI — target validation", () => {
+describe("hig-doctor CLI: arguments", () => {
   // Scanning a bad path used to yield zero files and a "clean" exit 0, so a
   // typo'd path or a stale CI working directory passed --fail-on vacuously.
   test("a missing directory is a usage error, not a clean audit", () => {
     const r = runCli([join(dir, "does-not-exist"), "--fail-on", "critical"]);
     expect(r.exitCode).toBe(2);
     expect(r.stderr).toContain("Directory not found");
+  });
+
+  test("-h prints help", () => {
+    const r = runCli(["-h"]);
+    expect(r.exitCode).toBe(0);
+    expect(r.stdout).toContain("--fail-on");
+  });
+
+  // An invalid gate value used to disable the gate silently (exit 0).
+  test("an invalid --fail-on value is a usage error in both forms", () => {
+    for (const args of [["--fail-on=bogus"], ["--fail-on", "bogus"]]) {
+      const r = runCli([dir, "--json", ...args]);
+      expect(r.exitCode).toBe(2);
+      expect(r.stderr).toContain("--fail-on must be");
+    }
+  });
+
+  test("an unknown flag is a usage error, not silently ignored", () => {
+    const r = runCli([dir, "--josn"]);
+    expect(r.exitCode).toBe(2);
+    expect(r.stderr).toContain("--josn");
   });
 
   test("a file path is a usage error", () => {
@@ -43,7 +64,7 @@ describe("hig-doctor CLI — target validation", () => {
   });
 });
 
-describe("hig-doctor CLI", () => {
+describe("hig-doctor CLI: modes", () => {
   test("--json reports severities, config block, and exits 0 without a gate", () => {
     const { stdout, exitCode } = runCli([dir, "--json"]);
     expect(exitCode).toBe(0);

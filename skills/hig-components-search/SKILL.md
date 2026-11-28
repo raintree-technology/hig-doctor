@@ -1,20 +1,18 @@
 ---
 name: hig-components-search
-version: 1.0.0
 description: >-
-  Apple HIG guidance for navigation-related components including search fields,
-  page controls, and path controls. Use this skill when the user says "how should
-  search work in my app," "I need a breadcrumb," "how do I paginate content," or
-  asks about search field, search bar, page control, path control, breadcrumb,
-  navigation component, search UX, search suggestions, search scopes, paginated
-  content navigation, or file path hierarchy display. Cross-references:
-  hig-components-menus, hig-components-controls, hig-components-dialogs,
-  hig-patterns.
+  When the user adds search, pagination, or a path display to an Apple app: search
+  fields and scopes, page controls, or path controls (breadcrumbs). For search as a
+  whole flow, see hig-patterns. For toolbars that host search, see hig-components-menus.
+license: MIT. Apple HIG content is © Apple Inc.
+metadata:
+  version: "1.1.0"
+  hig-snapshot: "2025-02-02"
 ---
 
-# Apple HIG: Navigation Components
+# Apple HIG: Search, Page, and Path Controls
 
-Check for `.claude/apple-design-context.md` before asking questions. Use existing context and only ask for information not already covered.
+Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-context.md`) before asking questions. Use what it records and only ask for what is missing.
 
 ## Key Principles
 
@@ -42,6 +40,10 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 | [page-controls.md](references/page-controls.md) | Page controls | Dot indicators, flat page sequences |
 | [path-controls.md](references/path-controls.md) | Path controls | Breadcrumbs, ancestor navigation |
 
+## Check existing code
+
+If the project has source code, run `npx hig-doctor .` (or the `hig_audit_file` MCP tool on one file) and cite its findings (rule ID, line, HIG link) alongside this guidance. Findings are review evidence, not proof of HIG conformance.
+
 ## Output Format
 
 1. **Component recommendation** -- search field, page control, or path control, and why.
@@ -62,7 +64,3 @@ Check for `.claude/apple-design-context.md` before asking questions. Use existin
 - **hig-components-dialogs** -- Popovers and sheets for expanded search or filtering
 - **hig-patterns** -- Navigation patterns and information architecture
 - **hig-foundations** -- Typography and layout for navigation components
-
----
-
-*Built by [Raintree Technology](https://raintree.technology) · [More developer tools](https://raintree.technology)*

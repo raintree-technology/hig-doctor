@@ -1,5 +1,5 @@
 name: "HIG Doctor Audit"
-description: "Audit a project for Apple Human Interface Guidelines compliance"
+description: "Audit source for Apple HIG and accessibility issues"
 branding:
   icon: "activity"
   color: "blue"
@@ -37,7 +37,7 @@ runs:
   steps:
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
-        bun-version: latest
+        bun-version: 1.4.4
 
     - id: audit
       name: Run HIG audit
@@ -81,7 +81,7 @@ runs:
             | .[:10][]
             | ((if $dir == "." then "" else $dir + "/" end) + .file) as $path
             | (if .severity == "critical" then "error" else "warning" end) as $kind
-            | "::\($kind) file=\($path),line=\(.line),title=hig-doctor \(.ruleId)::\(.pattern)\(if .fix then " — " + .fix else "" end)"
+            | "::\($kind) file=\($path),line=\(.line),title=hig-doctor \(.ruleId)::\(.pattern)\(if .fix then ": " + .fix else "" end)"
           '
         fi
 

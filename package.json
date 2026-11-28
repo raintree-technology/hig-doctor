@@ -4,32 +4,25 @@
     "dev": "bun run --cwd website dev",
     "build": "bun run --cwd website build && bun run --cwd packages/core build && bun run --cwd packages/cli build && bun run --cwd packages/mcp build",
     "validate": "bun run lint && bun run typecheck && bun run test && bun run validate:skills",
-    "validate:skills": "node packages/skill-validator/src/cli.js . --verbose",
-    "validate:strict": "node packages/skill-validator/src/cli.js . --strict",
-    "validate:full": "bun run validate && bun run build && bun run test:e2e",
-    "validate:score": "node packages/skill-validator/src/cli.js . --score",
-    "validate:tui": "node packages/skill-validator/src/cli.js . --tui",
-    "test": "bun --cwd packages/skill-validator test && bun --cwd packages/core test && bun --cwd packages/cli test && bun --cwd packages/mcp test && bun test scripts/hig-drift.test.ts && node --test test/workflow-security.test.mjs test/rule-docs-sync.test.mjs test/benchmark-docs-sync.test.mjs test/readme-rule-counts.test.mjs test/readme-structure.test.mjs",
+    "validate:skills": "node scripts/validate-skills/cli.mjs . --strict --verbose",
+    "validate:full": "bun run validate && bun run build",
+    "test": "node --test scripts/validate-skills/doctor.test.mjs && bun --cwd packages/core test && bun --cwd packages/cli test && bun --cwd packages/mcp test && bun test scripts/hig-drift.test.ts && node --test scripts/workflow-security.test.mjs scripts/docs-sync.test.mjs",
     "docs:rules": "bun scripts/generate-rule-docs.ts",
-    "docs:benchmark": "bun scripts/generate-benchmark.ts",
     "drift:seed": "bun scripts/hig-drift.ts --seed",
     "drift:check": "bun scripts/hig-drift.ts --check",
     "test:unit": "bun run test",
-    "test:e2e": "bun run validate:strict",
+    "test:e2e": "bun run validate:skills",
     "lint": "bun run --cwd website lint",
     "lint:fix": "bun --cwd website biome check . --write",
     "format": "bun --cwd website biome format . --write",
-    "typecheck": "bun run --cwd website typecheck && bun run --cwd packages/core typecheck && bun run --cwd packages/cli typecheck && bun run --cwd packages/mcp typecheck",
-    "test:security": "node --test test/workflow-security.test.mjs"
+    "typecheck": "bun run --cwd website typecheck && bun run --cwd packages/core typecheck && bun run --cwd packages/cli typecheck && bun run --cwd packages/mcp typecheck"
   },
   "packageManager": "bun@1.4.4",
   "workspaces": [
     "website",
     "packages/core",
     "packages/cli",
-    "packages/mcp",
-    "packages/skill-validator",
-    "demos/remotion-hig-doctor"
+    "packages/mcp"
   ],
   "engines": {
     "node": "24.x"

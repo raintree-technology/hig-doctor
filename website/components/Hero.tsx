@@ -1,10 +1,10 @@
 "use client";
 
-import { ArrowRight, Check, Copy, Github } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, Github } from "lucide-react";
+import { useEffect, useState } from "react";
+import CopyButton from "@/components/CopyButton";
 import { Button } from "@/components/ui/button";
-import { CopyStatus } from "@/lib/useCopyToClipboard";
-import { cn } from "@/lib/utils";
+import { cn, INSTALL_COMMAND, REPO_URL } from "@/lib/utils";
 
 const terminalLines = [
   { type: "prompt", content: "claude" },
@@ -35,19 +35,19 @@ const terminalLines = [
   },
 ] as const;
 
-const INSTALL_COMMAND = "npx skills add raintree-technology/hig-doctor";
-
-export default function Hero({ stars }: { stars: number | null }) {
+export default function Hero({
+  stars,
+  skillCount,
+  topicCount,
+}: {
+  stars: number | null;
+  skillCount: number;
+  topicCount: number;
+}) {
   const [visibleLines, setVisibleLines] = useState(0);
-  const [copied, setCopied] = useState(false);
-  const prefersReducedMotion = useRef(false);
 
   useEffect(() => {
-    prefersReducedMotion.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    if (prefersReducedMotion.current) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setVisibleLines(terminalLines.length);
       return;
     }
@@ -62,13 +62,6 @@ export default function Hero({ stars }: { stars: number | null }) {
       });
     }, 350);
     return () => clearInterval(timer);
-  }, []);
-
-  const handleCopy = useCallback(() => {
-    navigator.clipboard.writeText(INSTALL_COMMAND);
-    setCopied(true);
-    const timeout = setTimeout(() => setCopied(false), 2000);
-    return () => clearTimeout(timeout);
   }, []);
 
   return (
@@ -104,13 +97,13 @@ export default function Hero({ stars }: { stars: number | null }) {
               </a>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <a href="#before-after">See it in action</a>
+              <a href="#try-it">See it in action</a>
             </Button>
           </div>
 
           <div className="mb-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:mb-6 sm:gap-x-6 sm:gap-y-2">
             <a
-              href="https://github.com/raintree-technology/hig-doctor"
+              href={REPO_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
@@ -124,32 +117,14 @@ export default function Hero({ stars }: { stars: number | null }) {
               )}
               <span className="sr-only"> (opens in new tab)</span>
             </a>
-            <span className="text-muted-foreground/30 hidden sm:inline">|</span>
-            <a
-              href="https://www.producthunt.com/products/apple-hig-skills"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:inline-flex"
-            >
-              <svg
-                className="h-3.5 w-3.5"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                aria-hidden="true"
-              >
-                <path d="M13.6 13.4h-3.1V9h3.1c1.2 0 2.2 1 2.2 2.2s-1 2.2-2.2 2.2zM12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm1.6 16.4h-3.1V16.4 13.4 16.4H7.5V7h6.1c2.3 0 4.2 1.9 4.2 4.2s-1.9 4.2-4.2 4.2z" />
-              </svg>
-              Product Hunt
-              <span className="sr-only"> (opens in new tab)</span>
-            </a>
             <span className="hidden text-muted-foreground/30 sm:inline">|</span>
             <span className="text-sm text-muted-foreground">
-              14 skills.{" "}
+              {skillCount} skills.{" "}
               <a
                 href="/topics"
                 className="hover:text-foreground hover:underline underline-offset-4 transition-colors"
               >
-                156 HIG reference topics
+                {topicCount} HIG reference topics
               </a>
               .
             </span>
@@ -157,21 +132,9 @@ export default function Hero({ stars }: { stars: number | null }) {
 
           <div className="inline-flex items-center gap-2 max-w-full">
             <code className="min-w-0 overflow-x-auto rounded-lg border bg-background/70 px-3 py-2.5 font-mono text-xs text-foreground/80 sm:px-4 sm:text-sm">
-              npx skills add raintree-technology/hig-doctor
+              {INSTALL_COMMAND}
             </code>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={handleCopy}
-              aria-label="Copy install command"
-            >
-              {copied ? (
-                <Check className="h-4 w-4 text-green-500" />
-              ) : (
-                <Copy className="h-4 w-4" />
-              )}
-            </Button>
-            <CopyStatus active={copied} />
+            <CopyButton text={INSTALL_COMMAND} label="Copy install command" />
           </div>
         </div>
 
@@ -195,6 +158,7 @@ export default function Hero({ stars }: { stars: number | null }) {
           <div className="p-5 sm:p-6 font-mono text-sm leading-relaxed min-h-[240px] bg-[#1d1d1f] dark:bg-[#0a0a0a]">
             {terminalLines.slice(0, visibleLines).map((line, i) => (
               <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: append-only static script
                 key={i}
                 className={cn(
                   "mb-0.5",
