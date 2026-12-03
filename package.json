@@ -17,7 +17,7 @@
     "format": "bun --cwd website biome format . --write",
     "typecheck": "bun run --cwd website typecheck && bun run --cwd packages/core typecheck && bun run --cwd packages/cli typecheck && bun run --cwd packages/mcp typecheck"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.4.5",
   "workspaces": [
     "website",
     "packages/core",
@@ -25,7 +25,7 @@
     "packages/mcp"
   ],
   "engines": {
-    "node": "24.x"
+    "node": "26.x"
   },
   "overrides": {
     "@hono/node-server": "1.19.15",

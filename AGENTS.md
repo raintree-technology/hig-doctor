@@ -13,6 +13,6 @@ Human Interface Guidelines.
   or rule catalogs.
 - Add a focused fixture and test for every detection-rule behavior change.
 - Keep file scanning bounded and preserve symlink, size, and recursion safeguards.
-- Use Bun 1.4.4 and Node 24 through Mise.
+- Use Bun 1.4.5 and Node 26 through Mise.
 - Run `bun run validate` while iterating and `bun run validate:full` for release-facing
   changes.
