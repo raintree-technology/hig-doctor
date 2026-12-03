@@ -2,7 +2,7 @@
   "name": "hig-doctor-website",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack -p 3014",
+    "dev": "next dev --turbopack -H 127.0.0.1 -p 3014",
     "build": "next build",
     "start": "next start -p 3014",
     "test": "bun test",
