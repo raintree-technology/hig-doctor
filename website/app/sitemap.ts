@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import { getAllTopicSlugs } from "@/lib/topics";
+import { canonicalTopicSlug, getAllTopicSlugs } from "@/lib/topics";
 import { SITE_URL } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/topics", ...getAllTopicSlugs().map((s) => `/topics/${s}`)].map(
-    (path) => ({ url: `${SITE_URL}${path}` }),
-  );
+  const topics = getAllTopicSlugs().filter((s) => canonicalTopicSlug(s) === s);
+  return ["", "/topics", ...topics.map((s) => `/topics/${s}`)].map((path) => ({
+    url: `${SITE_URL}${path}`,
+  }));
 }

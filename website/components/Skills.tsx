@@ -182,9 +182,11 @@ export default function Skills({ skills }: { skills: SkillSummary[] }) {
                           )}
                         </TableCell>
                       </TableRow>
-                      {isOpen && (
+                      {/* Closed rows stay in the HTML so crawlers can follow the topic links. */}
+                      {hasRefs && (
                         <TableRow
                           id={`refs-${skill.name}`}
+                          hidden={!isOpen}
                           className="hover:bg-transparent"
                         >
                           <TableCell

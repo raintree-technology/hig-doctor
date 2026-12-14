@@ -12,6 +12,7 @@ import TopicToc from "@/components/TopicToc";
 import { Separator } from "@/components/ui/separator";
 import { extractH2Outline, renderMarkdown } from "@/lib/markdown";
 import {
+  canonicalTopicSlug,
   getAllTopicSlugs,
   getTopicBySlug,
   splitAttribution,
@@ -40,7 +41,7 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `/topics/${slug}`,
+      canonical: `/topics/${canonicalTopicSlug(slug)}`,
       types: { "text/markdown": `/raw/${slug}` },
     },
     openGraph: {
@@ -49,6 +50,7 @@ export async function generateMetadata({
       url: `/topics/${slug}`,
       type: "article",
       siteName: "HIG Doctor",
+      images: ["/opengraph-image"],
     },
   };
 }

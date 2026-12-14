@@ -25,6 +25,7 @@ export const metadata: Metadata = {
     url: "/topics",
     type: "website",
     siteName: "HIG Doctor",
+    images: ["/opengraph-image"],
   },
 };
 

@@ -20,6 +20,14 @@ export interface TopicData extends TopicMeta {
   nextTopic: TopicMeta | null;
 }
 
+/** Apple merged these pages into another; both copies stay in the skill, but search gets one. */
+const MERGED_TOPICS: Record<string, string> = {
+  "spatial-interactions": "nearby-interactions",
+};
+
+export const canonicalTopicSlug = (slug: string): string =>
+  MERGED_TOPICS[slug] ?? slug;
+
 const ATTRIBUTION_BLOCK =
   /^<!-- hig-doctor:attribution -->\n((?:>.*(?:\n|$))+)\n*/m;
 
