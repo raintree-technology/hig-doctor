@@ -43,8 +43,9 @@ jobs:
         run: |
           set -uo pipefail
           TITLE="HIG drift report"
-          bun scripts/hig-drift.ts --check --markdown > body.md
-          STATUS=$?
+          # The runner shell is bash -e; capture the status so exit 1 (drift) reaches the issue sync.
+          STATUS=0
+          bun scripts/hig-drift.ts --check --markdown > body.md || STATUS=$?
           [ "$STATUS" -le 1 ] || exit "$STATUS"
           EXISTING=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number,title \
             --jq ".[] | select(.title == \"$TITLE\") | .number" | head -1)

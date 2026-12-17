@@ -69,9 +69,10 @@ async function collectTopics(): Promise<Topic[]> {
   return topics.sort((a, b) => a.topic.localeCompare(b.topic));
 }
 
-// Recursively pull every {type:"text", text} node's text, in document order, so
-// the hash tracks prose changes while ignoring identifiers, image refs, layout
-// hints, and JSON key ordering.
+// Recursively pull every {type:"text", text} node's text so the hash tracks prose
+// changes while ignoring identifiers, image refs, layout hints, and JSON key
+// ordering. Arrays keep document order; object keys are walked sorted, because
+// Apple re-serializes the same page with keys in a different order.
 function extractText(node: unknown, out: string[]): void {
   if (node == null) return;
   if (Array.isArray(node)) {
@@ -82,7 +83,7 @@ function extractText(node: unknown, out: string[]): void {
     const obj = node as Record<string, unknown>;
     if (obj.type === "text" && typeof obj.text === "string") out.push(obj.text);
     if (typeof obj.title === "string") out.push(obj.title);
-    for (const key of Object.keys(obj)) {
+    for (const key of Object.keys(obj).sort()) {
       if (key === "references" || key === "schemaVersion" || key === "identifier") continue;
       extractText(obj[key], out);
     }
