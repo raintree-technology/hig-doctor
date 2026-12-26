@@ -287,7 +287,7 @@ async function scanProject(directory, options = {}) {
 }
 
 // src/patterns.ts
-var HIG_SNAPSHOT_DATE = "2025-02-02";
+var HIG_SNAPSHOT_DATE = "2026-12-26";
 var CRITICAL_CONCERNS = /* @__PURE__ */ new Set([
   "missing alt",
   "Image without alt",

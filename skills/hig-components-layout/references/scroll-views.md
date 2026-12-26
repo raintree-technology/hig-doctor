@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/scroll-vie
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/scroll-views.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Scroll views
@@ -34,11 +34,9 @@ source: https://developer.apple.com/design/human-interface-guidelines/scroll-vie
 
 ## Scroll edge effects
 
-  * Use a [`soft`](https://developer.apple.com/documentation/SwiftUI/ScrollEdgeEffectStyle/soft) edge effect in most cases, especially in iOS and iPadOS, to provide a subtle transition that works well for toolbars and interactive elements like buttons.
+**Start with the automatic edge effect style. If you choose the soft style, test that controls stay legible over varied content.**
 
-  * Use a [`hard`](https://developer.apple.com/documentation/SwiftUI/ScrollEdgeEffectStyle/hard) edge effect primarily in macOS for a stronger, more opaque boundary that’s ideal for interactive text, backless controls, or pinned table headers that need extra clarity.
-
-**Only use a scroll edge effect when a scroll view is adjacent to floating interface elements.**
+**Use a scroll edge effect only where content scrolls behind floating controls. It is not decoration.**
 
 **Apply one scroll edge effect per view.**
 
@@ -55,6 +53,20 @@ source: https://developer.apple.com/design/human-interface-guidelines/scroll-vie
 ### visionOS
 
 **If necessary, account for the size of the scroll indicator.**
+
+#### Look to Scroll
+
+Lets people scroll with their eyes near the edge of a view. It is off until you add it to each scroll view.
+
+**Add it to views people read or browse.**
+
+**Leave it out of views with controls or dense lists that need quick, precise scrolling.**
+
+**If one view supports it, support it in every similar view.**
+
+**Give the scrolling view the full width or height of the window, or a clear boundary if it is inset.**
+
+**Remove parallax and other position-driven effects before you turn it on.**
 
 ### watchOS
 

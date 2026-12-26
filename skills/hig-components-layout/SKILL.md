@@ -7,8 +7,8 @@ description: >-
   and safe areas, see hig-foundations. For per-platform navigation, see hig-platforms.
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
-  version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  version: "1.2.0"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: Layout and Navigation Components

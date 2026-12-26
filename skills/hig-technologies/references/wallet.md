@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/wallet
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/wallet.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Wallet
@@ -14,91 +14,89 @@ source: https://developer.apple.com/design/human-interface-guidelines/wallet
 
 **Offer to add new passes to Wallet.**
 
-**Help people add a pass that they created outside of your app.**
+**Suggest a pass created elsewhere the next time someone opens your app. If they decline, do not ask again.**
 
 **Add related passes as a group.**
 
-**Display an Add to Apple Wallet button to let people add an existing pass that isn’t already in Wallet.**
+**Show an Add to Apple Wallet button near pass details whenever the pass is not already in Wallet.**
 
 **Let people jump from your app to their pass in Wallet.**
 
-**Tell the system when your pass expires.**
+**Set expiration, relevant date and voided values correctly, so Wallet can hide passes that no longer apply.**
 
-**Always get people’s permission before deleting a pass from Wallet.**
+**Never delete a pass without permission.**
 
-**Help the system suggest a pass when it’s contextually relevant.**
+**Say when and where a pass matters, so the system can offer it on the Lock Screen.**
 
-**Update passes as needed.**
+**Update a pass when its details change, such as a gate or a delay.**
 
 **Use change messages only for updates to time-critical information.**
+
+## Pass anatomy
+
+Pass fields set what appears and where. Semantic tags tell the system what the content means.
+
+  * Logo and logo text: the brand, visible when the pass is collapsed
+
+  * Header: critical details, also visible when collapsed
+
+  * Primary: the most important information
+
+  * Secondary and auxiliary: useful, less critical information
+
+  * Footer: supplementary information, such as a pass category
+
+  * Back: details people rarely need
 
 ## Designing passes
 
 **Design a pass that looks great and works well on all devices.**
 
-**Avoid using device-specific language.**
+**Keep the front clear: essentials in the header, quick-access details below, the rest on the back or in a linked sheet.**
 
 **Make your pass instantly identifiable.**
 
-**Keep the front of a pass uncluttered so people can get important information at a glance.**
+**Choose label colors that stay readable on solid colors and on images.**
 
-**Prefer an NFC-compatible pass.**
+**Use wording that fits every device. “Slide to view” means nothing on Apple Watch.**
 
-**Reduce image sizes for optimal performance.**
+## Pass styles
 
-**Provide an icon that represents your company or brand.**
+  * Boarding passes: one trip by air, train, bus or boat. Airline passes use semantic tags, and the others use pass fields.
 
-### Pass styles
+  * Coupons: coupons, offers and discounts
 
-**Display text only in pass fields.**
+  * Event tickets: one event or a season. A poster ticket has full background art.
 
-#### Boarding passes
+  * Store cards: loyalty, points, discount and gift cards, with any balance shown
 
-  * Example 
-  * Layout 
+  * Poster generic passes: a full background image for uses no other style fits
 
-#### Coupons
+  * Generic passes: everything else, such as a gym membership
 
-  * Example 
-  * Layout 
+## Pass images
 
-#### Store cards
+Supply PNG files at @2x and @3x.
 
-  * Example 
-  * Layout 
+**Put text in fields and tags, never in images, and add barcodes through the pass data.**
 
-#### Event tickets
+**Keep files small, because people receive passes by email and on the web.**
 
-  * Example 
-  * Layout 1 
-  * Layout 2 
+**Include an icon. It stands for the pass on the Lock Screen, in Mail and in Wallet.**
 
-  * Example 
-  * Layout 
+**Leave inner shadows off the logo.**
 
-**Create a vibrant and engaging background.**
-
-**Position your background image in the safe area.**
-
-**Ensure sufficient contrast so that ticket information is easy to read.**
-
-**Consider using the additional information tile for extra event details.**
-
-**Continue to support event tickets for earlier versions of iOS.**
-
-#### Generic passes
-
-  * Example 
-  * Layout 1 
-  * Layout 2 
-
-### Passes for Apple Watch
-
-  * Boarding 
-  * Coupon 
-  * Store 
-  * Event 
-  * Generic 
+| Image | File | Size in points | Used by |
+| --- | --- | --- | --- |
+| Logo | logo.png | 50 to 160 wide, 50 high | Styles that use pass fields |
+| Primary logo | primaryLogo.png | 30 to 126 wide, 30 high | Airline boarding passes, poster passes |
+| Secondary logo | secondaryLogo.png | 12 to 135 wide, 12 high | Poster event tickets |
+| Icon | icon.png | 38 by 38 | All |
+| Strip | strip.png | 375 by 144 | Coupons, store cards |
+| Thumbnail | thumbnail.png | 60 to 90 wide, 90 high | Event tickets, generic passes |
+| Background | background.png | 343 by 503 | Event tickets |
+| Poster background | artwork.png | 358 by 448 | Poster event tickets, poster generic passes |
+| Footer | footer.png | 268 by 15 | Airline boarding passes |
 
 ## Order tracking
 

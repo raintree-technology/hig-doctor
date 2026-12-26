@@ -3,6 +3,22 @@
 User-visible changes to the published packages, skills, and GitHub Action.
 Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased: hig-doctor-core 0.2.1, hig-doctor 2.2.0, hig-mcp 0.2.5
+
+- The CLI summary lists the ten worst concerns with file, line, rule and fix.
+  Before, it printed totals only and you needed `--stdout` to find the code.
+- Every reference topic was compared with Apple's live page on 2026-12-26, and
+  that date replaces 2025-02-02. Updated to match: Siri, SharePlay, Wallet,
+  Apple Pay, layout, search fields, menus, sheets, sidebars, scroll views,
+  gestures, pointing devices, Live Activities, App Shortcuts, widgets, app
+  icons, branding, searching, privacy, drag and drop, generative AI, machine
+  learning, in-app purchase and designing for macOS. Updated guidance is written
+  in our own words.
+- New topic: snippets. `in-app-purchase` and `spatial-interactions` point to the
+  pages Apple moved them to.
+- Topic pages on the website show `npx hig-doctor .` with a copy button.
+- `drift:seed` takes its date from `HIG_SNAPSHOT_DATE`, so the two can't differ.
+
 ## 2026-11-28: hig-doctor-core 0.2.0, hig-doctor 2.1.0, hig-mcp 0.2.4
 
 - Skills follow the Agent Skills spec: `version` moved under `metadata` (the

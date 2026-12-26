@@ -5,7 +5,7 @@ export type Severity = "critical" | "serious" | "moderate";
 // The Apple HIG snapshot this ruleset and the skills corpus were authored
 // against. Stamped into reports, SARIF output, and MCP responses so consumers
 // can judge staleness. Update alongside a corpus re-scan.
-export const HIG_SNAPSHOT_DATE = "2025-02-02";
+export const HIG_SNAPSHOT_DATE = "2026-12-26";
 
 // Which analysis produced a rule's findings. "regex" is the zero-dependency
 // line/document scanner; "swift-structural" is the comment/string-aware Swift

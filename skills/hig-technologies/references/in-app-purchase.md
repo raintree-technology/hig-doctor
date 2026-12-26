@@ -1,11 +1,11 @@
 ---
 title: "In-app purchase | Apple Developer Documentation"
-source: https://developer.apple.com/design/human-interface-guidelines/in-app-purchase
+source: https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
 ---
 
 <!-- hig-doctor:attribution -->
-> **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/in-app-purchase.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # In-app purchase
@@ -40,7 +40,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/in-app-pur
 
 **Aim to customize your in-app messaging so that it makes sense to both purchasers and family members.**
 
-### Providing help with in-app purchases
+### Providing help
 
 **Provide help that customers can view before they request a refund.**
 
@@ -114,11 +114,9 @@ source: https://developer.apple.com/design/human-interface-guidelines/in-app-pur
 
 **Consider using the system-provided subscription-management UI.**
 
-**Consider ways to encourage a subscriber to keep their subscription or resubscribe later.**
+**When someone cancels, you can remind them what they lose, or offer another plan or a discount.**
 
 **Always make it easy for customers to cancel an auto-renewable subscription.**
-
-**Consider creating a branded, contextual experience to complement the system-provided management UI.**
 
 ## Platform considerations
 
@@ -137,5 +135,5 @@ source: https://developer.apple.com/design/human-interface-guidelines/in-app-pur
 ---
 
 <!-- hig-doctor:canonical-footer -->
-For the complete guidance, including worked examples and illustrations, see the canonical page: https://developer.apple.com/design/human-interface-guidelines/in-app-purchase
+For the complete guidance, including worked examples and illustrations, see the canonical page: https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase
 

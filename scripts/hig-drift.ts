@@ -14,6 +14,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
+import { HIG_SNAPSHOT_DATE } from "../packages/core/src/patterns";
 
 const REPO_ROOT = join(import.meta.dir, "..");
 const SKILLS_DIR = join(REPO_ROOT, "skills");
@@ -103,7 +104,7 @@ async function fetchHash(url: string): Promise<string> {
   return hashContent(await res.json());
 }
 
-// Bounded-concurrency map so we don't hammer Apple with 156 parallel requests.
+// Bounded-concurrency map so we don't hammer Apple with 157 parallel requests.
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const results: R[] = new Array(items.length);
   let next = 0;
@@ -115,17 +116,6 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   }
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return results;
-}
-
-async function currentSnapshotDate(): Promise<string> {
-  try {
-    const raw = await readFile(MANIFEST_PATH, "utf-8");
-    return (JSON.parse(raw) as Manifest).snapshotDate ?? "unknown";
-  } catch {
-    // Fall back to the engine constant if no manifest exists yet.
-    const patterns = await readFile(join(REPO_ROOT, "packages/core/src/patterns.ts"), "utf-8");
-    return patterns.match(/HIG_SNAPSHOT_DATE\s*=\s*"([^"]+)"/)?.[1] ?? "unknown";
-  }
 }
 
 async function main() {
@@ -146,10 +136,8 @@ async function main() {
     }
   });
 
-  const snapshotDate = await currentSnapshotDate();
-
   if (seed) {
-    const manifest: Manifest = { generated: new Date().toISOString().slice(0, 10), snapshotDate, topics: {} };
+    const manifest: Manifest = { generated: new Date().toISOString().slice(0, 10), snapshotDate: HIG_SNAPSHOT_DATE, topics: {} };
     let ok = 0;
     for (const f of fetched) {
       if (f.hash) {
@@ -218,6 +206,7 @@ export function driftMarkdown(r: { snapshotDate: string; changed: string[]; adde
     "### Removed", ...r.removed.map(t => `- \`${t}\``), "",
     "### Next steps",
     "- [ ] Review the changed pages and refresh `skills/*/references/*.md`.",
+    "- [ ] Set `HIG_SNAPSHOT_DATE` in `packages/core/src/patterns.ts`, run `bun scripts/legal-hardening.ts`, and update `hig-snapshot` in each `SKILL.md`.",
     "- [ ] Re-seed with `bun scripts/hig-drift.ts --seed` and commit `hig-snapshot.json`.",
     "- [ ] Bump affected skill versions if guidance changed materially.",
     "",

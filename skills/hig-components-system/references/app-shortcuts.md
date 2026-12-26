@@ -5,12 +5,14 @@ source: https://developer.apple.com/design/human-interface-guidelines/app-shortc
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/app-shortcuts.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # App Shortcuts
 
 ## Best practices
+
+**If your app’s features match a common domain such as mail, music or photos, consider app schemas first. They expose actions to Siri and the system without separate App Shortcuts.**
 
 **Offer App Shortcuts for your app’s most common and important tasks.**
 
@@ -43,8 +45,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/app-shortc
 ### iOS, iPadOS
 
 **Order shortcuts based on importance.**
-
-**Offer an App Shortcut that starts a Live Activity.**
 
 ---
 

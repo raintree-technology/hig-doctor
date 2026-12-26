@@ -72,7 +72,7 @@ describe("skills corpus", () => {
     assert.ok(color);
     assert.ok(color.content.startsWith("<!-- hig-doctor:attribution -->"));
     const { body, snapshotDate } = splitAttribution(color.content);
-    assert.equal(snapshotDate, "2025-02-02");
+    assert.equal(snapshotDate, "2026-12-26");
     assert.ok(body.startsWith("# Color"));
   });
 });

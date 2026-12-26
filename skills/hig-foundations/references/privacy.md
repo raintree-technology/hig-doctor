@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/privacy
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/privacy.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Privacy
@@ -48,7 +48,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/privacy
 
 **Include only one button and make it clear that it opens the system alert.**
 
-**Don’t include additional actions in your custom screen or window.**
+**Offer no other action there, such as close or cancel, unless the law requires you to collect consent.**
 
 ### Tracking requests
 

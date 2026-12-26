@@ -5,14 +5,14 @@ source: https://developer.apple.com/design/human-interface-guidelines/sidebars
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/sidebars.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Sidebars
 
 ## Best practices
 
-**Extend content beneath the sidebar.**
+**Let rich content run beneath the sidebar, by scrolling it or with a background extension effect.**
 
 **When possible, let people customize the contents of a sidebar.**
 
@@ -26,21 +26,17 @@ source: https://developer.apple.com/design/human-interface-guidelines/sidebars
 
 **If you need to include two levels of hierarchy in a sidebar, use succinct, descriptive labels to title each group.**
 
+**Let sidebar icons follow the accent color people choose. Give an icon a fixed color only when the color means something.**
+
 ## Platform considerations
 
-### iOS
-
-**Avoid using a sidebar.**
-
-### iPadOS
+### iOS, iPadOS
 
 **Consider using a tab bar first.**
 
 **If necessary, apply the correct appearance to a sidebar.**
 
 ### macOS
-
-**Avoid stylizing your app by specifying a fixed color for all sidebar icons.**
 
 **Consider automatically hiding and revealing a sidebar when its container window resizes.**
 

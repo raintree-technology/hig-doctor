@@ -15,4 +15,5 @@ export function anchorFor(name: string): string {
 
 export const REPO_URL = "https://github.com/raintree-technology/hig-doctor";
 export const INSTALL_COMMAND = "npx skills add raintree-technology/hig-doctor";
+export const AUDIT_COMMAND = "npx hig-doctor .";
 export const SITE_URL = "https://apple.raintree.technology";

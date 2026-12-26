@@ -10,7 +10,7 @@ rules cite the HIG directly; web and cross-platform rules apply HIG-aligned
 accessibility principles. Runs locally on Node 22+ with no network calls.
 
 ```bash
-npx hig-doctor .                       # terminal summary
+npx hig-doctor .                       # summary with the worst concerns
 npx hig-doctor . --fail-on critical    # CI gate: exit 1 on any critical concern
 ```
 

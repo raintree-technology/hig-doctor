@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/machine-le
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/machine-learning.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Machine learning
@@ -31,10 +31,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/machine-le
   * Siri Suggestions can proactively suggest a shortcut based on people’s recent routines.
 
 ### Dynamic or static
-
-  * Face ID improves dynamically as people’s faces gradually change over time.
-
-  * Photos improves its object recognition capabilities with every new iOS release.
 
 ## Explicit feedback
 
@@ -154,7 +150,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/machine-le
 
 ## Multiple options
 
-  * Suggested options, a proactive feature that suggests content to people based on the their past interactions. For example, For You recommendations from Apple Music.
+  * Suggested options, a proactive feature that suggests content to people based on their past interactions. For example, For You recommendations from Apple Music.
 
   * Requested options, a reactive feature that suggests potential next steps to people based on their recent actions. For example, Quick Type suggestions.
 
@@ -206,12 +202,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/machine-le
 
 ## Limitations
 
-  * Photos to perform a search that covers every category they can imagine
-
-  * Siri to respond to queries that aren’t well defined, like “What is the meaning of life?”
-
-  * FaceID to work from every angle
-
   * Set people’s expectations before they use the feature.
 
   * Show people how to get the best results while they’re using the feature.
@@ -224,9 +214,9 @@ source: https://developer.apple.com/design/human-interface-guidelines/machine-le
 
   * Use placeholder text to suggest input. In Photos, the search bar displays the text “Photos, People, Places…” to help people understand what they can search for before they begin typing. Photos also displays a description of how it scans the photo library to offer search suggestions.
 
-  * As people interact with the feature, provide feedback on their actions to guide them towards a result without overwhelming them. For example, while people are interacting with Animoji, the feature responds to current conditions and suggests how people can improve their results by adjusting the lighting or moving closer to the camera.
+  * As people interact with the feature, provide feedback on their actions to guide them toward a result without overwhelming them. For example, while people are interacting with Memoji, the feature responds to current conditions and suggests how people can improve their results by adjusting the lighting or moving closer to the camera.
 
-  * Suggest alternative ways to accomplish the goal instead of showing no results. To do this successfully, you need to understand the goal well enough to suggest alternatives that make sense. For example, if people ask Siri to set a timer on a Mac, Siri suggests setting a reminder instead, because timers aren’t available in macOS. This suggestion makes sense because people’s goal is to receive an alert at a certain time.
+  * Suggest alternative ways to accomplish the goal instead of showing no results. To do this successfully, you need to understand the goal well enough to suggest alternatives that make sense.
 
 **Explain how limitations can cause unsatisfactory results.**
 

@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/menus
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/menus.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Menus
@@ -24,11 +24,11 @@ source: https://developer.apple.com/design/human-interface-guidelines/menus
 
 ## Icons
 
-**Represent menu item actions with familiar icons.**
+**Use the system’s standard icons for common actions such as sharing, printing and searching.**
 
-**Don’t display an icon if you can’t find one that clearly represents the menu item.**
+**Add icons only where they help people find an item or understand it, such as key actions, locations and devices.**
 
-**Use a single icon to introduce a group of similar items.**
+**Within a group, give every item an icon or none of them.**
 
 ## Organization
 

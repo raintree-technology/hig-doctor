@@ -5,30 +5,30 @@ source: https://developer.apple.com/design/human-interface-guidelines/search-fie
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/search-fields.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Search fields
 
 ## Best practices
 
-**Display placeholder text that describes the type of information people can search for.**
+**Use the placeholder to say what people can search for.**
 
 **If possible, start search immediately when a person types.**
 
-**Consider showing suggested search terms before search begins, or as a person types.**
+**Consider showing suggested search terms.**
 
 **Simplify search results.**
 
 **Consider letting people filter search results.**
 
-## Scope controls and tokens
+## Scope bars and tokens
 
-  * A _scope control_ acts like a [segmented control](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) for choosing a category for the search.
+  * A _scope bar_ acts like a [segmented control](https://developer.apple.com/design/human-interface-guidelines/segmented-controls) for choosing a category for the search.
 
   * A _token_ is a visual representation of a search term that someone can select and edit, and acts as a filter for any additional terms in the search.
 
-**Use a scope control to filter among clearly defined search categories.**
+**Use a scope bar to move between clearly named categories, from broad to narrow.**
 
 **Default to a broader scope and let people refine it as they need.**
 
@@ -40,17 +40,17 @@ source: https://developer.apple.com/design/human-interface-guidelines/search-fie
 
 ### iOS
 
-  * In a tab bar at the bottom of the screen
+  * As a tab in the tab bar
 
   * In a toolbar at the bottom or top of the screen
 
   * Directly inline with content
 
-#### Search in a tab bar
+#### Search as a tab
 
-**Start with the search field focused to help people quickly find what they need.**
+**Use the separate button appearance when people search to find one thing fast. Tapping it focuses the field and opens the keyboard.**
 
-**Start with the search field unfocused to promote discovery and exploration.**
+**Use the standard tab appearance when people browse. It opens a landing page with room for suggestions.**
 
 #### Search in a toolbar
 
@@ -66,9 +66,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/search-fie
 
 **Place search as an inline field when its position alongside the content it searches strengthens that relationship.**
 
-**Prefer placing search at the bottom.**
-
-**When at the top, position an inline search field above the list it searches, and pin it to the top toolbar when scrolling.**
+**Put an inline field at the top above the list it searches, and consider pinning it to the toolbar as people scroll.**
 
 ### iPadOS, macOS
 
@@ -78,7 +76,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/search-fie
 
 **Include search as an item in the sidebar or tab bar when you want an area dedicated to discovery.**
 
-**In a search field in a dedicated area, consider immediately focusing the field when a person navigates to the section to help people search faster and locate the field itself more easily.**
+**When search has its own area, consider focusing the field on arrival. On iPad with only a virtual keyboard, leave it unfocused so the keyboard does not cover the view.**
 
 **Account for window resizing with the placement of the search field.**
 

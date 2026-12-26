@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/live-activ
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/live-activities.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Live Activities
@@ -26,6 +26,8 @@ source: https://developer.apple.com/design/human-interface-guidelines/live-activ
 
 **Focus on important information that people need to see at a glance.**
 
+**Keep ads and promotions out of Live Activities.**
+
 **Avoid displaying sensitive information.**
 
 **Create a Live Activity that matches your app’s visual aesthetic and personality in both dark and light appearances.**
@@ -42,7 +44,9 @@ source: https://developer.apple.com/design/human-interface-guidelines/live-activ
 
 **Adjust element size and placement for efficient use of space.**
 
-**Use familiar layouts for custom views and layouts.**
+**Make compact and minimal presentations fit a 28-point circle for narrow contexts such as the Dynamic Island in landscape. Prefer a short abbreviation or a graphic to cut-off text.**
+
+**Use familiar layouts for custom views.**
 
 **Use consistent margins and concentric placement.**
 

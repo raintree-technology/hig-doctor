@@ -8,8 +8,8 @@ description: >-
   Always On. For widgets and Live Activities, see hig-components-system.
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
-  version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  version: "1.2.0"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: Technologies
@@ -22,7 +22,7 @@ Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-conte
 
 2. **Privacy and user control are paramount.** Especially for health, payment, and identity technologies. Request only needed data, explain why, respect choices.
 
-3. **Siri: natural, predictable, recoverable.** Clear conversational intent phrases that complete quickly and confirm results. Support App Shortcuts for proactive suggestions. Handle errors with clear fallbacks.
+3. **Siri: natural, predictable, recoverable.** Expose actions and content with App Intents, using app schemas where one fits and App Shortcuts where none does. Keep responses short and clear both spoken and on screen. Handle errors with clear fallbacks.
 
 4. **Payments: transparent and frictionless.** Standard Apple Pay button styles. Never ask for card details when Apple Pay is available. Clearly describe what the user is buying, the price, and whether it's one-time or subscription.
 
@@ -48,7 +48,7 @@ Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-conte
 
 | Reference | Topic | Key content |
 |---|---|---|
-| [siri.md](references/siri.md) | Siri | Intents, shortcuts, voice interaction, App Shortcuts |
+| [siri.md](references/siri.md) | Siri | App Intents, app schemas, voice responses |
 | [apple-pay.md](references/apple-pay.md) | Apple Pay | Payment buttons, checkout flow, security |
 | [tap-to-pay-on-iphone.md](references/tap-to-pay-on-iphone.md) | Tap to Pay | Merchant flows, contactless payment |
 | [in-app-purchase.md](references/in-app-purchase.md) | In-app purchase | Subscriptions, one-time purchases, transparency |

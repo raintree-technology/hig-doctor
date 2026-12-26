@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/gestures
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/gestures.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Gestures
@@ -43,6 +43,20 @@ source: https://developer.apple.com/design/human-interface-guidelines/gestures
 ### iOS, iPadOS
 
 **Consider allowing simultaneous recognition of multiple gestures if it enhances the experience.**
+
+### macOS
+
+**Do not change the layout or control sizes for touch. Touch comes second to keyboard and pointer on Mac.**
+
+**Enlarge a small control’s tap target, not the control.**
+
+**For tightly packed controls, consider a larger temporary version that appears on tap.**
+
+**Keep every function reachable by keyboard and pointer, and offer touch versions of pointer-only actions.**
+
+**Reuse gestures people know from iPhone, iPad or a Mac trackpad, and check they do not clash with system gestures.**
+
+**Make custom gestures work on both a touch display and a trackpad.**
 
 ### visionOS
 

@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/generative
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/generative-ai.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Generative AI
@@ -30,7 +30,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/generative
 
 ## Privacy
 
-**Prefer on-device processing.**
+**Pick on-device or server models by weighing privacy, speed, offline use and capability. On-device keeps personal data on the device.**
 
 **Ask permission before using personal information and usage data.**
 
@@ -48,9 +48,11 @@ source: https://developer.apple.com/design/human-interface-guidelines/generative
 
 **Raise awareness about and minimize the chance of hallucinations.**
 
-**Consider consequences and get permission before performing destructive or potentially problematic tasks.**
+**Ask before doing anything hard to undo, such as deleting content or making a purchase.**
 
 ## Outputs
+
+**Put edit, undo and retry controls near generated content, and show when a correction has taken effect.**
 
 **Help people improve requests when blocked or undesirable results occur.**
 
@@ -59,6 +61,8 @@ source: https://developer.apple.com/design/human-interface-guidelines/generative
 **Strive to avoid replicating copyrighted content.**
 
 **Factor processing time into your design.**
+
+**While generating, say what is happening now instead of showing a vague “Processing” message.**
 
 **Consider offering alternate versions of results.**
 

@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/branding
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/branding.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Branding
@@ -14,9 +14,11 @@ source: https://developer.apple.com/design/human-interface-guidelines/branding
 
 **Use your brand’s unique voice and tone in all the written communication you display.**
 
-**Consider choosing an accent color.**
+**Use your accent color sparingly, for primary actions and status, so it keeps its meaning.**
 
 **Consider using a custom font.**
+
+**Build on standard components, so people recognize the controls and notice your content.**
 
 **Ensure branding always defers to content.**
 

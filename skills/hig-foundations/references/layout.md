@@ -5,38 +5,30 @@ source: https://developer.apple.com/design/human-interface-guidelines/layout
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/layout.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
-
-# Layout
-
-## Best practices
-
-**Group related items to help people find the information they want.**
-
-**Make essential information easy to find by giving it sufficient space.**
-
-**Extend content to fill the screen or window.**
 
 ## Visual hierarchy
 
+**Put the most important items first in reading order, near the top and the leading side.**
+
+**Align related items, and indent items that belong to the one above.**
+
+**Group related items with space, a shared container or separators.**
+
+**Hide secondary detail behind disclosure controls, menus or nested views.**
+
 **Differentiate controls from content.**
 
-**Place items to convey their relative importance.**
-
-**Align components with one another to make them easier to scan and to communicate organization and hierarchy.**
-
-**Take advantage of progressive disclosure to help people discover content that’s currently hidden.**
-
-**Make controls easier to use by providing enough space around them and grouping them in logical sections.**
+Use Liquid Glass and scroll edge effects for that separation instead of solid bars, and run full-screen backgrounds beneath sidebars, toolbars and tab bars.
 
 ## Adaptability
 
-  * Different device screen sizes, resolutions, and color spaces
+  * Regular and compact size classes, horizontal and vertical
 
-  * Different device orientations (portrait/landscape)
+  * Different screen sizes, orientations and aspect ratios
 
-  * System features like Dynamic Island and camera controls
+  * System features like the Dynamic Island
 
   * External display support, Display Zoom, and resizable windows on iPad
 
@@ -44,47 +36,37 @@ source: https://developer.apple.com/design/human-interface-guidelines/layout
 
   * Locale-based internationalization features like left-to-right/right-to-left layout direction, date/time/number formatting, font variation, and text length
 
-**Design a layout that adapts gracefully to context changes while remaining recognizably consistent.**
+**Keep the experience recognizable when people rotate, resize or switch devices. This applies even to an app locked to one orientation.**
 
 **Be prepared for text-size changes.**
 
-**Preview your app on multiple devices, using different orientations, localizations, and text sizes.**
+**Test with different size classes, languages and text sizes, starting with the largest and smallest layouts.**
 
-**When necessary, scale artwork in response to display changes.**
+**Scale background artwork to fill the screen, keeping its aspect ratio.**
+
+### Size classes
+
+A size class says whether the available width or height is compact or regular. It depends on the device, the window and multitasking.
+
+**Choose a layout from size classes, never from device type or orientation.**
+
+**Plan for every combination of size classes, including a resized iPad window and iPhone Mirroring.**
+
+**Keep the same functions at every size. Change only how much is visible, for example a tab bar that becomes a sidebar.**
 
 ## Guides and safe areas
 
-**Respect key display and system features in each platform.**
+Use layout guides for standard margins and readable text width. Keep content and controls inside the safe area so system features do not cover them.
 
 ## Platform considerations
-
-### iOS
-
-**Aim to support both portrait and landscape orientations.**
-
-**Prefer a full-bleed interface for your game.**
-
-**Avoid full-width buttons.**
-
-**Hide the status bar only when it adds value or enhances your experience.**
-
-### iPadOS
-
-**As someone resizes a window, defer switching to a compact view for as long as possible.**
-
-**Test your layout at common system-provided sizes, and provide smooth transitions.**
-
-**Consider a convertible tab bar for adaptive navigation.**
 
 ### macOS
 
 **Avoid placing controls or critical information at the bottom of a window.**
 
-**Avoid displaying content within the camera housing at the top edge of the window.**
+**Keep content out from behind the camera housing at the top of the window.**
 
 ### tvOS
-
-**Be prepared for a wide range of TV sizes.**
 
 **Adhere to the screen’s safe area.**
 
@@ -111,17 +93,15 @@ source: https://developer.apple.com/design/human-interface-guidelines/layout
 
 ### visionOS
 
-**Consider centering the most important content and controls in your app or game.**
+**Let people resize windows and volumes in most cases. Set minimum and maximum sizes to prevent overlap, not to block resizing.**
 
-**Keep a window’s content within its bounds.**
+**Use 3D content in windows for occasional, meaningful moments. Put larger models in a volume or immersive space.**
 
-**If you need to display additional controls that don’t belong within a window, use an ornament.**
+**Show supplementary content in an adjacent window. Keep ornaments for controls.**
 
-**Make a window’s interactive components easy for people to look at.**
+**Space controls so each is easy to target, with button centers at least 60 points apart.**
 
 ### watchOS
-
-**Design your content to extend from one edge of the screen to the other.**
 
 **Avoid placing more than two or three controls side by side in your interface.**
 

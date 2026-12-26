@@ -1,6 +1,6 @@
 {
   "name": "@raintree-technology/hig-doctor-core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "HIG Doctor rule engine: framework detection, Apple HIG and accessibility rules, and the audit pipeline.",
   "type": "module",
   "license": "MIT",
