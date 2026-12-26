@@ -86,23 +86,23 @@ Supply PNG files at @2x and @3x.
 
 **Leave inner shadows off the logo.**
 
-  * Logo (`logo.png`): 50 to 160 wide, 50 high pt. Styles that use pass fields.
+  * Logo (`logo.png`): 50 to 160 wide, 50 high, in points. Styles that use pass fields.
 
-  * Primary logo (`primaryLogo.png`): 30 to 126 wide, 30 high pt. Airline boarding passes, poster passes.
+  * Primary logo (`primaryLogo.png`): 30 to 126 wide, 30 high, in points. Airline boarding passes, poster passes.
 
-  * Secondary logo (`secondaryLogo.png`): 12 to 135 wide, 12 high pt. Poster event tickets.
+  * Secondary logo (`secondaryLogo.png`): 12 to 135 wide, 12 high, in points. Poster event tickets.
 
-  * Icon (`icon.png`): 38 by 38 pt. All.
+  * Icon (`icon.png`): 38 by 38, in points. All.
 
-  * Strip (`strip.png`): 375 by 144 pt. Coupons, store cards.
+  * Strip (`strip.png`): 375 by 144, in points. Coupons, store cards.
 
-  * Thumbnail (`thumbnail.png`): 60 to 90 wide, 90 high pt. Event tickets, generic passes.
+  * Thumbnail (`thumbnail.png`): 60 to 90 wide, 90 high, in points. Event tickets, generic passes.
 
-  * Background (`background.png`): 343 by 503 pt. Event tickets.
+  * Background (`background.png`): 343 by 503, in points. Event tickets.
 
-  * Poster background (`artwork.png`): 358 by 448 pt. Poster event tickets, poster generic passes.
+  * Poster background (`artwork.png`): 358 by 448, in points. Poster event tickets, poster generic passes.
 
-  * Footer (`footer.png`): 268 by 15 pt. Airline boarding passes.
+  * Footer (`footer.png`): 268 by 15, in points. Airline boarding passes.
 
 ## Order tracking
 
