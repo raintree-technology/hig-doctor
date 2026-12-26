@@ -8,7 +8,7 @@ description: >-
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
   version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: Content Components

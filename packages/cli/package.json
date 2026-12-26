@@ -1,6 +1,6 @@
 {
   "name": "hig-doctor",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Static audit of app source against Apple HIG and accessibility rules: SwiftUI, UIKit, React, and 11 more frameworks.",
   "type": "module",
   "bin": {

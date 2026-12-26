@@ -5,20 +5,20 @@ source: https://developer.apple.com/design/human-interface-guidelines/sheets
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/sheets.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Sheets
 
 ## Best practices
 
-**Use a sheet to present simple content or tasks.**
-
 **For complex or prolonged user flows, consider alternatives to sheets.**
 
 **Display only one sheet at a time from the main interface.**
 
 **Use a nonmodal view when you want to present supplementary items that affect the main task in the parent view.**
+
+**Never offer Done alone. Pair it with Cancel, or with Back in a multi-step sheet, so people can leave without saving.**
 
 ## Platform considerations
 
@@ -30,8 +30,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/sheets
 
 **Support swiping to dismiss a sheet.**
 
-**Position Done and Cancel buttons as people expect.**
-
 **Prefer using the page or form sheet presentation styles in an iPadOS app.**
 
 ### macOS
@@ -39,8 +37,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/sheets
 **Present a sheet in a reasonable default size.**
 
 **Let people interact with other app windows without first dismissing a sheet.**
-
-**Position a sheet’s dismiss buttons as people expect.**
 
 **Use a panel instead of a sheet if people need to repeatedly provide input and observe results.**
 
@@ -55,8 +51,6 @@ source: https://developer.apple.com/design/human-interface-guidelines/sheets
 **Use a sheet only when your modal task requires a custom title or custom content presentation.**
 
 **Keep sheet interactions brief and occasional.**
-
-**Change the default label of the dismiss control only if it makes sense in your app.**
 
 **If you change the default label, prefer using SF Symbols to represent the action.**
 

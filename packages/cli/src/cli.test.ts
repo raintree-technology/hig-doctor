@@ -64,6 +64,45 @@ describe("hig-doctor CLI: arguments", () => {
   });
 });
 
+describe("hig-doctor CLI: terminal summary", () => {
+  test("lists each concern with its file, line, rule and fix", () => {
+    const { stdout, exitCode } = runCli([dir]);
+    expect(exitCode).toBe(0);
+    const fix = JSON.parse(runCli([dir, "--json"]).stdout).concerns
+      .find((x: any) => x.ruleId === "swift/hardcoded-color").fix;
+    expect(stdout).toContain("View.swift:1  swift/hardcoded-color");
+    expect(stdout).toContain("legacy/Old.swift:1  swift/hardcoded-color");
+    expect(stdout).toContain(fix);
+  });
+
+  test("puts the worst first and counts what it leaves out", async () => {
+    const d = await mkdtemp(join(tmpdir(), "hig-cli-top-"));
+    try {
+      await writeFile(join(d, "a.css"), ".a { text-align: left; }\n".repeat(12));
+      await writeFile(join(d, "z.html"), '<html lang="en"><body><marquee>Hi</marquee></body></html>\n');
+      const { stdout } = runCli([d]);
+      expect(stdout.indexOf("z.html:1  web/marquee-element")).toBeGreaterThan(-1);
+      expect(stdout.indexOf("z.html:1")).toBeLessThan(stdout.indexOf("a.css:1"));
+      const { concerns } = JSON.parse(runCli([d, "--json"]).stdout);
+      expect(stdout).toContain(`${concerns.length - 10} more. --stdout lists every one.`);
+    } finally {
+      await rm(d, { recursive: true });
+    }
+  });
+
+  test("a clean project lists nothing", async () => {
+    const d = await mkdtemp(join(tmpdir(), "hig-cli-clean-"));
+    try {
+      await writeFile(join(d, "a.css"), ".a { color: inherit; }\n");
+      const { stdout } = runCli([d]);
+      expect(stdout).toContain("No concerns detected.");
+      expect(stdout).not.toContain("a.css:");
+    } finally {
+      await rm(d, { recursive: true });
+    }
+  });
+});
+
 describe("hig-doctor CLI: modes", () => {
   test("--json reports severities, config block, and exits 0 without a gate", () => {
     const { stdout, exitCode } = runCli([dir, "--json"]);

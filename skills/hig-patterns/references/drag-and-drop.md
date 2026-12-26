@@ -5,18 +5,18 @@ source: https://developer.apple.com/design/human-interface-guidelines/drag-and-d
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/drag-and-drop.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Drag and drop
 
   * In visionOS, people pinch and hold a virtual object while dragging it to a new location in any direction, including along the z-axis.
 
-  * iOS and iPadOS support drag and drop through gestures on the touchscreen, interactions with a pointing device, and through full keyboard-access mode.
+  * iOS and iPadOS support drag and drop through gestures on the touchscreen, interactions with a pointing device, and Full Keyboard Access.
 
   * Universal Control lets people drag content between their Mac and iPad.
 
-  * On a Mac, people can interact with a pointing device, use full keyboard access mode, or use VoiceOver to perform drag and drop.
+  * On a Mac, people can use a pointing device, Full Keyboard Access, VoiceOver or a touch display.
 
 ## Best practices
 

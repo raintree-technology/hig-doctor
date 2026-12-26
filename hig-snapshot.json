@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17",
-  "snapshotDate": "2025-02-02",
+  "generated": "2026-12-26",
+  "snapshotDate": "2026-12-26",
   "topics": {
     "accessibility": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/accessibility",
@@ -40,7 +40,7 @@
     },
     "app-icons": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/app-icons",
-      "hash": "6f529167757ec877"
+      "hash": "47f5748f3b23a1a7"
     },
     "app-shortcuts": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/app-shortcuts",
@@ -64,7 +64,7 @@
     },
     "branding": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/branding",
-      "hash": "f38509c92fa2c0b6"
+      "hash": "938524634041122e"
     },
     "buttons": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/buttons",
@@ -80,7 +80,7 @@
     },
     "carplay": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/carplay",
-      "hash": "5f3a0801de56b93c"
+      "hash": "7593f6a2ea95cd62"
     },
     "charting-data": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/charting-data",
@@ -92,7 +92,7 @@
     },
     "collaboration-and-sharing": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/collaboration-and-sharing",
-      "hash": "481c01aac2b9a14c"
+      "hash": "c4a33faf5b93f00c"
     },
     "collections": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/collections",
@@ -132,11 +132,11 @@
     },
     "designing-for-games": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/designing-for-games",
-      "hash": "a0725826eae53207"
+      "hash": "19b84220bb4f1f51"
     },
     "designing-for-ios": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ios",
-      "hash": "d165fe3cd2aec0fb"
+      "hash": "7c8f3d165a7e8f2b"
     },
     "designing-for-ipados": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados",
@@ -144,7 +144,7 @@
     },
     "designing-for-macos": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/designing-for-macos",
-      "hash": "f40de204840852cd"
+      "hash": "7f201a8adbd6987a"
     },
     "designing-for-tvos": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/designing-for-tvos",
@@ -176,7 +176,7 @@
     },
     "drag-and-drop": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop",
-      "hash": "51ece5453fa08468"
+      "hash": "ccc430d7de7988e0"
     },
     "edit-menus": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/edit-menus",
@@ -220,7 +220,7 @@
     },
     "gestures": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/gestures",
-      "hash": "daec95f0add29174"
+      "hash": "bb57318950b4f6a4"
     },
     "going-full-screen": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/going-full-screen",
@@ -248,7 +248,7 @@
     },
     "icons": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/icons",
-      "hash": "99f514bb55d8d302"
+      "hash": "8d85e040a5bb6ae6"
     },
     "id-verifier": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/id-verifier",
@@ -275,8 +275,8 @@
       "hash": "6a9fd4a3c969dae5"
     },
     "in-app-purchase": {
-      "source": "https://developer.apple.com/design/human-interface-guidelines/in-app-purchase",
-      "hash": "48c3f1f9a5289012"
+      "source": "https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase",
+      "hash": "02fe0f55be46a5ed"
     },
     "inclusion": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/inclusion",
@@ -296,7 +296,7 @@
     },
     "layout": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/layout",
-      "hash": "53fd75f74587d405"
+      "hash": "3b979770d81eb18a"
     },
     "lists-and-tables": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/lists-and-tables",
@@ -304,7 +304,7 @@
     },
     "live-activities": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/live-activities",
-      "hash": "e187ad28b5b64097"
+      "hash": "144e07b0171704c2"
     },
     "live-photos": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/live-photos",
@@ -384,7 +384,7 @@
     },
     "ornaments": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/ornaments",
-      "hash": "27c7c8c622879931"
+      "hash": "800b0dfd719f892e"
     },
     "outline-views": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/outline-views",
@@ -424,7 +424,7 @@
     },
     "pointing-devices": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/pointing-devices",
-      "hash": "a2f532f14c246b29"
+      "hash": "cfd3481c5ff3dbd4"
     },
     "pop-up-buttons": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons",
@@ -440,7 +440,7 @@
     },
     "privacy": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/privacy",
-      "hash": "866959ed6ac6aea5"
+      "hash": "8ae7a8d4222f90fb"
     },
     "progress-indicators": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators",
@@ -480,7 +480,7 @@
     },
     "searching": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/searching",
-      "hash": "16529448f065a39c"
+      "hash": "178937821d24fd9d"
     },
     "segmented-controls": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls",
@@ -492,11 +492,11 @@
     },
     "sf-symbols": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/sf-symbols",
-      "hash": "06b53d8edbd4c181"
+      "hash": "f2e5a28e3f2958f2"
     },
     "shareplay": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/shareplay",
-      "hash": "2387571178ca6cde"
+      "hash": "a1d169d4cef5af97"
     },
     "shazamkit": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/shazamkit",
@@ -522,9 +522,13 @@
       "source": "https://developer.apple.com/design/human-interface-guidelines/sliders",
       "hash": "a546e2fc4a359004"
     },
+    "snippets": {
+      "source": "https://developer.apple.com/design/human-interface-guidelines/snippets",
+      "hash": "f8cf4f96d44cf039"
+    },
     "spatial-interactions": {
-      "source": "https://developer.apple.com/design/human-interface-guidelines/spatial-interactions",
-      "hash": "1677798674cfdc75"
+      "source": "https://developer.apple.com/design/human-interface-guidelines/nearby-interactions",
+      "hash": "6a2df308de512a78"
     },
     "spatial-layout": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/spatial-layout",
@@ -612,7 +616,7 @@
     },
     "widgets": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/widgets",
-      "hash": "edb1b76152982236"
+      "hash": "a18f5eaf778ae15d"
     },
     "windows": {
       "source": "https://developer.apple.com/design/human-interface-guidelines/windows",

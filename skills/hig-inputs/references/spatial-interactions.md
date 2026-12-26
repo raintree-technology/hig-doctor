@@ -1,11 +1,11 @@
 ---
 title: "Nearby interactions | Apple Developer Documentation"
-source: https://developer.apple.com/design/human-interface-guidelines/spatial-interactions
+source: https://developer.apple.com/design/human-interface-guidelines/nearby-interactions
 ---
 
 <!-- hig-doctor:attribution -->
-> **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/spatial-interactions.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/nearby-interactions.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Nearby interactions
@@ -35,5 +35,5 @@ source: https://developer.apple.com/design/human-interface-guidelines/spatial-in
 ---
 
 <!-- hig-doctor:canonical-footer -->
-For the complete guidance, including worked examples and illustrations, see the canonical page: https://developer.apple.com/design/human-interface-guidelines/spatial-interactions
+For the complete guidance, including worked examples and illustrations, see the canonical page: https://developer.apple.com/design/human-interface-guidelines/nearby-interactions
 

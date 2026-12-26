@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/designing-
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/designing-for-macos.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Designing for macOS
@@ -39,6 +39,8 @@ source: https://developer.apple.com/design/human-interface-guidelines/designing-
   * Help people take advantage of high-precision input modes to perform pixel-perfect selections and edits.
 
   * Handle keyboard shortcuts to help people accelerate actions and use keyboard-only work styles.
+
+  * Support standard gestures on trackpads and touch displays. Enlarge tap targets for touch, and keep control size and density set for keyboard and pointer.
 
   * Support personalization, letting people customize toolbars, configure windows to display the views they use most, and choose the colors and fonts they want to see in the interface.
 

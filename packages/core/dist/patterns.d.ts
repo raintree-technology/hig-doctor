@@ -1,5 +1,5 @@
 export type Severity = "critical" | "serious" | "moderate";
-export declare const HIG_SNAPSHOT_DATE = "2025-02-02";
+export declare const HIG_SNAPSHOT_DATE = "2026-12-26";
 export type Engine = "regex" | "swift-structural" | "ast-tsx";
 export interface PatternMatch {
     ruleId: string;

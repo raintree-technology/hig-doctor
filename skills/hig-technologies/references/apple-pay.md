@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/apple-pay.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Apple Pay
@@ -14,19 +14,15 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 **Offer Apple Pay on all devices and browsers that support it.**
 
-**If you use Apple Pay APIs to find out whether someone has an active card in Wallet, you must make Apple Pay the primary — but not necessarily sole — payment option everywhere you use the APIs.**
-
-**If you also offer other payment methods, offer Apple Pay at the same time.**
-
-**If you use an Apple Pay button to start the Apple Pay payment process, you must use the Apple-provided API to display it.**
+**When your app detects an active card in Wallet, Apple Pay must be the primary option wherever you check, though not the only one. Keep it in the same step as other methods.**
 
 **If you use a custom button to start the Apple Pay payment process, make sure your custom button doesn’t display “Apple Pay” or the Apple Pay logo.**
 
-**Use Apple Pay buttons only to start the Apple Pay payment process and, when appropriate, the Apple Pay set-up process.**
+**An Apple Pay button may start a payment or Apple Pay setup, and nothing else.**
 
 **Don’t hide an Apple Pay button or make it appear unavailable.**
 
-**Use the Apple Pay mark only to communicate that Apple Pay is accepted.**
+**The Apple Pay mark only shows that you accept it. Never make it a button.**
 
 **Inform search engines that Apple Pay is accepted on your website.**
 
@@ -34,11 +30,13 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 **Provide a cohesive checkout experience.**
 
-**If Apple Pay is available, assume the person wants to use it.**
+**When Apple Pay is available, lead with it: first, larger, or set apart from the rest.**
 
 **Accelerate single-item purchases with Apple Pay buttons on product detail pages.**
 
 **Accelerate multi-item purchases with express checkout.**
+
+**Accept coupon and promotional codes on the payment sheet, above all in express checkout.**
 
 **Collect necessary information, like color and size options, before people reach the Apple Pay button.**
 
@@ -48,11 +46,11 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 **For in-store pickup, help people choose a pickup location before displaying the payment sheet.**
 
-**Prefer information from Apple Pay.**
+**Take contact, shipping and payment details from Apple Pay, even when you have older ones on file.**
 
-**Avoid requiring account creation prior to purchase.**
+**Let people buy without an account. Offer sign-up on the confirmation page.**
 
-**Report the result of the transaction so that people can view it in the payment sheet.**
+**Show the outcome on the payment sheet, with an error people can act on if it fails.**
 
 **Display an order confirmation or thank-you page.**
 
@@ -60,41 +58,43 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 **Only present and request essential information.**
 
-**Display the active coupon or promotional code, or give people a way to enter it.**
+**Show any code already applied, or let people enter one.**
 
 **Let people choose the shipping method in the payment sheet.**
 
 **For in-store pickup, consider letting people choose a pickup window that works for them.**
 
-**Use line items to explain additional charges, discounts, pending costs, add-on donations, recurring, and future payments.**
+**Use line items for extra charges, discounts, pending costs, donations, and recurring or future payments, not for a list of products.**
 
   * iOS 
   * Web 
 
 **Keep line items short.**
 
-**Provide a business name after the word _Pay_ on the same line as the total.**
+**Put the business name people will see on their statement on the Pay line, next to the total.**
 
-**If you’re not the end merchant, specify both your business name and the end merchant’s name in the payment sheet.**
+**If you sell on behalf of another business, name both on the payment sheet.**
 
-**Clearly disclose when additional costs may be incurred after payment authorization.**
+**Say so when the final cost may rise after approval, such as a metered ride or a tip.**
 
 **Handle data entry and payment errors gracefully.**
 
-## Handling errors
+**Do not add spinners of your own. The payment sheet already shows progress.**
 
-### Data validation
+## Handling problems
+
+### Data validation errors
 
   * iOS 
   * Web 
 
 **Avoid forcing compliance with your business logic.**
 
-**Provide accurate status reporting to the system.**
+**Return the right status code with a custom message, so the sheet shows the relevant error.**
 
-**Succinctly and specifically describe the problem when data is invalid or incorrectly formatted.**
+**Name the field and what is wrong with it, such as a zip code that does not match the city.**
 
-### Payment processing
+### Payment processing problems
 
 **Handle interruptions correctly.**
 
@@ -110,29 +110,35 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
   * iOS 
   * Web 
 
+**For a trial, list its price (even $0), the regular price, and the date regular billing starts.**
+
 **Clarify the current payment amount in the total line.**
 
 **Only show the payment sheet when a subscription change results in additional fees.**
 
-### Supporting donations
+## Supporting donations
 
-**Use a line item to denote a donation.**
+**Show a donation as its own line item.**
 
 **Streamline checkout by offering predefined donation amounts.**
 
 ## Using Apple Pay buttons
 
+**Always create the buttons with Apple’s API. Never draw your own version.**
+
+The API gives you:
+
 ### Button types
 
-  * A button that is guaranteed to use an Apple-approved caption, font, color, and style
+  * Approved captions, fonts, colors and styles
 
-  * Assurance that the button’s contents maintain ideal proportions as you change its size
+  * Correct proportions at any size
 
-  * Automatic translation of the button’s caption into the language that’s set for the device
+  * Captions in the device’s language
 
-  * Support for configuring the button’s corner radius to match the style of your UI
+  * An adjustable corner radius
 
-  * A system-provided alternative text label that lets VoiceOver describe the button
+  * VoiceOver labels
 
 ### Button size and position
 
@@ -154,15 +160,15 @@ source: https://developer.apple.com/design/human-interface-guidelines/apple-pay
 
 **Capitalize Apple Pay in text as it appears in the Apple Trademark list.**
 
-**Never use the Apple logo to represent the name _Apple_ in text.**
+**Write the word Apple, never the logo. In the United States, add ® at the first mention in body text.**
 
-**Coordinate the font face and size with your app.**
+**Set the name in your own typeface and size. Do not imitate Apple’s.**
 
-**Don’t translate _Apple Pay_ or any other Apple trademark.**
+**Keep Apple trademarks in English in every language.**
 
 **In a payment selection context, you can display a text-only description of Apple Pay only when all payment options have text-only descriptions.**
 
-**When promoting your app’s use of Apple Pay, follow App Store guidelines.**
+**Follow the App Store marketing guidelines when you promote Apple Pay.**
 
 ---
 

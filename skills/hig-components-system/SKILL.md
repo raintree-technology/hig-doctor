@@ -7,8 +7,8 @@ description: >-
   hig-technologies. For notification permission flows, see hig-patterns.
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
-  version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  version: "1.2.0"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: System Experiences
@@ -58,6 +58,7 @@ Read `.agents/apple-design-context.md` (or the older `.claude/apple-design-conte
 | [app-clips.md](references/app-clips.md) | App Clips | Instant use, lightweight, focused task, NFC/QR |
 | [watch-faces.md](references/watch-faces.md) | Watch faces | Custom complications, face sharing |
 | [app-shortcuts.md](references/app-shortcuts.md) | App Shortcuts | Siri, Spotlight, voice triggers |
+| [snippets.md](references/snippets.md) | Snippets | Siri and Shortcuts results, confirmations |
 
 ## Check existing code
 

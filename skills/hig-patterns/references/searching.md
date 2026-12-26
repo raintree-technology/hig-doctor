@@ -5,18 +5,16 @@ source: https://developer.apple.com/design/human-interface-guidelines/searching
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/searching.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # Searching
 
 ## Best practices
 
-**If search is important, consider making it a primary action.**
+**If search matters in your app, give it a prominent place, such as a bottom toolbar or its own tab.**
 
 **Aim to make your app’s content searchable through a single location.**
-
-**Use placeholder text to indicate what content is searchable.**
 
 **Clearly display the current scope of a search.**
 

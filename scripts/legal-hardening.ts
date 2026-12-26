@@ -11,6 +11,7 @@
 
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { HIG_SNAPSHOT_DATE } from "../packages/core/src/patterns";
 
 const SKILLS_DIR = join(import.meta.dir, "..", "skills");
 const APPLE_IMG = /!\[[^\]]*\]\(https:\/\/docs-assets\.developer\.apple\.com[^)]*\)/g;
@@ -51,7 +52,7 @@ function buildBlock(source: string | null): string {
   return [
     ATTRIBUTION_MARKER,
     "> **Source**: Apple Inc. Canonical content at " + canonical + ".",
-    "> This file is a structured index of that content, snapshot 2025-02-02.",
+    `> This file is a structured index of that content, snapshot ${HIG_SNAPSHOT_DATE}.`,
     "> Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.",
   ].join("\n");
 }

@@ -33,6 +33,9 @@ const c = {
   bgGreen: ansi("42;30"),
 };
 
+/** How many concerns the terminal summary lists before pointing to the full report. */
+const LISTED_CONCERNS = 10;
+
 const HELP = `
 ${c.bold}hig-doctor${c.reset} ${pkg.version}: Apple HIG and accessibility audit
 
@@ -41,7 +44,7 @@ ${c.bold}Usage:${c.reset} hig-doctor [directory] [skills-dir] [options]
   directory    Project to audit ${c.dim}(default: cwd)${c.reset}
   skills-dir   Skills directory ${c.dim}(auto-detected)${c.reset}
 
-${c.bold}Output${c.reset} ${c.dim}(default: terminal summary)${c.reset}
+${c.bold}Output${c.reset} ${c.dim}(default: summary with the worst ${LISTED_CONCERNS} concerns)${c.reset}
   --json                JSON report on stdout
   --format sarif        SARIF 2.1.0 on stdout, for GitHub code scanning
   --stdout              Full Markdown report on stdout
@@ -327,6 +330,23 @@ async function main() {
   else if (counts.serious > 0) out(`  ${c.yellow}Serious issues found:${c.reset} significant usability concerns.`);
   else if (counts.moderate > 0) out(`  ${c.yellow}Moderate issues found.${c.reset}`);
   else out(`  ${c.green}No concerns detected.${c.reset}`);
+
+  // Where to start: the worst concerns, each with its place, rule and fix.
+  const rank = (m: PatternMatch) => SEVERITIES.indexOf(m.severity ?? "moderate");
+  const concerns = allMatches
+    .filter(m => m.type === "concern")
+    .sort((a, b) => rank(a) - rank(b) || a.file.localeCompare(b.file) || a.line - b.line);
+  const severityColor = { critical: c.red, serious: c.yellow, moderate: c.dim };
+  if (concerns.length > 0) out();
+  for (const m of concerns.slice(0, LISTED_CONCERNS)) {
+    const severity = m.severity ?? "moderate";
+    out(`  ${severityColor[severity]}${severity.padEnd(8)}${c.reset}  ${c.bold}${m.file}:${m.line}${c.reset}  ${c.dim}${m.ruleId}${c.reset}`);
+    out(`            ${getRuleById(m.ruleId)?.fix ?? m.pattern}`);
+  }
+  if (concerns.length > LISTED_CONCERNS) {
+    out(`  ${c.dim}${concerns.length - LISTED_CONCERNS} more. --stdout lists every one.${c.reset}`);
+  }
+  if (concerns.length > 0 && (lowDensity || failOn)) out();
   if (lowDensity) out(`  ${c.dim}Few UI patterns found (${perFile.toFixed(1)}/file); this project may not be UI-focused.${c.reset}`);
   if (failOn) out(`  ${c.dim}--fail-on ${failOn}${c.reset} · ${gateTripped ? `${c.red}gate tripped` : `${c.green}gate clean`}${c.reset}`);
   out();

@@ -158,7 +158,7 @@ Detector IDs show up in `--json` and SARIF output.
 
 ## Skills corpus
 
-14 skills and 156 reference topics from a 2025-02-02 snapshot. Apple's
+14 skills and 157 reference topics, last compared with Apple's live pages on 2026-12-26. Apple's
 [live HIG](https://developer.apple.com/design/human-interface-guidelines/) is canonical.
 
 | Skill | Description |

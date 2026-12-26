@@ -5,64 +5,76 @@ source: https://developer.apple.com/design/human-interface-guidelines/shareplay
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/shareplay.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # SharePlay
 
 ## Best practices
 
-**Let people know that you support SharePlay.**
+**Use SharePlay for things people do together at the same moment. For work people do in their own time, let them save or share the result.**
 
-**If part of your app requires a subscription, consider ways to help nonsubscriber participants quickly join a group activity.**
+**Decide whether everyone needs the same view or a view for each role.**
 
-**Support Picture in Picture (PiP) when possible.**
+**Design for people joining from different devices and settings.**
 
-**Use the term _SharePlay_ correctly.**
+**Give people an obvious way to start, such as a button with the SharePlay symbol.**
 
-## Sharing activities
+**Get people to the shared content fast. If they must sign in, download or subscribe, do it in one view that closes when they finish.**
 
-**Briefly describe each activity.**
+**Describe the activity in a few words that fit an invitation.**
 
-**Make it easy to start sharing an activity.**
+**Show who did what when one person’s action changes the activity for everyone.**
 
-**Help people prepare to join a session before displaying the activity.**
-
-**When possible, defer app tasks that might delay a shared activity.**
+**Write SharePlay as a noun or a verb, without an adjective in front.**
 
 ## Platform considerations
 
+### iOS, iPadOS, macOS
+
+**Keep shared video playing in Picture in Picture, or in a Mac window, while people do other things.**
+
 ### visionOS
 
-**Choose the spatial Persona template that suits your shared activity.**
+#### Designing shared activities
 
-**Be prepared to launch directly into your shared activity.**
+**Start in a window when you can, because its Share button makes the activity easy to start. An immersive start needs your own control.**
 
-**Help people enter a shared activity together, but don’t force them.**
+**Let people settle who goes next by talking and gesturing. Do not add controls for taking over from someone.**
 
-**Smoothly update a shared activity when new participants join.**
+**Keep views and immersion levels in step, and give someone a view of their own only when it adds something.**
 
-#### Maintaining a shared context
+**Ask before pulling someone into a new immersion level if they are in the middle of a task.**
 
-**Make sure everyone views the same state of your app.**
+**Keep personal settings such as volume and subtitles separate for each person.**
 
-**Use Spatial Audio to enrich your shared activity.**
+**Make leaving easy, and show a clear way back in.**
 
-**When possible, let people discover natural, social solutions to confusions or conflicts that might arise during a shared experience.**
+#### Personas
 
-**Help people keep their private and shared content separate.**
+**Make the activity work for people without a spatial Persona, including those on other devices.**
 
-  * Private 
-  * Selected 
-  * Shared 
+#### Spatial templates
 
-#### Adjusting a shared context
+**Split a complex activity into stages, each with a template that suits it.**
 
-**Let people personalize their experience without changing the experience for others.**
+**Change templates only after something a person chose to do.**
 
-**Consider when to give each participant a unique view of the shared content.**
+**Keep changes rare and gentle. Fade out and in when someone moves, and help them find their bearings.**
 
-**Make it easy for people to exit and rejoin a shared activity.**
+#### Custom templates
+
+**Allow for people in the same room. A template cannot move someone who is physically there.**
+
+**Point seats where the content is best seen. They face its center by default.**
+
+**Define all five seats from the start, the most the system supports, and keep a seat in place after someone leaves.**
+
+**Leave at least a meter between seats.**
+
+**Order the seats so the group looks balanced when only some are filled.**
+
+**Do not tie roles to seats, because some people in the activity have no seat.**
 
 ---
 

@@ -1,6 +1,6 @@
 {
   "name": "hig-mcp",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "mcpName": "io.github.raintree-technology/hig-doctor",
   "description": "MCP server for Apple HIG search, lookup, and source audits",
   "type": "module",

@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import CopyButton from "@/components/CopyButton";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -17,7 +18,7 @@ import {
   getTopicBySlug,
   splitAttribution,
 } from "@/lib/topics";
-import { anchorFor, SITE_URL as BASE_URL } from "@/lib/utils";
+import { AUDIT_COMMAND, anchorFor, SITE_URL as BASE_URL } from "@/lib/utils";
 
 export function generateStaticParams() {
   return getAllTopicSlugs().map((slug) => ({ slug }));
@@ -159,6 +160,19 @@ export default async function TopicPage({
                 )}
               </a>
               <TopicActions slug={slug} />
+            </div>
+            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted-foreground">
+              <p>Check your own code:</p>
+              <div className="inline-flex items-center gap-1 rounded-xl glass py-1 pl-4 pr-1">
+                <code className="font-mono text-foreground">
+                  {AUDIT_COMMAND}
+                </code>
+                <CopyButton
+                  text={AUDIT_COMMAND}
+                  label="Copy audit command"
+                  className="h-11 w-11"
+                />
+              </div>
             </div>
           </div>
 

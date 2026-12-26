@@ -3,14 +3,14 @@
 import { Check, ChevronDown, MessageSquare } from "lucide-react";
 import CopyButton from "@/components/CopyButton";
 import { CopyStatus, useCopyToClipboard } from "@/lib/useCopyToClipboard";
-import { INSTALL_COMMAND, REPO_URL } from "@/lib/utils";
+import { AUDIT_COMMAND, INSTALL_COMMAND, REPO_URL } from "@/lib/utils";
 
 const otherMethods = [
   {
     label: "Manual",
     command: `git clone --depth 1 ${REPO_URL}.git && mkdir -p .claude/skills && cp -r hig-doctor/skills/* .claude/skills/`,
   },
-  { label: "Audit CLI", command: "npx hig-doctor ." },
+  { label: "Audit CLI", command: AUDIT_COMMAND },
   { label: "MCP server", command: "npx -y hig-mcp" },
 ] as const;
 

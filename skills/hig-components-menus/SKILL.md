@@ -7,8 +7,8 @@ description: >-
   hig-components-controls. For alerts and action sheets, see hig-components-dialogs.
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
-  version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  version: "1.2.0"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: Menus and Buttons

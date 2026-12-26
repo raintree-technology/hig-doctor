@@ -5,7 +5,7 @@ source: https://developer.apple.com/design/human-interface-guidelines/app-icons
 
 <!-- hig-doctor:attribution -->
 > **Source**: Apple Inc. Canonical content at https://developer.apple.com/design/human-interface-guidelines/app-icons.
-> This file is a structured index of that content, snapshot 2025-02-02.
+> This file is a structured index of that content, snapshot 2026-12-26.
 > Apple HIG text and imagery are © Apple Inc.; this repository provides organization and cross-referencing for AI agent consumption only.
 
 # App icons
@@ -19,6 +19,10 @@ source: https://developer.apple.com/design/human-interface-guidelines/app-icons
 **Design a background that both stands out and emphasizes foreground content.**
 
 **Prefer vector graphics when bringing layers into Icon Composer.**
+
+## Icon formats
+
+**Provide the icon as an Icon Composer file. From a flat bitmap, the system has to guess the layers for dark and tinted versions.**
 
 ## Icon shape
 

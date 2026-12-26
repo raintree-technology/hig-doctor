@@ -6,8 +6,8 @@ description: >-
   whole flow, see hig-patterns. For toolbars that host search, see hig-components-menus.
 license: MIT. Apple HIG content is © Apple Inc.
 metadata:
-  version: "1.1.0"
-  hig-snapshot: "2025-02-02"
+  version: "1.2.0"
+  hig-snapshot: "2026-12-26"
 ---
 
 # Apple HIG: Search, Page, and Path Controls
