@@ -176,7 +176,10 @@ export function getSkillSummaries(): SkillSummary[] {
       description: skill.description,
       category: cat.name,
       references: metas
-        .filter((m) => m.skillName === skill.name)
+        .filter(
+          (m) =>
+            m.skillName === skill.name && canonicalTopicSlug(m.slug) === m.slug,
+        )
         .map((m) => ({ slug: m.slug, title: m.title }))
         .sort((a, b) => a.title.localeCompare(b.title)),
     })),

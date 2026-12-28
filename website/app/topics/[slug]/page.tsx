@@ -81,7 +81,7 @@ export default async function TopicPage({
         url: `${BASE_URL}/topics/${slug}`,
         publisher: {
           "@type": "Organization",
-          name: "Raintree",
+          name: "Raintree Technology",
           url: "https://raintree.technology",
         },
         about: {
