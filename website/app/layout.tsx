@@ -23,7 +23,9 @@ export const metadata: Metadata = {
     icon: "/logo.svg",
     apple: "/apple-icon",
   },
-  authors: [{ name: "Raintree", url: "https://raintree.technology" }],
+  authors: [
+    { name: "Raintree Technology", url: "https://raintree.technology" },
+  ],
   alternates: {
     canonical: "/",
   },
@@ -48,7 +50,7 @@ const jsonLd = {
     {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      name: "Raintree",
+      name: "Raintree Technology",
       url: "https://raintree.technology",
       sameAs: [
         "https://github.com/raintree-technology",

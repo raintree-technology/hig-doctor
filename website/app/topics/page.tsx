@@ -9,12 +9,12 @@ import TopicsExplorer, {
 } from "@/components/TopicsExplorer";
 import { Separator } from "@/components/ui/separator";
 import { categories } from "@/lib/skills-data";
-import { getAllTopicMetas, getSkillSummaries } from "@/lib/topics";
+import { getSkillSummaries } from "@/lib/topics";
 import { anchorFor, SITE_URL as BASE_URL } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Apple HIG Topics: Browse All Guidelines | HIG Doctor",
-  description: `Browse all ${getAllTopicMetas().length} Apple Human Interface Guidelines topics. Design guidance for iOS, macOS, iPadOS, tvOS, visionOS, and watchOS components, patterns, and foundations.`,
+  description: `Browse all ${getSkillSummaries().reduce((n, s) => n + s.references.length, 0)} Apple Human Interface Guidelines topics. Design guidance for iOS, macOS, iPadOS, tvOS, visionOS, and watchOS components, patterns, and foundations.`,
   alternates: {
     canonical: "/topics",
   },
@@ -55,7 +55,7 @@ export default function TopicsIndex() {
         url: `${BASE_URL}/topics`,
         publisher: {
           "@type": "Organization",
-          name: "Raintree",
+          name: "Raintree Technology",
           url: "https://raintree.technology",
         },
       },
